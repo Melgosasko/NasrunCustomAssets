@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><base target="_top"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(#b9c6d3,#6d8196 45%,#232d38) fixed;background-size:cover;font:15px 'PT Serif',serif;color:#2a2119;padding:40px 14px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 20px 30px,#fff,#0000),radial-gradient(1.5px 1.5px at 90px 110px,#fff,#0000),radial-gradient(3px 3px at 160px 60px,#fffa,#0000);background-size:200px 200px;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:40px 400px}}@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+main{position:relative;max-width:1040px;margin:auto;background:repeating-linear-gradient(90deg,#0000 0 70px,#0006 70px 73px),repeating-linear-gradient(2deg,#4a3626 0 7px,#3d2c1f 7px 13px);padding:18px 18px 8px;border:6px solid #241a12;border-radius:4px;box-shadow:0 22px 40px #0009}
+main::before{content:"";position:absolute;left:-14px;right:-14px;top:-24px;height:30px;border-radius:20px 20px 8px 8px;background:radial-gradient(circle at 18px 4px,#f4f8fb 17px,#0000 18px) 0 14px/46px 30px repeat-x,linear-gradient(#f4f8fb 18px,#0000 18px)}
+h1,h2,nav button,.row b,.t{font-family:Oswald,sans-serif}
+h1{color:#cfd8df;text-align:center;margin:4px 0;letter-spacing:6px;text-shadow:0 3px 0 #000}h1 img{max-height:90px;max-width:100%}
+nav{display:flex;justify-content:center;gap:10px;margin:8px 0 14px}nav button{font-size:17px;background:#1d1713;color:#ddd3c0;border:1px solid #7b8790;padding:6px 22px;cursor:pointer;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}nav button.on{background:#51636f;color:#fff}
+.cols{display:flex;flex-wrap:wrap;gap:16px}section{background:radial-gradient(#e6d9bb,#cdbc97);padding:16px;box-sizing:border-box;flex:1 1 240px;box-shadow:inset 0 0 35px #6b482288,0 3px 8px #0008}section+section{flex:2 1 400px}
+.row{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #6b482255;padding:7px;font:inherit;color:inherit;text-align:left;cursor:pointer}.row span{flex:1}.row em{font-style:normal;width:22px;transform:rotate(0)}.row.on{background:#4a362633;outline:1px solid #4a3626}.row>b{font-size:18px}
+.bar button{background:#3b2c20;color:#f0e6d2;border:1px solid #160f0a;padding:7px 11px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}input{font:inherit;padding:5px;min-width:0;background:#fff7;border:1px solid #6b4822}
+h2{margin:0;font-size:36px;text-transform:uppercase}.t{display:inline-block;font-size:32px;background:#3a332c;color:#f3ead6;padding:0 18px;border-radius:5px;margin:8px 0}
+.cover{float:right;width:130px;border:3px solid #3a332c;margin:0 0 8px 8px}
+.shelf{border-bottom:14px solid #4a3626;box-shadow:0 8px 8px -4px #0007;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding-top:10px;clear:both}
+.fx{width:108px;background:none;border:0;padding:4px;font:13px 'PT Serif',serif;color:inherit;cursor:pointer}.fx u{display:block;text-decoration:none;color:#2f6b35;font-size:18px;line-height:1}.fx.bad u{color:#8c2f22}.fx i{display:block;font-size:46px;font-style:normal;filter:drop-shadow(0 4px 2px #0006)}.fx img,.card img{width:58px;height:58px;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.card{background:#e0d2b0;border-left:6px solid #2f6b35;padding:10px;color:#2a2119}.card.bad{border-color:#8c2f22}.card i{font-size:34px;font-style:normal}
+#msg{color:#fff;text-align:center;min-height:1.3em}[hidden]{display:none!important}
+
+#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.fx .m{display:block;transition:transform .15s;filter:drop-shadow(0 5px 4px #0008)}.fx:hover .m,.fx:focus-visible .m{transform:scale(1.25) translateY(-4px)}
+.m img,.m video{width:72px;height:72px;object-fit:contain}
+[data-tip]{position:relative}[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;top:100%;transform:translateX(-50%);background:#111;color:#eee;padding:6px 10px;font:13px 'PT Serif',serif;white-space:nowrap;z-index:5}
+.dice span{display:inline-block;margin-right:14px;font-size:20px}
+#modal{position:fixed;inset:0;background:#000b;z-index:9;overflow:auto;padding:20px}
+.box{max-width:860px;margin:auto;background:radial-gradient(#e6d9bb,#cdbc97);padding:18px;display:flex;flex-wrap:wrap;gap:18px}.box>div{flex:1 1 300px}.box>.side{flex:0 1 240px;text-align:center}
+.big img,.big video,.big>i{width:192px;height:192px;object-fit:contain;font-size:140px;font-style:normal}
+.side .skin{width:100%;height:380px;object-fit:contain}.runs{max-height:360px;overflow:auto}.run{border-bottom:1px solid #6b4822;padding:8px 0;overflow:hidden}.run img{float:left;width:90px;margin-right:10px}
+textarea{width:100%;box-sizing:border-box;font:inherit;background:#fff7}
+
+:root{--font-title:'Oswald';--font-text:'PT Serif';--name-size:20px;--gap:18px}
+html,body{height:100%;overflow:hidden}body{min-height:0;box-sizing:border-box;padding:12px;font-family:var(--font-text),serif;background-position:center bottom}
+#bgv{object-position:center bottom}main::before{display:none}
+main{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+#board{flex:1;min-height:0;flex-wrap:nowrap}#board>section{min-width:0;min-height:0;overflow:auto;padding:var(--gap)}#board>section:first-child{flex:0 0 290px}
+#rules,#info{flex:1;min-height:0;overflow:auto}#rw,#card,#pr{min-height:100%;display:flex;flex-direction:column}#card{flex:1}#rw[hidden],#pr[hidden]{display:none!important}
+.nm{font:700 var(--name-size) var(--font-title),sans-serif;text-transform:uppercase}
+.dm{width:16px;height:16px;flex:none;border:2px solid #2f6b35;transform:rotate(45deg)}.dm.on{background:#2f6b35}img.dm{transform:none;border:0;background:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:24px}.mid{margin:auto 0;text-align:center;padding:var(--gap) 0}.mid .cover{float:none;width:110px;margin:0}
+.line{display:flex;align-items:center;gap:10px}.line::after{content:"";flex:1;border-top:2px solid #4a3626}
+.car{display:flex;align-items:flex-end;gap:6px}.arr{background:none;border:0;font-size:34px;cursor:pointer;color:#4a3626}
+.shelf{flex:1;min-width:0;flex-wrap:nowrap;overflow:hidden;scroll-behavior:smooth;padding-top:20px;gap:16px}.shelf .fx{flex:0 0 116px}
+.shelf .m img,.shelf .m video{width:min(116px,16vh);height:min(116px,16vh)}.fx .m{filter:none}.fx[data-tip]:hover::after{top:auto;bottom:0}
+textarea{display:block;resize:none;overflow:hidden;min-height:52px;margin-top:6px}
+#pl{text-align:center}#pl .skin{width:100%;height:58vh;object-fit:contain}.runs{max-height:none}.big{text-align:center}
+@media(max-width:700px){html,body{height:auto;overflow:auto}main{height:auto}#board{flex-wrap:wrap}#board>section:first-child{flex:1 1 100%}}
+</style></head><body>
+<main><h1 id="title">NASRUN 2027</h1><nav><button class="on" data-a="tab" data-v="board">Участники</button><button data-a="tab" data-v="rules">Правила</button><button data-a="tab" data-v="info">Эффекты</button></nav>
+<div class="cols" id="board"><section><div id="pl" hidden></div><div id="lw"><div id="list"></div><div class="bar" id="adm" hidden><input id="name" placeholder="Ник"><button data-a="add">Добавить игрока</button></div></div></section>
+<section><div id="pr" hidden></div><div id="rw"><div id="card"></div><div id="ctl" hidden>
+<div class="bar"><input id="game" placeholder="Игра"><input id="par" type="number" step="0.1" placeholder="HLTB, часов"><input id="nav" placeholder="Штурман"><button data-a="game">Сохранить игру</button><button data-a="hltb">Найти на HLTB</button></div>
+<div class="bar"><button data-a="timer">Старт / пауза</button><button data-a="finish">Пройдено</button><button data-a="drop">Дроп</button></div>
+<input id="rate" placeholder="Оценка из 10"><textarea id="note" placeholder="Комментарий к игре (сохранится при «Пройдено» или «Дроп»)"></textarea>
+<div class="bar"><button data-a="roll" data-v="c">🎲 Заряженная</button><button data-a="roll" data-v="o">🎲 Обычная</button><button data-a="roll" data-v="g">🎲 Гнусная</button><select id="target" aria-label="Цель гнусности"></select></div>
+<div class="bar" id="adm2" hidden><input id="adj" type="number" placeholder="±крон"><button data-a="adj">Начислить</button><input id="link" readonly aria-label="Личная ссылка игрока">
+<select id="col" aria-label="Кубик"><option value="kz">Заряженные</option><option value="ko">Обычные</option><option value="kg">Гнусные</option></select><input id="n" type="number" value="1" aria-label="Сколько"><button data-a="give">Выдать кубы</button><button data-a="del">Удалить игрока</button></div></div></div></section></div>
+<section id="rules" hidden></section><div class="grid" id="info" hidden></div><p id="msg">Загружаю…</p></main>
+<script>
+const TOKEN=<?!= JSON.stringify(token) ?>,BASE=<?!= JSON.stringify(base) ?>;
+let manage=false,sure='',S={players:[],effects:[],runs:[],skins:[]},sel='',off=0,busy=false,last='',open=null,filled='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const secs=p=>Number(p.acc||0)+(p.start?(Date.now()+off-p.start)/1000:0);
+const hms=s=>[s/3600,s/60%60,s%60].map(x=>String(Math.max(0,Math.floor(x))).padStart(2,'0')).join(':');
+const P=id=>S.players.find(p=>p.id===id);
+const fx=n=>S.effects.find(e=>e.name===n)||{name:n,icon:'❔',text:''};
+const can=id=>S.admin||S.me===id;
+const media=(u,play,cls)=>/\.(webm|mp4)(\?|$)/i.test(u)?`<video class="${cls||''}" src="${esc(u)}" muted loop playsinline ${play?'autoplay':'preload="auto"'}></video>`:`<img class="${cls||''}" src="${esc(u)}" alt="">`;
+const icon=(e,big)=>e.img||(big&&e.anim)?media(big&&e.anim||e.img,big):`<i>${esc(e.icon)}</i>`;
+const dice=p=>`<div class="dice">${[['kz','🟨','Заряженные броски'],['ko','⬜','Обычные броски'],['kg','⬛','Гнусные броски'],['got','💩','Гнусностей получено']].map(d=>`<span tabindex="0" data-tip="${d[2]}">${d[1]} ${Number(p[d[0]])||0}</span>`).join('')}</div>`;
+const shelf=p=>`<div class="line">Эффекты [ ${p.fx.length} ]</div><div class="car"><button class="arr" data-a="scroll" data-v="-1" aria-label="Листать влево">‹</button><div class="shelf">${p.fx.map((n,i)=>{const e=fx(n);return `<button class="fx ${e.bad?'bad':''}" data-a="fx" data-v="${i}" data-id="${esc(p.id)}" data-tip="${esc(n)}: в инвентаре"><u>◆</u>${esc(n)}<span class="m">${icon(e)}</span></button>`}).join('')||'<p>Полка эффектов пуста.</p>'}</div><button class="arr" data-a="scroll" data-v="1" aria-label="Листать вправо">›</button></div>`;
+const diamond=p=>{const u=(S.art||{})[p.online?'on':'off'],t=p.online?'В сети':'Не в сети';return u?`<img class="dm" src="${esc(u)}" alt="${t}" title="${t}">`:`<span class="dm ${p.online?'on':''}" title="${t}"></span>`};
+function md(t){return esc(t).split('\n').map(l=>{l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const h=l.match(/^(#{1,4}) (.*)/);if(h)return `<h${h[1].length+1}>${h[2]}</h${h[1].length+1}>`;if(/^\s*[-*] /.test(l))return `<div>• ${l.replace(/^\s*[-*] /,'')}</div>`;if(/^\|[-| :]+\|$/.test(l))return '';return l?`<p>${l}</p>`:''}).join('')}
+function card(){const p=P(sel);const old=$('#card .shelf'),x=old?old.scrollLeft:0;
+$('#card').innerHTML=p?`<div class="top"><h2>${esc(p.name)}</h2>${dice(p)}</div><div class="mid">${p.cover?`<img class="cover" src="${esc(p.cover)}" alt=""><br>`:''}<b>${p.start?'Идёт ран':p.game?'На паузе':'Не в забеге'}</b><div>${esc(p.game||'без игры')}${p.par?', HLTB '+Number(p.par)+' ч':''}${p.nav?', штурман '+esc(p.nav):''}</div><div class="t" id="t">${hms(secs(p))}</div><p>${esc(p.log)}</p><div class="bar" style="justify-content:center"><button data-a="profile">Игрок</button>${can(p.id)?'<button data-a="manage">Управление</button>':''}</div></div>${shelf(p)}`:'';
+if($('#card .shelf'))$('#card .shelf').scrollLeft=x;
+$('#ctl').hidden=!p||!can(sel)||!manage;if(!p)return;
+if(filled!==p.id+p.game){filled=p.id+p.game;$('#game').value=p.game;$('#par').value=p.par||'';$('#nav').value=p.nav;$('#rate').value=$('#note').value='';$('#note').style.height=''}
+const t=$('#target').value;$('#target').innerHTML=S.players.map(x=>`<option value="${esc(x.id)}">на ${esc(x.name)}</option>`).join('');if(P(t))$('#target').value=t;
+$('#link').value=p.code?BASE+'?me='+p.code:''}
+function modal(){const prof=!!open&&open.fx===undefined,eff=!!open&&!prof;
+$('#pl').hidden=!prof;$('#lw').hidden=prof;$('#pr').hidden=!open;$('#rw').hidden=!!open;
+if(!open){$('#pl').innerHTML=$('#pr').innerHTML='';return}
+const p=P(open.id);
+if(open.fx!==undefined){const e=fx(open.fx);$('#pl').innerHTML='';$('#pr').innerHTML=`<div class="big">${icon(e,true)}</div><div><h2>${esc(e.name)}</h2><p>${esc(e.text)}</p><b style="color:${e.bad?'#8c2f22':'#2f6b35'}">${e.bad?'Негативный':'Позитивный'}</b><div class="bar">${p&&open.i!==undefined&&can(p.id)?'<button data-a="use">Использован, убрать</button>':''}<button data-a="close">Назад</button></div></div>`;return}
+if(!p){open=null;return modal()}
+const skins=S.skins.filter(s=>s.name===p.name&&s.url),k=skins.length?(open.skin%skins.length+skins.length)%skins.length:0;
+const arrows=a=>`<button data-a="${a}" data-v="-1" aria-label="Назад">‹</button> <button data-a="${a}" data-v="1" aria-label="Вперёд">›</button>`;
+const runs=S.runs.filter(r=>r.id===p.id);
+$('#pl').innerHTML=`${skins.length?media(skins[k].url,true,'skin'):'<svg class="skin" viewBox="0 0 100 200" aria-label="Силуэт"><g fill="#4a362699"><circle cx="50" cy="35" r="22"/><path d="M15 195V100q0-35 35-35t35 35v95z"/></g></svg>'}${skins.length>1?'<div class="bar">'+arrows('skin')+'</div>':''}<h2>#${S.players.indexOf(p)+1}</h2>${p.start?'🟢 ран идёт':'⚪ не в забеге'}`;$('#pr').innerHTML=`<div class="bar">${arrows('who')}<button data-a="close">Назад</button></div><h2>${esc(p.name)}</h2><h3>${Number(p.kr)} крон</h3>${dice(p)}<p>В игре ${hms(Number(p.total)+secs(p))}, пройдено ${Number(p.done)}, дропов ${Number(p.drop)}, стрик ${Number(p.streak)||0}</p>
+<div class="runs">${runs.map(r=>{const best=Math.min(...S.runs.filter(x=>x.game===r.game&&x.res==='Пройдено').map(x=>x.secs));return `<div class="run">${r.cover?`<img src="${esc(r.cover)}" alt="">`:''}<b>${esc(r.game)}</b><br>${hms(r.secs)}, HLTB ${hms(r.par*3600)}<br>${esc(r.res)}${r.rate?', оценка '+esc(r.rate):''}, +${Number(r.kr)} крон${r.res==='Пройдено'&&r.secs===best?', лучшее время':''}<p>${esc(r.note)}</p></div>`}).join('')||'Игр пока нет.'}</div>`}
+function render(){
+if(!P(sel))sel=S.me||(S.players[0]||{}).id||'';
+$('#adm').hidden=$('#adm2').hidden=!S.admin;
+$('#list').innerHTML=S.players.map((p,i)=>`<button class="row ${p.id===sel?'on':''}" data-a="sel" data-v="${esc(p.id)}">${diamond(p)}<em>${i+1}</em><span><span class="nm">${esc(p.name)}</span><br><small>${p.game?esc(p.game)+', <span data-t="'+esc(p.id)+'">'+hms(secs(p))+'</span>':'без игры'}</small></span><b>${Number(p.kr)}</b></button>`).join('')||'Игроков пока нет.';
+card();
+$('#info').innerHTML=S.effects.map(e=>`<button class="card fx ${e.bad?'bad':''}" style="width:auto" data-a="fx" data-n="${esc(e.name)}"><span class="m">${icon(e)}</span><b>${esc(e.name)}</b><br>${esc(e.text)}</button>`).join('');
+$('#rules').innerHTML=S.rules?md(S.rules):'<p>Вставьте ссылку на MD-файл в лист «Картинки», строка «правила».</p>';
+const a=S.art||{};
+if(a.logo&&!$('#title img'))$('#title').innerHTML=`<img src="${esc(a.logo)}" alt="NASRUN">`;
+if(a.bg&&!$('#bgv')){if(/\.(webm|mp4)(\?|$)/i.test(a.bg)){document.body.insertAdjacentHTML('afterbegin',media(a.bg,true));document.body.firstChild.id='bgv';document.body.style.background='#232d38'}else document.body.style.backgroundImage=`url("${a.bg}")`}
+}
+function got(s){off=s.now-Date.now();const key=JSON.stringify(Object.assign({},s,{now:0}));S=s;$('#msg').textContent='';if(key!==last){last=key;render();if(open&&open.fx===undefined)modal()}}
+const fail=e=>{busy=false;$('#msg').textContent=e.message};
+const load=()=>{if(!busy)google.script.run.withSuccessHandler(got).withFailureHandler(fail).getState(TOKEN)};
+function send(a,id,v){if(busy)return;busy=true;$('#msg').textContent='Сохраняю…';google.script.run.withSuccessHandler(s=>{busy=false;got(s)}).withFailureHandler(fail).act(TOKEN,a,id,v)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;let v=b.dataset.v;
+if(a==='tab'){['board','rules','info'].forEach(i=>$('#'+i).hidden=i!==v);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b))}
+else if(a==='sel'){sel=v;open=null;manage=false;sure='';modal();render()}
+else if(a==='manage'){manage=!manage;card()}
+else if(a==='scroll')$('#card .shelf').scrollBy({left:v*260})
+else if(a==='del'){if(sure!==sel){sure=sel;b.textContent='Точно удалить? Нажмите ещё раз'}else{send('del',sel);sure='';b.textContent='Удалить игрока'}}
+else if(a==='profile'){open={id:sel,skin:0};modal()}
+else if(a==='fx'){if(b.dataset.n)document.querySelector('[data-v=board]').click();open=b.dataset.n?{fx:b.dataset.n}:{id:b.dataset.id,i:+v,fx:P(b.dataset.id).fx[v]};modal()}
+else if(a==='close'){open=null;modal()}
+else if(a==='skin'){open.skin+=+v;modal()}
+else if(a==='who'){const n=S.players.length,i=S.players.indexOf(P(open.id));open={id:S.players[(i+ +v+n)%n].id,skin:0};modal()}
+else if(a==='use'){send('use',open.id,open.i);open=null;modal()}
+else if(a==='hltb')window.open('https://howlongtobeat.com/?q='+encodeURIComponent($('#game').value),'_blank');
+else{if(a==='add'){v=$('#name').value.trim();if(!v)return;$('#name').value=''}
+if(a==='game')v={game:$('#game').value,par:$('#par').value,nav:$('#nav').value};
+if(a==='finish'||a==='drop')v={rate:$('#rate').value,note:$('#note').value};
+if(a==='roll')v={type:v,target:$('#target').value};
+if(a==='give')v={col:$('#col').value,n:$('#n').value};
+if(a==='adj'){v=$('#adj').value;$('#adj').value=''}
+send(a,sel,v)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
+setInterval(()=>{document.querySelectorAll('[data-t]').forEach(x=>{const q=P(x.dataset.t);if(q)x.textContent=hms(secs(q))});const p=P(sel);if(p&&p.start&&$('#t'))$('#t').textContent=hms(secs(p))},1000);
+load();setInterval(load,10000);
+</script></body></html>
