@@ -33,13 +33,13 @@ body{-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 img{display:block;border:0}
 
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;overflow:clip;font-family:var(--f-t);color:var(--ink);background:#141b20}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;overflow:clip;font-family:var(--f-t);color:var(--ink);background:#0000;z-index:1}
 
-#bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#1c262d url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/bg-day.webp') center/cover no-repeat}
+#bgv{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;background:#101820}
 #logo{position:absolute;left:calc(var(--bx) + 108*var(--k));top:calc(var(--by) + 936*var(--k));width:calc(420*var(--k));z-index:4;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 calc(2*var(--k)) calc(4*var(--k)) #0008)}
 #bgv.dead{display:none}
 #board{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
-#shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,#0000 40%,#00000066 100%)}
+#shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,#0000 40%,#00000066 100%)}
 
 /* ── верхнее меню ── */
 #nav{position:absolute;left:0;right:0;top:calc(var(--by) + 58*var(--k));height:calc(78*var(--k));z-index:20;display:flex;align-items:center;justify-content:center;gap:14px}
@@ -125,7 +125,7 @@ img{display:block;border:0}
 button.pname{cursor:pointer;transition:color .15s}
 button.pname:hover{color:#5b4322}
 .dice{display:flex;align-items:flex-end;gap:calc(9*var(--k));padding-top:calc(2*var(--k))}
-.die{display:flex;flex-direction:column-reverse;align-items:center;gap:calc(1*var(--k))}
+.die{display:flex;flex-direction:column-reverse;align-items:center;gap:calc(1*var(--k));cursor:default}
 .die i{width:calc(34*var(--k));height:calc(34*var(--k));background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 calc(2*var(--k)) calc(3*var(--k)) #0004)}
 .die b{font:400 calc(15*var(--k))/1 var(--f-d);color:#3d3122;letter-spacing:calc(.3*var(--k));margin-bottom:calc(3*var(--k))}
 .slotc{display:flex;flex-direction:column;align-items:center;gap:0;margin-left:calc(3*var(--k))}
@@ -457,9 +457,9 @@ button.pname:hover{color:#5b4322}
 </style>
 </head>
 <body>
+<video id="bgv" autoplay muted loop playsinline></video>
+<div id="shade"></div>
 <div id="stage">
-  <video id="bgv" autoplay muted loop playsinline poster="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/bg-day.webp"></video>
-  <div id="shade"></div>
   <img id="board" src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/board-place.webp" alt="">
   <img id="logo" src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/logo-nasrun-2027.webp" alt="NASRUN 2027">
 
@@ -491,8 +491,7 @@ var TOKEN = /^[\w-]+$/.test(BOOT_TAG) ? BOOT_TAG : '';
 var RAW = 'https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/';
 
 var TEX = {
-  bg: RAW + 'Textures/bg-day.webp',
-  video: RAW + 'Background/Background.webm',
+  video: RAW + 'Background/Background_day.webm',
   cubeGold: RAW + 'Textures/cube-gold.webp',
   cubeWhite: RAW + 'Textures/cube-white.webp',
   cubeGnus: RAW + 'Textures/cube-gnus.webp',
@@ -609,31 +608,102 @@ function vol(key, def) {
   if (isFinite(v)) return Math.max(0, Math.min(1, v));
   return num(S && S.config && S.config[key + 'Volume'], def);
 }
-var musicEl = null, ambEl = null;
-function play(key, vol) {
+var musicEl = null, ambEl = null, musicIdx = 0, ambSrc = '', bgState = '';
+var PERIOD_RANGE = {morning: [0, 8], day: [8, 16], evening: [16, 24], night: [24, 32]};
+var PERIOD_AMB = {
+  morning: 'Audio/ambient/AMB_Menu_Morning.mp3',
+  day: 'Audio/ambient/AMB_Menu_Day.mp3',
+  evening: 'Audio/ambient/AMB_Menu_Evening.mp3',
+  night: 'Audio/ambient/AMB_Menu_Night.mp3'
+};
+function period_() {
+  var h = new Date().getHours();
+  if (h >= 5 && h < 11) return 'morning';
+  if (h >= 11 && h < 17) return 'day';
+  if (h >= 17 && h < 22) return 'evening';
+  return 'night';
+}
+function night_() { var h = new Date().getHours(); return h < 6 || h >= 20; }
+function musicSrc(i) { return RAW + 'Audio/music/menu/Music-' + ('00' + (i + 1)).slice(-3) + '.mp3'; }
+function volumes() {
+  if (musicEl) { musicEl.volume = vol('music', 0.2); musicEl.muted = !audioOn; }
+  if (ambEl) { ambEl.volume = vol('ambient', 0.35); ambEl.muted = !audioOn; }
+}
+function nextTrack(step) {
+  var r = PERIOD_RANGE[period_()];
+  var n = r[1] - r[0];
+  musicIdx = r[0] + (((musicIdx - r[0] + (step === undefined ? 1 : step)) % n) + n) % n;
+  musicEl = new Audio(musicSrc(musicIdx));
+  musicEl.loop = false;
+  musicEl.addEventListener('ended', function () {
+    if (audioOn) nextTrack(1);
+  });
+  volumes();
+  if (audioOn) musicEl.play().catch(function () {});
+}
+function play(key, volume) {
   if (!audioOn || !SFX[key]) return;
   try {
     var a = new Audio(SFX[key]);
-    a.volume = Math.min(1, num(vol) || vol('ui', 0.5));
+    a.volume = Math.min(1, num(volume) || vol('ui', 0.5));
     var pr = a.play();
     if (pr && pr.catch) pr.catch(function () {});
   } catch (e) {}
 }
-function syncAudio() {
+function syncAudio(force) {
   if (!S || !S.config) return;
   var c = S.config;
-  if (c.musicUrl && !musicEl) {
-    musicEl = new Audio(c.musicUrl);
+  var src = c.musicUrl || '';
+  if (force || (!musicEl && !src)) {
+    if (musicEl) { musicEl.pause(); musicEl = null; }
+    if (src) {
+      musicEl = new Audio(src);
+      musicEl.loop = true;
+      volumes();
+      if (audioOn) musicEl.play().catch(function () {});
+    } else {
+      var r = PERIOD_RANGE[period_()];
+      musicIdx = r[0] - 1;
+      nextTrack(1);
+    }
+  } else if (src && musicEl && musicEl.src.indexOf(src) < 0) {
+    musicEl.pause(); musicEl = null;
+    musicEl = new Audio(src);
     musicEl.loop = true;
-    musicEl.play().catch(function () {});
-  } else if (!c.musicUrl && musicEl) { musicEl.pause(); musicEl = null; }
-  if (c.ambientUrl && !ambEl) {
-    ambEl = new Audio(c.ambientUrl);
+    volumes();
+    if (audioOn) musicEl.play().catch(function () {});
+  } else if (!src && musicEl) {
+    var rng = PERIOD_RANGE[period_()];
+    if (musicIdx < rng[0] || musicIdx >= rng[1]) nextTrack(0);
+  }
+  var want = c.ambientUrl || (RAW + PERIOD_AMB[period_()]);
+  if (want !== ambSrc) {
+    if (ambEl) ambEl.pause();
+    ambSrc = want;
+    ambEl = new Audio(want);
     ambEl.loop = true;
-    ambEl.play().catch(function () {});
-  } else if (!c.ambientUrl && ambEl) { ambEl.pause(); ambEl = null; }
-  if (musicEl) { musicEl.volume = vol('music', 0.2); musicEl.muted = !audioOn; }
-  if (ambEl) { ambEl.volume = vol('ambient', 0.35); ambEl.muted = !audioOn; }
+    volumes();
+    if (audioOn) ambEl.play().catch(function () {});
+  }
+  volumes();
+}
+function syncBg(force) {
+  var want = night_() ? 'night' : 'day';
+  var v = document.getElementById('bgv');
+  if (!v) return;
+  if (!force && bgState === want) return;
+  bgState = want;
+  v.onerror = function () { v.classList.add('dead'); };
+  v.src = RAW + 'Background/Background_' + want + '.webm';
+  var pr = v.play();
+  if (pr && pr.catch) pr.catch(function () {});
+}
+function resumeAudio() {
+  if (!audioOn) return;
+  if (musicEl && musicEl.paused) { var p = musicEl.play(); if (p && p.catch) p.catch(function () {}); }
+  if (ambEl && ambEl.paused) { var q = ambEl.play(); if (q && q.catch) q.catch(function () {}); }
+  var v = document.getElementById('bgv');
+  if (v && v.paused) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
 }
 
 /* ── сервер ── */
@@ -776,10 +846,10 @@ function listHtml() {
 
 function diceHtml(p) {
   return '<div class="dice">' +
-    '<span class="die"><i style="background-image:url(' + TEX.cubeGold + ')"></i><b>x' + num(p.kz) + '</b></span>' +
-    '<span class="die"><i style="background-image:url(' + TEX.cubeWhite + ')"></i><b>x' + num(p.ko) + '</b></span>' +
-    '<span class="die"><i style="background-image:url(' + TEX.cubeGnus + ')"></i><b>x' + num(p.kg) + '</b></span>' +
-    '<span class="slotc"><b>' + num(p.drop) + '/4</b><i></i></span>' +
+    '<span class="die tip"><i style="background-image:url(' + TEX.cubeGold + ')"></i><b>x' + num(p.kz) + '</b><span class="tipB dn">Количество заряженных бросков</span></span>' +
+    '<span class="die tip"><i style="background-image:url(' + TEX.cubeWhite + ')"></i><b>x' + num(p.ko) + '</b><span class="tipB dn">Количество обычных бросков</span></span>' +
+    '<span class="die tip"><i style="background-image:url(' + TEX.cubeGnus + ')"></i><b>x' + num(p.kg) + '</b><span class="tipB dn">Количество гнусных бросков</span></span>' +
+    '<span class="slotc tip"><b>' + num(p.drop) + '/4</b><i></i><span class="tipB dn">Количество дропов</span></span>' +
   '</div>';
 }
 
@@ -1433,7 +1503,9 @@ function doAction(node) {
     case 'sound':
       audioOn = !audioOn;
       localStorage.setItem('nasrun.audio', audioOn ? '1' : '0');
-      syncAudio(); play('click'); renderNav(); return;
+      if (!audioOn) { if (musicEl) musicEl.pause(); if (ambEl) ambEl.pause(); }
+      else syncAudio(true);
+      play('click'); renderNav(); return;
 
     case 'settings':
       play('click');
@@ -1509,6 +1581,7 @@ function doAction(node) {
   }
 }
 
+document.addEventListener('pointerdown', resumeAudio, true);
 document.getElementById('stage').addEventListener('click', function (e) {
   var node = e.target.closest ? e.target.closest('[data-do]') : null;
   if (node) { e.preventDefault(); doAction(node); }
@@ -1555,9 +1628,8 @@ function bootError(msg) {
 
 function start() {
   resize();
-  var v = document.getElementById('bgv');
-  v.src = TEX.video;
-  v.addEventListener('error', function () { v.classList.add('dead'); });
+  syncBg(true);
+  setInterval(function () { syncBg(); syncAudio(); }, 60000);
   load().then(function (res) {
     apply(res);
     document.getElementById('boot').className = 'hide';
