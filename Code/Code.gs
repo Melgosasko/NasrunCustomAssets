@@ -58,7 +58,8 @@ const DEFAULT_SETTINGS = {
   'ссылка клик': '',
   'громкость музыки': '0.2',
   'громкость эмбиента': '0.35',
-  'громкость интерфейса': '0.5'
+  'громкость интерфейса': '0.5',
+  'ивент на паузе': '0'
 };
 
 function setup() {
@@ -377,9 +378,11 @@ function getState(token) {
       clickUrl: String(s['ссылка клик'] || ''),
       musicVolume: clamp_(s['громкость музыки'], 0, 1, 0.2),
       ambientVolume: clamp_(s['громкость эмбиента'], 0, 1, 0.35),
-      uiVolume: clamp_(s['громкость интерфейса'], 0, 1, 0.5)
+      uiVolume: clamp_(s['громкость интерфейса'], 0, 1, 0.5),
+      paused: String(s['ивент на паузе'] || '0') === '1'
     } : null,
-    rules: rules_()
+    rules: rules_(),
+    eventPaused: String(s['ивент на паузе'] || '0') === '1'
   };
 }
 
@@ -402,6 +405,7 @@ function saveSettings_(v) {
   if (v.musicVolume !== undefined) setSetting_('громкость музыки', String(clamp_(v.musicVolume, 0, 1, 0.2)));
   if (v.ambientVolume !== undefined) setSetting_('громкость эмбиента', String(clamp_(v.ambientVolume, 0, 1, 0.35)));
   if (v.uiVolume !== undefined) setSetting_('громкость интерфейса', String(clamp_(v.uiVolume, 0, 1, 0.5)));
+  if (v.paused !== undefined) setSetting_('ивент на паузе', v.paused ? '1' : '0');
 }
 
 function act(token, action, id, v) {
@@ -451,6 +455,7 @@ function act(token, action, id, v) {
       };
 
       if (action === 'game') {
+        if (String(settings_()['ивент на паузе'] || '0') === '1') throw new Error('Ивент на паузе — новые игры не принимаются');
         const oldGame = String(p.game || '');
         p.game = text_(v.game, 120);
         p.nav = text_(v.nav, 60);
@@ -473,13 +478,19 @@ function act(token, action, id, v) {
       if (action === 'finish') {
         const s = secs_(p);
         if (!s || !p.par) throw new Error('Нужны HLTB и время на таймере');
-        const k = Math.round(Math.min(200, Math.max(50, 100 * num_(p.par) * 3600 / s)));
+        let k = Math.round(Math.min(200, Math.max(50, 100 * num_(p.par) * 3600 / s)));
+        const actNames = activeRows_().filter(a => a.id === String(p.id) && a.game === String(p.game)).map(a => a.effect);
+        const mods = [];
+        if (actNames.indexOf('Масло против чудовищ') >= 0) { k = Math.round(k * 1.15); mods.push('Масло: +15%'); }
+        if (actNames.indexOf('Половинчатый') >= 0) { k = Math.round(k * 0.5); mods.push('Половинчатый: −50%'); }
+        if (actNames.indexOf('Ржавая подкова') >= 0) { k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
         const nav = list.find(x => x.name === p.nav && x.id !== p.id);
         if (nav) { nav.kr = num_(nav.kr, 0) + Math.round(k * 0.3); save_(nav); }
         p.kr = num('kr') + k; p.done = num('done') + 1; p.streak = num('streak') + 1;
         p.kz = num('kz') + 1; p.ko = num('ko') + 1;
         if (p.streak % 2 === 0) p.kg = num('kg') + 1;
         end('Пройдено', k);
+        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + k + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: k};
       }
 
       if (action === 'drop') {
@@ -525,19 +536,22 @@ function act(token, action, id, v) {
             }
           } else {
             if (name === 'Зараза' || name === 'Игни') {
-              const positives = active.filter(a => a.id === String(p.id) && a.game === String(p.game) && effectByName(a.effect).category === 'positive');
-              if (positives.length) {
-                const victim = positives[Math.floor(Math.random() * positives.length)];
+              const armor = active.find(a => a.id === String(p.id) && a.game === String(p.game) && a.effect === 'Доспех Медведя');
+              const positives = active.filter(a => a.id === String(p.id) && a.game === String(p.game) && effectByName(a.effect).category === 'positive' && a.effect !== 'Доспех Медведя');
+              const victim = armor || (positives.length ? positives[Math.floor(Math.random() * positives.length)] : null);
+              if (victim) {
                 const rest = active.filter(a => a !== victim);
                 writeActive_(rest);
                 logEffect_(p.id, p.name, name, 'сжёг', 0, p.game, victim.effect);
+                p.log = name + ' сжёг ' + victim.effect;
+                notice = {id: Date.now() + '_burn', kind: 'burn', title: 'Эффект сгорел', text: name + ' забрал ' + victim.effect, effect: victim.effect, kr: 0};
               }
             }
             active.push({id: p.id, player: p.name, effect: name, when: new Date(), game: p.game});
             writeActive_(active);
             fx.splice(idx, 1);
             logEffect_(p.id, p.name, name, 'активирован', 0, p.game, '');
-            p.log = 'Активирован эффект ' + name;
+            if (!notice) p.log = 'Активирован эффект ' + name;
           }
         }
       }
@@ -558,6 +572,25 @@ function act(token, action, id, v) {
           logEffect_(t.id, t.name, e.name, 'начислено автоматически', imm, t.game || '', t.id === p.id ? '' : p.name);
           t.log = 'Автоматически: ' + e.name + (imm > 0 ? ', +' : ', ') + imm + ' крон';
           noticeText = e.name + ': ' + (imm > 0 ? '+' : '') + imm + ' крон начислено автоматически';
+        } else if (e.name === 'Зараза' || e.name === 'Игни') {
+          const actRows = activeRows_();
+          const mine = actRows.filter(a => a.id === String(t.id) && String(a.game) === String(t.game || ''));
+          const armor = mine.find(a => a.effect === 'Доспех Медведя');
+          const pos = mine.filter(a => effectByName(a.effect).category === 'positive' && a.effect !== 'Доспех Медведя');
+          const victim = armor || (pos.length ? pos[Math.floor(Math.random() * pos.length)] : null);
+          if (victim) {
+            writeActive_(actRows.filter(a => a !== victim));
+            logEffect_(t.id, t.name, e.name, 'сжёг', 0, t.game || '', victim.effect);
+            t.log = e.name + ' сжёг ' + victim.effect;
+            noticeText = e.name + ': автоматически сгорел ' + victim.effect;
+          } else {
+            const tfx = split_(t.fx);
+            tfx.push(e.name);
+            t.fx = tfx.join(';');
+            logEffect_(t.id, t.name, e.name, 'выпал', 0, t.game || '', t.id === p.id ? '' : p.name);
+            t.log = t === p ? 'Выпало ' + e.name : 'Получено: ' + e.name;
+            noticeText = e.name + ': положительных эффектов нет, лежит в инвентаре';
+          }
         } else {
           const tfx = split_(t.fx);
           tfx.push(e.name);

@@ -20,9 +20,9 @@ for i, n in enumerate(names):
         'start': 0, 'acc': 3600 * (i % 9 + 1), 'done': 12 - (i % 7), 'drop': i % 4, 'total': 3600 * 40,
         'fx': '', 'log': logs[i], 'code': 'c%d' % i, 'kz': i % 3, 'ko': (i + 1) % 3, 'kg': 1 if i % 5 == 0 else 0,
         'streak': i % 4, 'got': 2, 'release': '', 'active': [], 'cover': '', 'online': i < 9,
-        'skins': ['https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred.webp',
+        'skins': ['https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png',
                   'https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Slark_Default.png']
-        if i == 1 else (['https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred.webp'] if i % 2 else [])
+        if i == 1 else (['https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png'] if i % 2 else [])
     })
 
 players[1]['game'] = 'The Witcher 3: Wild Hunt'
@@ -105,7 +105,8 @@ state = {
     'adminSettings': {'pool': 'The Witcher 3 | 51.5\nHades II | 22', 'pointauc': 'https://pointauc.com',
                       'poolInfo': 'Пул сезона: 214 игр', 'musicUrl': '', 'ambientUrl': '', 'clickUrl': '',
                       'musicVolume': 0.2, 'ambientVolume': 0.35, 'uiVolume': 0.5},
-    'rules': rules
+    'rules': rules,
+    'base': 'https://script.google.com/macros/s/demo/exec'
 }
 
 MOCK = """<script>
@@ -143,6 +144,9 @@ window.__MOCK = __STATE__;
 })();
 </script>"""
 
-html = src.replace('<?= token ?>', 'admin').replace('<!--mock-->', MOCK.replace('__STATE__', json.dumps(state, ensure_ascii=False)))
+html = src.replace('<?= token ?>', 'admin').replace('<?= base ?>', 'https://script.google.com/macros/s/demo/exec')
+html = html.replace("https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/", "Textures/")
+html = html.replace('<!--mock-->', MOCK.replace('__STATE__', json.dumps(state, ensure_ascii=False)))
+
 (ROOT / '.preview' / 'index.html').write_text(html, encoding='utf-8')
 print('ok', len(html))
