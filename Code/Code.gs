@@ -1,12 +1,13 @@
-const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got'.split(',');
-const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты'];
+const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release'.split(',');
+const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз'];
 const HISTORY = ['когда','id','игрок','эффект','действие','кроны','игра','цель'];
 const ACTIVE = ['id','игрок','эффект','когда','игра'];
 const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны'];
 const GAME_HEAD = ['название','часов HLTB','обложка (https)'];
+const RAW_RULES = 'https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/RULES.md';
 
 const EFFECTS = [
-  {name:'Заказ на чудовище', icon:'🐲', dice:'c', category:'positive', immediate:20, text:'Крон сразу +20', details:'Выпадает в инвентарь. При нажатии «Использовать» сразу начисляет +20 крон. Кроны не начисляются автоматически в момент выпадения.'},
+  {name:'Заказ на чудовище', icon:'🐲', dice:'c', category:'positive', immediate:20, text:'Крон сразу +20', details:'Срабатывает автоматически в момент выпадения: сразу начисляет +20 крон и показывает уведомление. В инвентарь не попадает.'},
   {name:'Гром', icon:'⚡', dice:'c', category:'positive', text:'Самая лёгкая сложность', details:'Позволяет проходить текущую игру на самой лёгкой доступной сложности. Действует только на ту игру, к которой привязан активный эффект; после завершения или дропа игры сгорает.'},
   {name:'Ведьмачье чутьё', icon:'🐺', dice:'c', category:'positive', text:'Любые гайды, спидраны и глитчи; штурман может смотреть стрим', details:'Снимает обычные ограничения на разведку и источники помощи: можно пользоваться любыми гайдами, спидранами и глитчами, а штурман может смотреть стрим. Эффект действует на текущую игру.'},
   {name:'Zoltan.gif', icon:'🪓', dice:'c', category:'positive', text:'Друг помогает в коопе или становится вторым штурманом', details:'На текущую игру можно взять помощника: друг играет в кооперативе либо становится вторым штурманом рядом с основным. Помощник не получает отдельные кроны, если ведущий не решит иначе.'},
@@ -14,13 +15,13 @@ const EFFECTS = [
   {name:'Масло против чудовищ', icon:'🧪', dice:'c', category:'positive', text:'+15% крон за игру, объявить до ролла', details:'Увеличивает итоговые кроны за текущую игру на 15%. Об использовании нужно объявить ведущему до броска кубиков или до начала игры, чтобы бонус не потерялся.'},
   {name:'Белый мёд', icon:'🍯', dice:'c', category:'positive', text:'Снимает негативный эффект или блокирует следующий', details:'При применении снимает один отрицательный активный эффект с текущей игры. Если отрицательных эффектов сейчас нет, «Белый мёд» остаётся защитой и блокирует следующий полученный негативный эффект.'},
   {name:'Второе дыхание', icon:'🫁', dice:'c', category:'passive', text:'Третья попытка', details:'Даёт дополнительную, третью попытку на текущую игру: после двух провалов или дропов можно попробовать ещё раз без потери слота. Эффект расходуется, когда попытка действительно понадобилась.'},
-  {name:'Заказ на трупоеда', icon:'🦴', dice:'o', category:'positive', immediate:10, text:'Крон сразу +10', details:'Выпадает в инвентарь. При нажатии «Использовать» сразу начисляет +10 крон. Кроны не начисляются автоматически в момент выпадения.'},
+  {name:'Заказ на трупоеда', icon:'🦴', dice:'o', category:'positive', immediate:10, text:'Крон сразу +10', details:'Срабатывает автоматически в момент выпадения: сразу начисляет +10 крон и показывает уведомление. В инвентарь не попадает.'},
   {name:'Выгодная позиция', icon:'🏔️', dice:'o', category:'passive', text:'+5 крон за каждое место в таблице', details:'Пассивный бонус на текущую игру: после её завершения добавляет +5 крон за каждое место, которое игрок занимает в таблице на момент расчёта. Точный порядок начисления фиксирует ведущий.'},
   {name:'Пурга', icon:'🌨️', dice:'o', category:'passive', text:'Следующий дроп не тратит слот', details:'Следующий дроп не считается использованным слотом и не обнуляет прогресс. Если на игроке одновременно висит «Черешня», оба эффекта сгорают при попытке использовать дроп.'},
   {name:'Доспех Медведя', icon:'🐻', dice:'o', category:'passive', text:'Блокирует следующую потерю положительного эффекта', details:'Защищает один положительный эффект от потери или сгорания. Когда другой эффект должен забрать положительный эффект, «Доспех Медведя» тратится вместо него.'},
   {name:'Wordle', icon:'🔤', dice:'o', category:'positive', text:'Wordle: 1–2 попытки +25, 3–4 +15, 5 ничего, 6 −10, не угадал −25', details:'Мини-игра на угадывание слова из пяти букв. Угадал за 1–2 попытки — +25 крон, за 3–4 — +15, за 5 — без бонуса, за 6 — −10 крон. Если слово не угадано, −25 крон. Результат применяется после подтверждения ведущим.'},
   {name:'Соломинки', icon:'🌾', dice:'o', category:'positive', text:'До 5 бросков d6. Бросок N проигран, если выпало N или меньше: −25. Иначе можно забрать 5, 10, 20, 30 или 50', details:'Игрок делает до пяти бросков шестигранника. На N-м броске попытка проиграна, если выпало N или меньше; тогда итог −25 крон. Если все нужные броски удачны, можно забрать один из призов: 5, 10, 20, 30 или 50 крон — чем больше приз, тем выше риск.'},
-  {name:'Коровья лепёха', icon:'💩', dice:'o', category:'negative', immediate:-15, text:'−15 крон сразу', details:'Выпадает в инвентарь. При нажатии «Использовать» сразу списывает 15 крон. Кроны не списываются автоматически в момент выпадения.'},
+  {name:'Коровья лепёха', icon:'💩', dice:'o', category:'negative', immediate:-15, text:'−15 крон сразу', details:'Срабатывает автоматически в момент выпадения: сразу списывает 15 крон и показывает уведомление. В инвентарь не попадает.'},
   {name:'Черешня', icon:'🍒', dice:'o', category:'negative', text:'Дроп следующей игры −50 крон. Вместе с Пургой оба сгорают', details:'Если следующая игра будет дропнута, итоговый штраф составит −50 крон. Если одновременно активна «Пурга», при попытке использовать дроп оба эффекта сгорают без штрафа.'},
   {name:'Интоксикация', icon:'☠️', dice:'o', category:'negative', text:'Максимальная сложность, кроме режима с одной жизнью', details:'Текущую игру нужно проходить на максимальной доступной сложности. Исключение — режим с одной жизнью: его включать нельзя. Эффект действует на текущую игру.'},
   {name:'Зараза', icon:'🦠', dice:'o', category:'negative', text:'Теряешь случайный положительный эффект', details:'При применении один случайный активный положительный эффект текущей игры сгорает. Если положительных активных эффектов нет, «Зараза» просто занимает слот до конца игры.'},
@@ -56,7 +57,8 @@ const DEFAULT_SETTINGS = {
   'ссылка эмбиент': '',
   'ссылка клик': '',
   'громкость музыки': '0.2',
-  'громкость эмбиента': '0.35'
+  'громкость эмбиента': '0.35',
+  'громкость интерфейса': '0.5'
 };
 
 function setup() {
@@ -109,6 +111,13 @@ const clamp_ = (v, min, max, def) => {
   const n = Number(v);
   if (!Number.isFinite(n)) return def;
   return Math.min(max, Math.max(min, n));
+};
+const rate_ = v => {
+  const s = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!s) return '';
+  const n = Number(s);
+  if (!Number.isFinite(n)) return '';
+  return String(Math.round(clamp_(n, 1, 10, 10) * 10) / 10);
 };
 const secs_ = p => num_(p.acc) + (p.start ? (Date.now() - Number(p.start)) / 1000 : 0);
 const iso_ = v => {
@@ -175,7 +184,7 @@ function parsePool_(csv) {
 }
 
 function rules_() {
-  const src = settings_()['правила'];
+  const src = settings_()['правила'] || RAW_RULES;
   if (!src) return '';
   const cache = CacheService.getScriptCache(), hit = cache.get(src);
   if (hit) return hit;
@@ -228,11 +237,13 @@ function effects_() {
     const category = normCategory_(r['раздел'], def);
     const at = r['кроны'];
     const immediate = at !== '' && at !== undefined && at !== null ? num_(at, 0) : num_(def.immediate, 0);
+    let details = String(r['подробно'] || def.details || def.text || '');
+    if (def.immediate && /не начисляются автоматически|не списываются автоматически|не мгновенное начисление|применяется кнопкой «Использовать»/i.test(details)) details = def.details;
     out.push({
       name: def.name,
       icon: String(r['значок'] || def.icon),
       text: String(r['описание'] || def.text || ''),
-      details: String(r['подробно'] || def.details || def.text || ''),
+      details: details,
       img: url_(r['картинка или webm']),
       anim: url_(r['webm в окне']),
       category: category,
@@ -285,12 +296,22 @@ function getState(token) {
   const s = settings_();
   const pool = parsePool_(s['пул игр']);
   const activeAll = activeRows_();
+  const skinRows = rows_(tab_('Образы', ['ник', 'картинка или webm']));
+  const skinMap = {};
+  skinRows.forEach(r => {
+    const n = String(r[0] == null ? '' : r[0]).trim().toLowerCase();
+    const u = url_(r[1]);
+    if (!n || !u) return;
+    (skinMap[n] = skinMap[n] || []).push(u);
+  });
   const players = read_().map(p => {
     if (w.admin && !p.code) { p.code = Utilities.getUuid().slice(0, 8); save_(p); }
     p.fx = split_(p.fx);
+    p.release = text_(p.release, 32);
     const gm = p.game && game_(p.game);
     p.cover = gm ? url_(gm[2]) : '';
     p.active = activeAll.filter(a => a.id === String(p.id) && p.game && a.game === String(p.game)).map(a => a.effect);
+    p.skins = (skinMap[String(p.name).trim().toLowerCase()] || []).slice(0, 12);
     const cache = CacheService.getScriptCache();
     if (w.id === p.id) cache.put('seen' + p.id, '1', 90);
     p.online = !!cache.get('seen' + p.id);
@@ -304,11 +325,12 @@ function getState(token) {
     secs: num_(r[4]),
     par: num_(r[5]),
     kr: num_(r[6]),
-    rate: r[7],
+    rate: rate_(r[7]),
     note: r[8],
     cover: url_(r[9]),
     res: r[10],
-    fx: split_(r[11])
+    fx: split_(r[11]),
+    release: text_(r[12], 32)
   })).reverse();
   const history = rowsObj_(tab_('История эффектов', HISTORY)).map(r => ({
     when: iso_(r['когда']),
@@ -328,7 +350,7 @@ function getState(token) {
     now: Date.now(),
     admin: !!w.admin,
     me: w.id || '',
-    skins: rows_(tab_('Образы', ['ник', 'картинка или webm'])).map(r => ({name: r[0], url: url_(r[1])})),
+    skins: rows_(tab_('Образы', ['ник', 'картинка или webm'])).map(r => ({name: String(r[0] == null ? '' : r[0]).trim(), url: url_(r[1])})),
     art: {
       bg: url_(s['фон']),
       logo: url_(s['вывеска']),
@@ -343,7 +365,8 @@ function getState(token) {
       ambientUrl: url_(s['ссылка эмбиент']) || '',
       clickUrl: url_(s['ссылка клик']) || '',
       musicVolume: clamp_(s['громкость музыки'], 0, 1, 0.2),
-      ambientVolume: clamp_(s['громкость эмбиента'], 0, 1, 0.35)
+      ambientVolume: clamp_(s['громкость эмбиента'], 0, 1, 0.35),
+      uiVolume: clamp_(s['громкость интерфейса'], 0, 1, 0.5)
     },
     adminSettings: w.admin ? {
       pool: String(s['пул игр'] || ''),
@@ -353,7 +376,8 @@ function getState(token) {
       ambientUrl: String(s['ссылка эмбиент'] || ''),
       clickUrl: String(s['ссылка клик'] || ''),
       musicVolume: clamp_(s['громкость музыки'], 0, 1, 0.2),
-      ambientVolume: clamp_(s['громкость эмбиента'], 0, 1, 0.35)
+      ambientVolume: clamp_(s['громкость эмбиента'], 0, 1, 0.35),
+      uiVolume: clamp_(s['громкость интерфейса'], 0, 1, 0.5)
     } : null,
     rules: rules_()
   };
@@ -377,6 +401,7 @@ function saveSettings_(v) {
   setSetting_('ссылка клик', click);
   if (v.musicVolume !== undefined) setSetting_('громкость музыки', String(clamp_(v.musicVolume, 0, 1, 0.2)));
   if (v.ambientVolume !== undefined) setSetting_('громкость эмбиента', String(clamp_(v.ambientVolume, 0, 1, 0.35)));
+  if (v.uiVolume !== undefined) setSetting_('громкость интерфейса', String(clamp_(v.uiVolume, 0, 1, 0.5)));
 }
 
 function act(token, action, id, v) {
@@ -390,7 +415,7 @@ function act(token, action, id, v) {
   lock.waitLock(10000);
   try {
     if (action === 'add') {
-      sheet_().appendRow(['p' + Date.now(), text_(v, 40) || 'Игрок', 0, '', 0, '', 0, 0, 0, 0, 0, '', '', Utilities.getUuid().slice(0, 8), 0, 0, 0, 0, 0]);
+      sheet_().appendRow(['p' + Date.now(), text_(v, 40) || 'Игрок', 0, '', 0, '', 0, 0, 0, 0, 0, '', '', Utilities.getUuid().slice(0, 8), 0, 0, 0, 0, 0, '']);
     } else if (action === 'del') {
       const list = read_();
       const d = list.find(x => x.id === id);
@@ -404,6 +429,7 @@ function act(token, action, id, v) {
       const list = read_(), p = list.find(x => x.id === id);
       if (!p) throw new Error('Выберите игрока');
       const fx = split_(p.fx);
+      let notice = null;
       const num = k => num_(p[k], 0);
       const allEffects = effects_();
       const effectByName = n => allEffects.find(e => e.name === n) || {name: n, category: 'positive', immediate: 0};
@@ -415,13 +441,13 @@ function act(token, action, id, v) {
         const applied = active.filter(a => a.id === String(p.id) && a.game === gameName).map(a => a.effect);
         tab_('Забеги', RUNS).appendRow([
           new Date(), p.id, p.name, text_(p.game), Math.round(secs_(p)), num('par'), kr,
-          text_(v.rate, 4), text_(v.note, 300), gm ? url_(gm[2]) : '', res, applied.join(';')
+          rate_(v.rate), text_(v.note, 300), gm ? url_(gm[2]) : '', res, applied.join(';'), text_(p.release, 32)
         ]);
         const rest = active.filter(a => !(a.id === String(p.id) && a.game === gameName));
         if (rest.length !== active.length) writeActive_(rest);
         p.total = num('total') + secs_(p);
         p.log = res + ' ' + text_(p.game) + (kr ? ', +' + kr + ' крон' : '');
-        p.game = p.nav = ''; p.par = p.acc = p.start = 0;
+        p.game = p.nav = ''; p.par = p.acc = p.start = 0; p.release = '';
       };
 
       if (action === 'game') {
@@ -429,6 +455,7 @@ function act(token, action, id, v) {
         p.game = text_(v.game, 120);
         p.nav = text_(v.nav, 60);
         p.par = num_(v.par, 0);
+        p.release = text_(v.release, 32);
         const gm = p.game && game_(p.game);
         if (!p.par && gm) p.par = num_(gm[1], 0);
         else if (p.par && p.game && !gm) games_().appendRow([p.game, p.par, '']);
@@ -477,6 +504,7 @@ function act(token, action, id, v) {
           fx.splice(idx, 1);
           logEffect_(p.id, p.name, name, 'использован', immediate, p.game, '');
           p.log = 'Использован эффект ' + name + (immediate > 0 ? ', +' + immediate : ', ' + immediate) + ' крон';
+          notice = {id: Date.now() + '_use', kind: 'use', title: 'Эффект использован', text: name + ': ' + (immediate > 0 ? '+' : '') + immediate + ' крон', effect: name, kr: immediate};
         } else {
           if (!p.game) throw new Error('Сначала выберите игру, затем активируйте эффект');
           const active = activeRows_();
@@ -522,19 +550,38 @@ function act(token, action, id, v) {
         p[col] = num(col) - 1;
         const set = DICE[v.type];
         const e = set[Math.floor(Math.random() * set.length)];
-        const tfx = split_(t.fx);
-        tfx.push(e.name);
-        t.fx = tfx.join(';');
+        const meta = effectByName(e.name);
+        const imm = num_(meta.immediate, 0);
+        let noticeText;
+        if (imm) {
+          t.kr = num_(t.kr, 0) + imm;
+          logEffect_(t.id, t.name, e.name, 'начислено автоматически', imm, t.game || '', t.id === p.id ? '' : p.name);
+          t.log = 'Автоматически: ' + e.name + (imm > 0 ? ', +' : ', ') + imm + ' крон';
+          noticeText = e.name + ': ' + (imm > 0 ? '+' : '') + imm + ' крон начислено автоматически';
+        } else {
+          const tfx = split_(t.fx);
+          tfx.push(e.name);
+          t.fx = tfx.join(';');
+          logEffect_(t.id, t.name, e.name, 'выпал', 0, t.game || '', t.id === p.id ? '' : p.name);
+          t.log = t === p ? 'Выпало ' + e.name : 'Получено: ' + e.name;
+          noticeText = e.name + ' добавлен в инвентарь';
+        }
+        p.log = t === p ? t.log : 'Выпало ' + e.name + ' → ' + t.name;
         if (v.type === 'g') t.got = num_(t.got, 0) + 1;
-        p.log = 'Выпало ' + e.name + (t !== p ? ' → ' + t.name : '');
-        logEffect_(t.id, t.name, e.name, 'выпал', 0, t.game || '', t.id === p.id ? '' : p.name);
         save_(t);
         if (t !== p) save_(p);
-        return getState(token);
+        const out = getState(token);
+        out.notice = {id: Date.now() + '_' + t.id, kind: 'roll', title: t !== p ? 'Эффект для ' + t.name : 'Выпал эффект', text: noticeText, effect: e.name, kr: imm, category: meta.category || ''};
+        return out;
       }
 
       p.fx = fx.join(';');
       save_(p);
+      if (notice) {
+        const out = getState(token);
+        out.notice = notice;
+        return out;
+      }
     }
   } finally {
     lock.releaseLock();
