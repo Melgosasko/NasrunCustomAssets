@@ -336,6 +336,60 @@ img{display:block;border:0}
 .mini.danger{color:#8c2a18;border-color:#a05240}
 .mrow{display:flex;gap:calc(10*var(--k));align-items:center;margin:0 0 calc(10*var(--k))}
 
+/* ── итоги сезона ── */
+#totals{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center}
+#totals.show{display:flex}
+.totBack{position:absolute;inset:0;cursor:pointer;background:#080c0fd6;backdrop-filter:blur(calc(2*var(--k)))}
+.totPanel{position:relative;width:calc(1540*var(--k));height:calc(948*var(--k));display:flex;flex-direction:column;padding:calc(22*var(--k)) calc(30*var(--k)) calc(10*var(--k));color:var(--ink);
+  background:linear-gradient(#f1e6cd,#dfd0af);box-shadow:inset 0 0 calc(90*var(--k)) #a8874a33;
+  clip-path:polygon(calc(18*var(--k)) 0,calc(100% - 18*var(--k)) 0,100% calc(18*var(--k)),100% calc(100% - 18*var(--k)),calc(100% - 18*var(--k)) 100%,calc(18*var(--k)) 100%,0 calc(100% - 18*var(--k)),0 calc(18*var(--k)))}
+.totPanel:before{content:"";position:absolute;inset:calc(7*var(--k));pointer-events:none;box-shadow:inset 0 0 0 calc(1.6*var(--k)) #7a6440aa}
+.totHead{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(20*var(--k));flex:none;padding:0 calc(8*var(--k)) calc(8*var(--k))}
+.totKick{font:500 calc(12*var(--k))/1 var(--f-d);letter-spacing:calc(3*var(--k));text-transform:uppercase;color:#7a6440}
+.totHead h2{font:600 calc(38*var(--k))/1 var(--f-d);letter-spacing:calc(.6*var(--k));text-transform:uppercase;margin:calc(5*var(--k)) 0 0;color:#241b10}
+.totSub{font:400 calc(13.5*var(--k))/1.2 var(--f-t);color:var(--ink2);margin-top:calc(5*var(--k))}
+.totHead .cross{margin-top:calc(2*var(--k))}
+.totScroll{flex:1;min-height:0;overflow-y:auto;padding:calc(2*var(--k)) calc(10*var(--k)) calc(12*var(--k)) calc(8*var(--k));scrollbar-color:#8a745099 #0000}
+.totPodium{display:flex;align-items:flex-end;justify-content:center;gap:calc(14*var(--k));margin:calc(2*var(--k)) 0 calc(12*var(--k))}
+.pod{position:relative;display:flex;align-items:center;gap:calc(10*var(--k));width:calc(440*var(--k));height:calc(186*var(--k));padding:calc(8*var(--k)) calc(16*var(--k)) calc(8*var(--k)) calc(8*var(--k));flex:none;
+  background:linear-gradient(#e8d8b5,#d3bd92);box-shadow:inset 0 0 0 calc(2*var(--k)) #7a6440aa;clip-path:polygon(calc(12*var(--k)) 0,100% 0,100% calc(100% - 12*var(--k)),calc(100% - 12*var(--k)) 100%,0 100%,0 calc(12*var(--k)))}
+.pod.p1{order:2;width:calc(478*var(--k));height:calc(204*var(--k));background:linear-gradient(#f8e9c0,#e3c68d);box-shadow:inset 0 0 0 calc(2.4*var(--k)) #a57d31}
+.pod.p2{order:1;background:linear-gradient(#f0eee6,#cfcfc8);box-shadow:inset 0 0 0 calc(2*var(--k)) #8a8a80}
+.pod.p3{order:3;background:linear-gradient(#efd8c2,#cfa27e);box-shadow:inset 0 0 0 calc(2*var(--k)) #9b6a43}
+.podSkin{flex:none;width:calc(148*var(--k));height:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.podSkin img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 calc(6*var(--k)) calc(8*var(--k)) #0005)}
+.podNo{width:calc(104*var(--k));height:calc(104*var(--k));border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 38% 30%,#4a3f31,#201a12);color:#dfd0b0;font:400 calc(50*var(--k))/1 var(--f-c);box-shadow:0 calc(5*var(--k)) calc(10*var(--k)) #0004}
+.podInfo{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:calc(2*var(--k));flex:1}
+.podPlace{font:600 calc(11.5*var(--k))/1 var(--f-d);letter-spacing:calc(2.2*var(--k));text-transform:uppercase;color:#7a5a2a}
+.pod.p2 .podPlace{color:#66665e}.pod.p3 .podPlace{color:#8a5630}
+.podName{font:600 calc(27*var(--k))/1 var(--f-d);letter-spacing:calc(.2*var(--k));text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#241b10}
+.pod.p1 .podName{font-size:calc(34*var(--k))}
+.podKr{display:flex;align-items:baseline;gap:calc(6*var(--k));font:400 calc(36*var(--k))/1 var(--f-c);color:#241b10;letter-spacing:calc(.4*var(--k))}
+.pod.p1 .podKr{font-size:calc(46*var(--k))}
+.podKr em{font:500 calc(11*var(--k))/1 var(--f-d);letter-spacing:calc(1.3*var(--k));text-transform:uppercase;font-style:normal;color:#6a5636}
+.podMeta{font:400 calc(12*var(--k))/1.3 var(--f-t);color:#4d3f2d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podCrown{position:absolute;right:calc(14*var(--k));top:calc(10*var(--k));width:calc(32*var(--k));height:auto;opacity:.92}
+.totStats{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(8*var(--k));margin:0 0 calc(12*var(--k))}
+.totBox{padding:calc(8*var(--k)) calc(10*var(--k));background:#2b23180d;box-shadow:inset 0 0 0 calc(1*var(--k)) #2b23181f}
+.totBox b{display:block;font:500 calc(24*var(--k))/1 var(--f-d);color:#241b10;font-variant-numeric:tabular-nums}
+.totBox i{display:block;font:400 calc(10.5*var(--k))/1.2 var(--f-t);font-style:normal;color:var(--ink2);text-transform:uppercase;letter-spacing:calc(.8*var(--k));margin-top:calc(4*var(--k))}
+.totSec{display:flex;align-items:center;gap:calc(10*var(--k));font:500 calc(15*var(--k))/1 var(--f-d);letter-spacing:calc(1.8*var(--k));text-transform:uppercase;color:#3b3024;margin:calc(2*var(--k)) 0 calc(4*var(--k))}
+.totSec:after{content:"";flex:1;height:calc(1.4*var(--k));background:#3b2f2233}
+.totTable{width:100%;border-collapse:collapse;font:400 calc(14*var(--k))/1.25 var(--f-t)}
+.totTable th{text-align:left;font:500 calc(11.5*var(--k))/1 var(--f-d);letter-spacing:calc(1.3*var(--k));text-transform:uppercase;color:var(--ink2);padding:calc(5*var(--k)) calc(7*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2244;white-space:nowrap}
+.totTable td{padding:calc(4.5*var(--k)) calc(7*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2216;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.totTable td.rk{width:calc(46*var(--k));font:500 calc(17*var(--k))/1 var(--f-d);color:#6a5636;text-align:center;font-variant-numeric:tabular-nums}
+.totTable tr.top1 td.rk{color:#a57d31;font-weight:600}.totTable tr.top2 td.rk{color:#6f6f66}.totTable tr.top3 td.rk{color:#965c31}
+.totTable td.kr{font:400 calc(19*var(--k))/1 var(--f-c);color:#241b10;font-variant-numeric:tabular-nums;letter-spacing:calc(.3*var(--k))}
+.totTable td.num{font:500 calc(15*var(--k))/1 var(--f-d);font-variant-numeric:tabular-nums}
+.totTable tr.me td{background:#2b231816}
+.totTable tr.me td.tname{font-weight:700}
+.totAv{display:inline-flex;align-items:center;justify-content:center;width:calc(24*var(--k));height:calc(24*var(--k));border-radius:50%;background:radial-gradient(circle at 38% 30%,#4a3f31,#201a12);color:#dfd0b0;font:400 calc(13*var(--k))/1 var(--f-c);margin-right:calc(8*var(--k));vertical-align:middle;flex:none}
+.tname{display:inline-flex;align-items:center;max-width:100%}
+.tname b{font:500 calc(15.5*var(--k))/1.1 var(--f-d);letter-spacing:calc(.4*var(--k));text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.totNote{font:400 calc(12*var(--k))/1.35 var(--f-t);color:var(--ink3);margin-top:calc(10*var(--k));text-align:center}
+.totEmpty{font:400 calc(16*var(--k))/1.4 var(--f-t);color:#7d6c53;text-align:center;padding:calc(60*var(--k)) 0}
+
 /* ── уведомление ── */
 #toast{position:absolute;left:50%;bottom:calc(30*var(--k));transform:translate(-50%,calc(18*var(--k)));z-index:90;opacity:0;pointer-events:none;
   transition:opacity .24s,transform .24s;display:flex;align-items:center;gap:calc(13*var(--k));padding:calc(12*var(--k)) calc(24*var(--k));
@@ -365,6 +419,8 @@ img{display:block;border:0}
   <section class="paper" id="right"></section>
 
   <button id="letter" data-do="totals" aria-label="Итоги"></button>
+
+  <div id="totals"></div>
 
   <div id="charLayer">
     <img id="charImg" alt="">
@@ -434,7 +490,7 @@ var SFX = {
 };
 
 var S = null;
-var view = {tab: 'players', right: 'card', sel: '', fx: ''};
+var view = {tab: 'players', right: 'card', sel: '', fx: '', totals: false};
 var skinned = {};
 var clockSkew = 0;
 var busy = false;
@@ -566,6 +622,7 @@ function render() {
   renderRight();
   renderLetter();
   renderChar();
+  renderTotals();
 }
 
 function renderNav() {
@@ -773,6 +830,121 @@ function renderLetter() {
     '<span class="cap"><span>Итоги</span></span>';
 }
 
+function rateNum(v) {
+  var n = parseFloat(String(v == null ? '' : v).replace(',', '.'));
+  return isFinite(n) ? n : 0;
+}
+function skinOf(p) {
+  var list = skinsOf(p);
+  return (list && list.length) ? list[0].url : '';
+}
+function totalsHtml() {
+  var players = (S.players || []).slice().sort(function (a, b) { return num(b.kr) - num(a.kr); });
+  var runs = S.runs || [];
+  if (!players.length) return '<button class="totBack" data-do="totalsClose" aria-label="Закрыть итоги"></button>' +
+    '<div class="totPanel"><div class="totHead"><div><div class="totKick">NASRUN 2027 · финал сезона</div><h2>Итоги</h2></div>' +
+    '<button class="cross" data-do="totalsClose" aria-label="Закрыть"></button></div>' +
+    '<div class="totEmpty">Пока никого нет — добавьте участников</div></div>';
+
+  var secBy = {};
+  players.forEach(function (p) {
+    secBy[p.id] = num(p.total) + (p.start ? Math.max(0, (nowMs() - num(p.start)) / 1000) : 0);
+  });
+  var totalSecs = players.reduce(function (a, x) { return a + secBy[x.id]; }, 0);
+  var done = players.reduce(function (a, x) { return a + num(x.done); }, 0);
+  var drops = players.reduce(function (a, x) { return a + num(x.drop); }, 0);
+  var totalKr = players.reduce(function (a, x) { return a + num(x.kr); }, 0);
+  var rated = runs.filter(function (r) { return r.rate; });
+  var avg = rated.length ? rated.reduce(function (a, r) { return a + rateNum(r.rate); }, 0) / rated.length : 0;
+
+  function ratedOf(id) {
+    var rr = runs.filter(function (r) { return String(r.id) === String(id) && r.rate; });
+    if (!rr.length) return '';
+    var v = rr.reduce(function (a, r) { return a + rateNum(r.rate); }, 0) / rr.length;
+    return (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
+  }
+
+  var pod = players.slice(0, 3).map(function (p, i) {
+    var skin = skinOf(p);
+    var art = skin
+      ? '<img src="' + esc(skin) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
+      : '<span class="podNo">' + esc(String(p.name || '?').charAt(0).toUpperCase()) + '</span>';
+    return '<div class="pod p' + (i + 1) + '">' +
+      (i === 0 ? '<img class="podCrown" src="' + TEX.crown + '" alt="">' : '') +
+      '<div class="podSkin">' + art + '</div>' +
+      '<div class="podInfo">' +
+        '<div class="podPlace">' + (i + 1) + ' место</div>' +
+        '<div class="podName">' + esc(p.name) + '</div>' +
+        '<div class="podKr">' + num(p.kr) + '<em>крон</em></div>' +
+        '<div class="podMeta">пройдено ' + num(p.done) + ' · дропов ' + num(p.drop) + ' · ' + hms(secBy[p.id]) + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  var rows = players.map(function (p, i) {
+    var cls = [];
+    if (i < 3) cls.push('top' + (i + 1));
+    if (String(p.id) === String(S.me)) cls.push('me');
+    var rt = ratedOf(p.id);
+    return '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' +
+      '<td class="rk">' + (i + 1) + '</td>' +
+      '<td class="tname"><span class="totAv">' + esc(String(p.name || '?').charAt(0).toUpperCase()) + '</span><b>' + esc(p.name) + '</b></td>' +
+      '<td class="kr">' + num(p.kr) + '</td>' +
+      '<td class="num">' + num(p.done) + '</td>' +
+      '<td class="num">' + num(p.drop) + '</td>' +
+      '<td class="num">' + hms(secBy[p.id]) + '</td>' +
+      '<td class="num">' + (rt || '—') + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<button class="totBack" data-do="totalsClose" aria-label="Закрыть итоги"></button>' +
+    '<div class="totPanel">' +
+      '<div class="totHead"><div>' +
+        '<div class="totKick">NASRUN 2027 · финал сезона</div>' +
+        '<h2>Итоги</h2>' +
+        '<div class="totSub">' + players.length + ' участников · ' + runs.length + ' забегов</div>' +
+      '</div><button class="cross" data-do="totalsClose" aria-label="Закрыть"></button></div>' +
+      '<div class="totScroll sc">' +
+        '<div class="totPodium">' + pod + '</div>' +
+        '<div class="totStats">' +
+          '<div class="totBox"><b>' + players.length + '</b><i>участников</i></div>' +
+          '<div class="totBox"><b>' + done + '</b><i>пройдено игр</i></div>' +
+          '<div class="totBox"><b>' + drops + '</b><i>дропов</i></div>' +
+          '<div class="totBox"><b>' + Math.round(totalSecs / 3600) + '</b><i>часов в игре</i></div>' +
+          '<div class="totBox"><b>' + (avg ? (Math.round(avg * 10) / 10).toString().replace('.', ',') : '—') + '</b><i>средняя оценка</i></div>' +
+          '<div class="totBox"><b>' + totalKr + '</b><i>крон у участников</i></div>' +
+        '</div>' +
+        '<div class="totSec">Таблица сезона</div>' +
+        '<table class="totTable"><thead><tr><th>#</th><th>Игрок</th><th>Кроны</th><th>Пройдено</th><th>Дропы</th><th>Время</th><th>Оценка</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="totNote">Кроны показаны на момент открытия итогов и обновляются каждые 10 секунд</div>' +
+      '</div>' +
+    '</div>';
+}
+var totSig = '';
+function totalsSig() {
+  var ps = (S && S.players) || [];
+  return ps.length + ':' + ((S && S.runs) || []).length + ':' + ps.map(function (p) {
+    return [p.id, p.kr, p.done, p.drop, p.total, p.start, p.online ? 1 : 0, (p.skins || []).join(',')].join(',');
+  }).join(';');
+}
+function renderTotals(force) {
+  var el = document.getElementById('totals');
+  if (!el) return;
+  if (!view.totals) {
+    if (el.className) { el.className = ''; el.innerHTML = ''; totSig = ''; }
+    return;
+  }
+  var sig = totalsSig();
+  if (!force && el.className === 'show' && sig === totSig) return;
+  totSig = sig;
+  var old = el.querySelector('.totScroll');
+  var top = old ? old.scrollTop : 0;
+  el.innerHTML = totalsHtml();
+  el.className = 'show';
+  var sc = el.querySelector('.totScroll');
+  if (sc) sc.scrollTop = top;
+}
+
 function skinsOf(p) {
   var own = (p && p.skins && p.skins.length) ? p.skins : null;
   if (own) return own.map(function (u, i) { return {name: (own[i] || '').split('/').pop().replace(/\.[a-z0-9]+$/i, ''), url: u}; });
@@ -788,7 +960,9 @@ function renderChar() {
   if (!skinned[p.id]) skinned[p.id] = 0;
   var list = skinsOf(p);
   var i = skinned[p.id] % list.length;
-  document.getElementById('charImg').src = list[i].url;
+  var ci = document.getElementById('charImg');
+  ci.onerror = function () { this.onerror = null; this.src = SKINS[0].url; };
+  ci.src = list[i].url;
   var rank = S.players.indexOf(p) + 1;
   document.getElementById('cRank').innerHTML =
     '<div class="st"><span class="dm' + (p.online ? ' on' : '') + '" style="width:calc(13*var(--k));height:calc(13*var(--k))"></span>' +
@@ -1101,7 +1275,8 @@ function doAction(node) {
     case 'admin': if (S.admin) { play('click'); openAdmin(); } return;
 
     case 'help': view.tab = 'rules'; view.right = 'rules'; play('tab'); render(); return;
-    case 'totals': play('click'); toast('Итоги', 'Таблица итогов появится в конце сезона'); return;
+    case 'totals': view.totals = true; play('click'); renderTotals(true); return;
+    case 'totalsClose': view.totals = false; play('back'); renderTotals(); return;
     case 'mclose': play('back'); closeModal(); return;
 
     case 'add':
@@ -1162,7 +1337,8 @@ document.getElementById('stage').addEventListener('click', function (e) {
   if (node) { e.preventDefault(); doAction(node); }
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeModal();
+  if (e.key !== 'Escape') return;
+  if (view.totals) { view.totals = false; renderTotals(); } else closeModal();
 });
 
 function resize() {
