@@ -7,9 +7,15 @@
 <title>NASRUN 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.cdnfonts.com/css/bright-circle" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@300;400;500;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Crons';src:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Fonts/Crons.woff2') format('woff2');font-display:swap}
+@font-face{
+  font-family:'Bright Circle';
+  src:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Fonts/BrightCircle.woff2') format('woff2');
+  font-display:swap;
+}
 
 :root{
   --bw:1800px;
@@ -19,6 +25,7 @@
   --f-d:'Roboto Condensed','Oswald','Arial Narrow',sans-serif;
   --f-t:'PT Sans','Segoe UI',sans-serif;
   --f-c:'Crons','Roboto Condensed',serif;
+  --f-cr:'Bright Circle','Roboto Condensed',serif;
   --ink:#2b2318;
   --ink2:#5d4c36;
   --ink3:#8a775c;
@@ -69,6 +76,33 @@ img{display:block;border:0}
 .tab.on{color:#fbf6ea}
 .tab.on:before{background:linear-gradient(#c3a976,#7d6644);opacity:1}
 .tab.on:after{opacity:1}
+
+/* кнопки-стрелки вместо ромбов */
+.arrowDia{
+  position:relative;
+  width:calc(28*var(--k));
+  height:calc(28*var(--k));
+  flex:none;
+  background:none;
+  border:0;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.arrowDia:before,.arrowDia:after{content:none;display:none}
+.arrowDia>i{
+  display:block;
+  width:calc(40*var(--k));
+  height:calc(40*var(--k));
+  background:url('Textures/effects-arrow.webp') center/contain no-repeat;
+  font-size:0;
+  color:transparent;
+  line-height:0;
+  overflow:hidden;
+}
+.arrowDia.left>i{transform:scaleX(-1)}
+.arrowDia:hover>i{filter:brightness(1.25)}
 
 /* ── бумага ── */
 .paper{position:absolute;z-index:6;display:flex;flex-direction:column;min-height:0}
@@ -256,9 +290,10 @@ button.pname:hover{color:#5b4322}
 .profBack{display:inline-flex;align-items:center;gap:calc(8*var(--k));color:#4a3c2a;font:500 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.8*var(--k));text-transform:uppercase;padding-top:calc(4*var(--k))}
 .profBack:hover{color:#000}
 .profBack i{width:calc(32*var(--k));height:calc(11*var(--k));background:url('Textures/effects-arrow.webp') center/contain no-repeat;transform:scaleX(-1);filter:invert(1) brightness(.25)}
-.profKrLine{display:flex;align-items:baseline;gap:calc(9*var(--k));font:400 calc(16*var(--k))/1 var(--f-t);color:#4d3f2d}
-.profKrLine b{font:400 calc(38*var(--k))/1 var(--f-c);letter-spacing:calc(.5*var(--k));color:#241b10}
-.profKrLine span{opacity:.65;font-size:calc(14*var(--k))}
+.profKrLine{display:flex;align-items:baseline;gap:calc(10*var(--k));color:#4d3f2d}
+.profKrLine b{font:400 calc(38*var(--k))/1 'Bright Circle',var(--f-c);letter-spacing:0;color:#241b10}
+.profKrLine .krWord{font:500 calc(24*var(--k))/1 var(--f-d);letter-spacing:calc(1.2*var(--k));text-transform:uppercase;color:#4d3f2d;font-style:normal}
+.profStatus{font:400 calc(14*var(--k))/1.2 var(--f-t);color:#4d3f2d;opacity:.75;margin:calc(4*var(--k)) 0 calc(6*var(--k))}
 .profStats{display:flex;flex-wrap:wrap;gap:calc(4*var(--k)) calc(18*var(--k));font:400 calc(14*var(--k))/1.35 var(--f-t);color:#4d3f2d;padding:calc(4*var(--k)) 0 calc(6*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2233;flex:none}
 .profStats b{font-family:var(--f-d);font-weight:500;letter-spacing:calc(.4*var(--k));color:#2b2318}
 .profGames{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -1035,11 +1070,12 @@ function profileHtml(p) {
   var list = runs.length ? runs.map(runHtml).join('') : '<div class="empty">Забегов ещё нет</div>';
   return '<div class="view" id="profWrap">' +
     '<div class="profHead"><div class="profId"><div class="profNav">' +
-      '<button class="dia tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i>‹</i><span class="tipB dn">Предыдущий участник</span></button>' +
-      '<button class="dia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i>›</i><span class="tipB dn">Следующий участник</span></button>' +
+      '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn">Предыдущий участник</span></button>' +
+      '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn">Следующий участник</span></button>' +
     '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
     '<button class="profBack" data-do="back"><span>Назад</span><i></i></button></div>' +
-    '<div class="profKrLine"><b>' + num(p.kr) + '</b> крон <span>' + (p.game ? 'в игре: ' + esc(p.game) : (p.online ? 'в сети' : 'оффлайн')) + '</span></div>' +
+    '<div class="profKrLine"><b>' + num(p.kr) + '</b> <em class="krWord">крон</em></div>' +
+    '<div class="profStatus">' + (p.game ? 'в игре: ' + esc(p.game) : (p.online ? 'в сети' : 'оффлайн')) + '</div>' +
     stats +
     '<div class="profGames"><h2>Игры этого ивента</h2><div class="sc runList">' + list + '</div></div>' +
     '</div>';
@@ -1207,8 +1243,8 @@ function renderChar() {
     (p.online ? 'в сети' : 'оффлайн') + '</div>' +
     '<div class="num">#' + rank + '</div>';
   document.getElementById('cArrows').innerHTML =
-    '<button class="dia tip" data-do="skin" data-d="-1" aria-label="Предыдущий образ"><i style="font-size:calc(15*var(--k))">‹</i><span class="tipB dn">Предыдущий образ</span></button>' +
-    '<button class="dia tip" data-do="skin" data-d="1" aria-label="Следующий образ"><i style="font-size:calc(15*var(--k))">›</i><span class="tipB dn">Следующий образ</span></button>';
+    '<button class="arrowDia left tip" data-do="skin" data-d="-1" aria-label="Предыдущий образ"><i></i><span class="tipB dn">Предыдущий образ</span></button>' +
+    '<button class="arrowDia tip" data-do="skin" data-d="1" aria-label="Следующий образ"><i></i><span class="tipB dn">Следующий образ</span></button>'
 }
 
 function mdHtml(src) {
