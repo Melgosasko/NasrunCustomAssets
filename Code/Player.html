@@ -18,6 +18,7 @@
 }
 
 :root{
+  --zoom:0.85;
   --bw:1800px;
   --bx:60px;
   --by:-43px;
@@ -40,8 +41,7 @@ body{-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 img{display:block;border:0}
 
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;overflow:clip;font-family:var(--f-t);color:var(--ink);background:#0000;z-index:1}
-
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1)) scale(var(--zoom,1));transform-origin:center center;overflow:visible;font-family:var(--f-t);color:var(--ink);background:#0000;z-index:1}
 #bgv{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;background:#101820}
 #logo{position:absolute;left:calc(var(--bx) + 108*var(--k));top:calc(var(--by) + 936*var(--k));width:calc(420*var(--k));z-index:4;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 calc(2*var(--k)) calc(4*var(--k)) #0008)}
 #bgv.dead{display:none}
@@ -49,7 +49,7 @@ img{display:block;border:0}
 #shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,#0000 40%,#00000066 100%)}
 
 /* ── верхнее меню ── */
-#nav{position:absolute;left:0;right:0;top:calc(var(--by) + 48*var(--k));height:calc(78*var(--k));z-index:20;display:flex;align-items:center;justify-content:center;gap:14px}
+#nav{position:absolute;left:0;right:0;top:calc(var(--by) + 51*var(--k));height:calc(78*var(--k));z-index:20;display:flex;align-items:center;justify-content:center;gap:14px}
 #nav .side{display:flex;align-items:center;gap:calc(26*var(--k))}
 #nav .side.l{margin-right:calc(14*var(--k))}
 #nav .side.r{margin-left:calc(14*var(--k))}
@@ -204,7 +204,7 @@ button.pname:hover{color:#5b4322}
 /* ── полка эффектов ── */
 #shelf{position:absolute;left:calc(-1*var(--k));right:0;bottom:calc(-88*var(--k));z-index:9;display:none;flex-direction:column}
 #shelf.show{display:flex}
-.shelfHead{display:flex;align-items:center;gap:calc(10*var(--k));font:500 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.6*var(--k));text-transform:uppercase;color:#5b4b36;white-space:nowrap}
+.shelfHead{display:flex;align-items:center;gap:calc(10*var(--k));padding-left:calc(14*var(--k));font:500 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.6*var(--k));text-transform:uppercase;color:#5b4b36;white-space:nowrap}
 .shelfHead .cnt b{font-weight:500}
 .shelfLine{height:calc(8*var(--k));margin:calc(5*var(--k)) 0 calc(1*var(--k));background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/line-effects-count.webp') left center/100% 100% no-repeat;opacity:.5}
 .props{display:flex;align-items:stretch;justify-content:center;gap:calc(4*var(--k));height:calc(290*var(--k));overflow:visible;padding:0}
@@ -378,7 +378,7 @@ button.pname:hover{color:#5b4322}
 /* ── образ игрока ── */
 #charLayer{position:absolute;inset:0;z-index:40;pointer-events:none;display:none}
 #charLayer.show{display:block}
-#charImg{position:absolute;left:calc(346*var(--k));bottom:calc(-404*var(--k));height:calc(1424*var(--k));width:auto;transform:translateX(-50%);filter:drop-shadow(0 calc(14*var(--k)) calc(20*var(--k)) #0009)}
+#charImg{position:absolute;left:calc(246*var(--k));bottom:calc(-504*var(--k));height:calc(1424*var(--k));width:auto;transform:translateX(-50%);filter:drop-shadow(0 calc(14*var(--k)) calc(20*var(--k)) #0009)}
 .cs{position:absolute;pointer-events:auto}
 #cRank{left:calc(var(--bx) + 420*var(--k));top:calc(var(--by) + 186*var(--k));width:calc(136*var(--k));text-align:left}
 #cRank .st{display:flex;align-items:center;justify-content:flex-start;gap:calc(6*var(--k));font:600 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.3*var(--k));text-transform:uppercase;color:#2b2318}
