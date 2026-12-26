@@ -121,8 +121,8 @@ img{display:block;border:0}
 
 .head{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(12*var(--k));flex:none}
 .who{display:flex;align-items:flex-start;gap:calc(22*var(--k));min-width:0}
-.pname{font:600 calc(50*var(--k))/0.94 var(--f-d);letter-spacing:calc(-.6*var(--k));text-transform:uppercase;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#241b10}
-button.pname{cursor:pointer;transition:color .15s}
+.pname{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-stretch:condensed;font-size:calc(50*var(--k));line-height:0.94;letter-spacing:calc(-1.5*var(--k));text-transform:uppercase;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#241b10}
+button.pname{font-family:'Roboto Condensed',sans-serif;font-weight:700}
 button.pname:hover{color:#5b4322}
 .dice{display:flex;align-items:flex-end;gap:calc(9*var(--k));padding-top:calc(2*var(--k))}
 .die{display:flex;flex-direction:column-reverse;align-items:center;gap:calc(1*var(--k));cursor:default}
@@ -250,7 +250,9 @@ button.pname:hover{color:#5b4322}
 /* ── профиль ── */
 #profWrap{gap:calc(8*var(--k))}
 .profHead{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(16*var(--k));flex:none}
-.profId{display:flex;align-items:flex-start;gap:calc(22*var(--k));min-width:0}
+.profId{display:flex;align-items:flex-start;gap:calc(25*var(--k));min-width:0}
+.profNav{display:flex;align-items:center;gap:calc(10*var(--k));padding-top:calc(10*var(--k));flex:none}
+.profNav .dia{width:calc(28*var(--k));height:calc(28*var(--k))}
 .profBack{display:inline-flex;align-items:center;gap:calc(8*var(--k));color:#4a3c2a;font:500 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.8*var(--k));text-transform:uppercase;padding-top:calc(4*var(--k))}
 .profBack:hover{color:#000}
 .profBack i{width:calc(32*var(--k));height:calc(11*var(--k));background:url('Textures/effects-arrow.webp') center/contain no-repeat;transform:scaleX(-1);filter:invert(1) brightness(.25)}
@@ -319,11 +321,13 @@ button.pname:hover{color:#5b4322}
 #charLayer.show{display:block}
 #charImg{position:absolute;left:calc(346*var(--k));bottom:calc(-404*var(--k));height:calc(1424*var(--k));width:auto;transform:translateX(-50%);filter:drop-shadow(0 calc(14*var(--k)) calc(20*var(--k)) #0009)}
 .cs{position:absolute;pointer-events:auto}
-#cRank{left:calc(var(--bx) + 348*var(--k));top:calc(var(--by) + 208*var(--k));width:calc(136*var(--k));text-align:right}
-#cRank .st{display:flex;align-items:center;justify-content:flex-end;gap:calc(6*var(--k));font:400 calc(12.5*var(--k))/1 var(--f-d);letter-spacing:calc(1.3*var(--k));text-transform:uppercase;color:#5b4a34}
+#cRank{left:calc(var(--bx) + 410*var(--k));top:calc(var(--by) + 208*var(--k));width:calc(136*var(--k));text-align:left}
+#cRank .st{display:flex;align-items:center;justify-content:flex-start;gap:calc(6*var(--k));font:400 calc(12.5*var(--k))/1 var(--f-d);letter-spacing:calc(1.3*var(--k));text-transform:uppercase;color:#5b4a34}
 #cRank .num{font:500 calc(38*var(--k))/1 var(--f-d);color:#3b2f21;margin-top:calc(2*var(--k));letter-spacing:calc(-.8*var(--k))}
-#cArrows{left:calc(var(--bx) + 348*var(--k));top:calc(var(--by) + 270*var(--k));width:calc(136*var(--k));display:flex;justify-content:flex-end;gap:calc(9*var(--k))}
-#cArrows .dia{width:calc(40*var(--k));height:calc(40*var(--k))}
+#cArrows{left:calc(var(--bx) + 348*var(--k));top:calc(var(--by) + 265*var(--k));width:calc(136*var(--k));display:flex;justify-content:flex-end;gap:calc(10*var(--k))}
+#cArrows .dia{width:calc(28*var(--k));height:calc(28*var(--k))}
+#cArrows .dia>i{font-size:calc(15*var(--k))!important}
+
 .tip{position:relative}
 .tipB{position:absolute;left:50%;bottom:calc(100% + 10*var(--k));transform:translateX(-50%);white-space:nowrap;z-index:5;
   padding:calc(5*var(--k)) calc(11*var(--k));background:linear-gradient(#f5ebd3,#dcccaa);color:#332a1d;
@@ -1030,7 +1034,10 @@ function profileHtml(p) {
   '</div>';
   var list = runs.length ? runs.map(runHtml).join('') : '<div class="empty">Забегов ещё нет</div>';
   return '<div class="view" id="profWrap">' +
-    '<div class="profHead"><div class="profId"><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
+    '<div class="profHead"><div class="profId"><div class="profNav">' +
+      '<button class="dia tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i>‹</i><span class="tipB dn">Предыдущий участник</span></button>' +
+      '<button class="dia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i>›</i><span class="tipB dn">Следующий участник</span></button>' +
+    '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
     '<button class="profBack" data-do="back"><span>Назад</span><i></i></button></div>' +
     '<div class="profKrLine"><b>' + num(p.kr) + '</b> крон <span>' + (p.game ? 'в игре: ' + esc(p.game) : (p.online ? 'в сети' : 'оффлайн')) + '</span></div>' +
     stats +
@@ -1435,6 +1442,15 @@ function doAction(node) {
       play('row'); render(); return;
 
     case 'profile': view.right = 'profile'; play('rhomb'); render(); return;
+    case 'profPick': {
+      var pl = S.players || [];
+      if (!pl.length) return;
+      var i = 0;
+      for (var j = 0; j < pl.length; j++) if (String(pl[j].id) === String(view.sel)) i = j;
+      i = (i + (Number(node.getAttribute('data-d')) || 1) + pl.length) % pl.length;
+      view.sel = pl[i].id;
+      play('row'); render(); return;
+    }
     case 'back': view.right = 'card'; play('back'); render(); return;
     case 'fx':
       var n = node.getAttribute('data-name');
