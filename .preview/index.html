@@ -95,13 +95,16 @@ img{display:block;border:0}
   display:block;
   width:calc(40*var(--k));
   height:calc(40*var(--k));
-  background:url('Textures/effects-arrow.webp') center/contain no-repeat;
+  background:url('Textures/effects-arrow-right.webp') center/contain no-repeat;
   font-size:0;
   color:transparent;
   line-height:0;
   overflow:hidden;
 }
-.arrowDia.left>i{transform:scaleX(-1)}
+.arrowDia.left>i{
+  background-image:url('Textures/effects-arrow.webp');
+  transform:none;
+}
 .arrowDia:hover>i{filter:brightness(1.25)}
 
 /* ── бумага ── */
@@ -134,6 +137,40 @@ img{display:block;border:0}
 .nm i{font:400 calc(12.5*var(--k))/1.15 var(--f-t);font-style:normal;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(1.5*var(--k))}
 .row .kr{font:600 calc(22*var(--k))/1 var(--f-d);font-variant-numeric:tabular-nums;letter-spacing:calc(.4*var(--k));color:#241b10}
 .row.on .kr{color:#f8f2e4}
+
+.leftRow{
+  position:relative;display:flex;align-items:center;gap:calc(10*var(--k));
+  width:100%;min-height:calc(46*var(--k));padding:calc(4*var(--k)) calc(14*var(--k));
+  text-align:left;color:#1f1810;
+  font-family:'Oswald','Roboto Condensed',var(--f-d);
+  font-weight:600;
+  font-size:calc(17*var(--k));
+  line-height:1.2;
+  letter-spacing:calc(1.1*var(--k));
+  text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.leftRow:before{content:"";position:absolute;inset:0;
+  background:url('Textures/rule-active.webp') center/100% 100% no-repeat;
+  opacity:0;transition:opacity .12s;clip-path:none}
+.leftRow>*{position:relative;z-index:2}
+.leftRow:hover:before{opacity:.6}
+.leftRow.on{color:#f8f2e4}
+.leftRow.on:before{opacity:1}
+.leftRow>span{overflow:hidden;text-overflow:ellipsis}
+.leftRow em{
+  font-style:normal;
+  font-family:'Roboto Condensed',var(--f-d);
+  font-weight:600;
+  font-size:calc(18*var(--k));
+  line-height:1;
+  letter-spacing:calc(.3*var(--k));
+  color:#5d4c36;
+  opacity:1;
+  margin-left:calc(8*var(--k));
+  vertical-align:baseline;
+}
+
 
 /* ── кнопки ── */
 .btn{position:relative;height:calc(36*var(--k));padding:0 calc(16*var(--k));display:inline-flex;align-items:center;justify-content:center;gap:calc(7*var(--k));
@@ -361,8 +398,19 @@ button.pname:hover{color:#5b4322}
 
 /* ── список эффектов ── */
 #fxListWrap{display:flex;flex-direction:column;height:100%;min-height:0}
-.gH{display:flex;align-items:center;gap:calc(8*var(--k));font:500 calc(12*var(--k))/1 var(--f-d);letter-spacing:calc(1.7*var(--k));text-transform:uppercase;color:#3b3024;opacity:.5;margin:calc(10*var(--k)) 0 calc(3*var(--k))}
+.gH{
+  display:flex;align-items:center;gap:calc(10*var(--k));
+  font-family:'Oswald',var(--f-d);font-weight:500;
+  font-size:calc(12*var(--k));letter-spacing:calc(2*var(--k));
+  text-transform:uppercase;color:#3b3024;opacity:.55;
+  margin:calc(14*var(--k)) 0 calc(4*var(--k));
+}
 .gH:before,.gH:after{content:"";flex:1;height:calc(1.4*var(--k));background:currentColor}
+.fxRow{
+  font-family:'Oswald','Roboto Condensed',var(--f-d);
+  font-weight:600;font-size:calc(17*var(--k));letter-spacing:calc(1.1*var(--k));
+  text-transform:uppercase;color:#1f1810;
+}
 .fxRow{position:relative;display:flex;align-items:center;width:100%;min-height:calc(54*var(--k));padding:0 calc(14*var(--k));text-align:left;
   font:500 calc(14.5*var(--k))/1.15 var(--f-d);letter-spacing:calc(.6*var(--k));text-transform:uppercase;color:#2b2318;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fxRow:before{content:"";position:absolute;inset:0;background:#5a4633;opacity:0;clip-path:polygon(calc(6*var(--k)) 0,calc(100% - 6*var(--k)) 0,100% 50%,calc(100% - 6*var(--k)) 100%,calc(6*var(--k)) 100%,0 50%)}
@@ -897,10 +945,10 @@ function renderLeft() {
       if (!list.length) return;
       h += '<div class="gH">' + g[1] + '</div>';
       list.forEach(function (e) {
-        h += '<button class="fxRow' + (view.fx === e.name ? ' on' : '') + '" data-do="fx" data-name="' + esc(e.name) + '"><span>' +
+        h += '<button class="leftRow' + (view.fx === e.name ? ' on' : '') + '" data-do="fx" data-name="' + esc(e.name) + '"><span>' +
           esc(e.name) + (e.immediate ? '<em>' + (e.immediate > 0 ? '+' : '') + e.immediate + '</em>' : '') + '</span></button>';
       });
-    });
+    }); 
     el.innerHTML = h + '</div></div>';
     return;
   }
@@ -908,7 +956,7 @@ function renderLeft() {
     var docs = ruleDocs();
     var h = '<div id="fxListWrap"><div class="sc">';
     docs.forEach(function (d, i) {
-      h += '<button class="fxRow ruleRow' + (String(view.rule) === String(i) ? ' on' : '') + '" data-do="rule" data-i="' + i + '"><span>' + esc(d.title) + '</span></button>';
+      h += '<button class="leftRow' + (String(view.rule) === String(i) ? ' on' : '') + '" data-do="rule" data-i="' + i + '"><span>' + esc(d.title) + '</span></button>';
     });
     el.innerHTML = h + '</div></div>';
     return;
@@ -1777,3 +1825,4 @@ start();
 </script>
 </body>
 </html>
+
