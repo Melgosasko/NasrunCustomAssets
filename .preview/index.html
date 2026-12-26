@@ -120,8 +120,7 @@ img{display:block;border:0}
 #listRows{flex:1;min-height:0;padding:0 calc(6*var(--k)) 0 0}
 .row{position:relative;display:grid;grid-template-columns:calc(30*var(--k)) calc(26*var(--k)) 1fr auto;align-items:center;gap:calc(10*var(--k));
   width:100%;min-height:calc(56*var(--k));padding:calc(4*var(--k)) calc(12*var(--k)) calc(4*var(--k)) calc(6*var(--k));text-align:left;color:var(--ink)}
-.row:before{content:"";position:absolute;inset:0;background:linear-gradient(#6a5540,#57432f);opacity:0;transition:opacity .12s;
-  clip-path:polygon(calc(7*var(--k)) 0,calc(100% - 7*var(--k)) 0,100% 50%,calc(100% - 7*var(--k)) 100%,calc(7*var(--k)) 100%,0 50%)}
+.row:before{content:"";position:absolute;inset:0;background:url('Textures/rule-active.webp') center/100% 100% no-repeat;opacity:0;transition:opacity .12s;clip-path:none}
 .row>*{position:relative;z-index:2}
 .row:hover:before{opacity:.14}
 .row.on:before{opacity:1}
