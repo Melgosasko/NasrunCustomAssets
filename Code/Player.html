@@ -261,9 +261,17 @@ button.pname:hover{color:#5b4322}
 .propFrame{display:none}
 .propBody{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(1*var(--k));
   transform-origin:bottom center;will-change:transform,filter,opacity;transition:transform .28s cubic-bezier(.3,.9,.3,1),filter .28s,opacity .28s}
+/* ── ромбик над эффектом: текстура работает как маска, цвет — по категории ── */
 .propMark{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:calc(19*var(--k));flex:none}
-.propMark img{width:calc(19*var(--k));height:auto;display:block;filter:drop-shadow(0 calc(1*var(--k)) calc(1*var(--k)) #0002)}
-.propMark:before,.propMark:after{content:"";position:absolute;top:50%;margin-top:calc(-.8*var(--k));height:calc(1.6*var(--k));opacity:0;transition:opacity .18s}
+.propMark i{width:calc(19*var(--k));height:calc(18*var(--k));background:currentColor;
+  -webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;
+  --mark:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-open.webp')}
+.propMark.live i{--mark:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-done.webp')}
+.propMark.pos{color:#3f8f43}
+.propMark.neg{color:#a93d24}
+.propMark.pass{color:#8b877f}
+/* полосы по бокам (только у активного эффекта) */
+.propMark:before,.propMark:after{content:"";position:absolute;top:50%;margin-top:calc(-2.5*var(--k));height:calc(5*var(--k));min-width:calc(20*var(--k));border-radius:calc(2.5*var(--k));opacity:0;transition:opacity .18s}
 .propMark:before{left:0;right:calc(50% + calc(12*var(--k)))}
 .propMark:after{left:calc(50% + calc(12*var(--k)));right:0}
 .propMark.live:before,.propMark.live:after{opacity:.95}
@@ -271,7 +279,8 @@ button.pname:hover{color:#5b4322}
 .propMark.live.pos:after{background:linear-gradient(90deg,#4c9a4f,#4c9a4f00)}
 .propMark.live.neg:before{background:linear-gradient(90deg,#b3432800,#b34328)}
 .propMark.live.neg:after{background:linear-gradient(90deg,#b34328,#b3432800)}
-.propMark.neg img{filter:hue-rotate(205deg) saturate(1.7) brightness(.92) drop-shadow(0 calc(1*var(--k)) calc(1*var(--k)) #0002)}
+.propMark.live.pass:before{background:linear-gradient(90deg,#8b877f00,#8b877f)}
+.propMark.live.pass:after{background:linear-gradient(90deg,#8b877f,#8b877f00)}
 .propName{font:500 calc(11.5*var(--k))/1.15 var(--f-d);letter-spacing:calc(.3*var(--k));text-transform:uppercase;color:#4c3e2c;text-align:center;max-width:calc(128*var(--k));white-space:normal;overflow-wrap:break-word;flex:none}
 .propArt{flex:none;width:calc(234*var(--k));height:calc(234*var(--k));margin-top:calc(1*var(--k));background-position:center bottom;background-size:contain;background-repeat:no-repeat;
   transition:transform .24s cubic-bezier(.3,.9,.3,1),filter .24s;filter:drop-shadow(0 calc(4*var(--k)) calc(5*var(--k)) #3a2a1a55);transform-origin:bottom center}
@@ -297,7 +306,24 @@ button.pname:hover{color:#5b4322}
 .props.anim-out .propBody{animation:propBack .38s cubic-bezier(.3,.8,.3,1) both}
 .props.anim-out .prop.prev .propBody{animation:propOut .38s cubic-bezier(.3,.9,.3,1) both}
 .props.focus .prop.sel .propArt{filter:drop-shadow(0 calc(8*var(--k)) calc(10*var(--k)) #3a2a1a55)}
-.props.focus .prop.sel .propName{color:#241b10}
+/* у выбранного эффекта ромбик и название скрыты (место сохраняется, предмет не прыгает) */
+.props.focus .prop.sel .propMark,.props.focus .prop.sel .propName{visibility:hidden}
+@keyframes propLabelIn{from{opacity:0}to{opacity:1}}
+.props.anim-sel .prop.prev .propMark,.props.anim-sel .prop.prev .propName,
+.props.anim-out .prop.prev .propMark,.props.anim-out .prop.prev .propName{animation:propLabelIn .38s ease both}
+
+/* ── листание полки ── */
+.propsWrap{position:relative}
+.propsWrap.paged .props{padding:0 calc(42*var(--k))}
+.prop{transform-origin:bottom center}
+.propsWrap .arrowDia{position:absolute;top:calc(60*var(--k));z-index:12;cursor:pointer;transition:transform .16s,opacity .2s}
+.propsWrap .arrowDia.left{left:calc(6*var(--k))}
+.propsWrap .arrowDia.right{right:calc(6*var(--k))}
+.propsWrap .arrowDia:hover:not(:disabled){transform:scale(1.15)}
+.propsWrap .arrowDia:active:not(:disabled){transform:scale(.92)}
+.propsWrap .arrowDia:disabled{opacity:.3;cursor:default}
+.propsWrap .arrowDia:disabled>i{filter:none}
+.propsWrap .arrowDia:focus-visible{outline:2px solid #6d5b41;outline-offset:4px}
 
 /* ── описание эффекта ── */
 #fxWrap{min-height:0}
@@ -808,11 +834,6 @@ var SKINS = [
   {name: 'Монстрик', url: RAW + 'Textures/Skins/Monstrik_Default.png'},
   {name: 'Сларк', url: RAW + 'Textures/Skins/Slark_Default.png'}
 ];
-var MARKS = {
-  done: RAW + 'Textures/mark-done.webp',
-  sel: RAW + 'Textures/mark-done-selected.webp',
-  open: RAW + 'Textures/mark-open.webp'
-};
 
 var SFX = {
   click: RAW + 'Audio/ui/UI_Menu_Button_Paper_Click.mp4',
@@ -833,7 +854,7 @@ var SFX = {
 };
 
 var S = null;
-var view = {tab: 'players', right: 'card', sel: '', fx: '', totals: false, rule: 0};
+var view = {tab: 'players', right: 'card', sel: '', fx: '', totals: false, rule: 0, shelfOff: 0, shelfFor: ''};
 var skinned = {};
 var clockSkew = 0;
 var busy = false;
@@ -1174,17 +1195,69 @@ function renderRight() {
   el.innerHTML = '<div class="paperPad">' + cardHtml(p) + '</div>';
 }
 
+var SHELF_SIZE = 6;
+var shelfSliding = false;
+function shelfList(p) {
+  var list = [];
+  (p.active || []).concat(p.fx || []).forEach(function (n) { if (n && list.indexOf(n) < 0) list.push(n); });
+  return list;
+}
+
+function shelfPage(dir) {
+  var p = player(view.sel);
+  if (!p || shelfSliding) return;
+  var max = Math.max(0, shelfList(p).length - SHELF_SIZE);
+  var to = Math.max(0, Math.min(max, view.shelfOff + dir * SHELF_SIZE));
+  if (to === view.shelfOff) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canAnim = !calm && !!Element.prototype.animate;
+  function tiles() { return Array.prototype.slice.call(document.querySelectorAll('#shelf .prop')); }
+  /* очередь: первым двигается предмет со стороны движения */
+  function order(i, n) { return dir > 0 ? i : n - 1 - i; }
+  function swap() {
+    shelfSliding = false;
+    if (view.sel !== p.id || view.tab !== 'players') return;
+    view.shelfOff = to;
+    if (view.right === 'fx') { view.right = 'card'; view.fx = ''; }
+    view.anim = ''; view.prev = null;
+    render();
+    if (!canAnim) return;
+    tiles().forEach(function (el, i, all) {
+      el.animate([
+        {transform: 'translate(' + (dir * 55) + '%,-22px) rotate(' + (dir * 8) + 'deg)', opacity: 0},
+        {transform: 'translate(' + (dir * -4) + '%,0) rotate(' + (dir * -2) + 'deg)', opacity: 1, offset: .68},
+        {transform: 'translate(0,-5px) rotate(' + (dir * .8) + 'deg)', offset: .84},
+        {transform: 'none', opacity: 1}
+      ], {duration: 480, delay: order(i, all.length) * 45, easing: 'cubic-bezier(.25,.7,.35,1)', fill: 'backwards'});
+    });
+  }
+  play('tab');
+  if (!canAnim) { swap(); return; }
+  shelfSliding = true;
+  var old = tiles();
+  old.forEach(function (el, i) {
+    el.animate([
+      {transform: 'none', opacity: 1},
+      {transform: 'translate(' + (dir * -55) + '%,-14px) rotate(' + (dir * -8) + 'deg)', opacity: 0}
+    ], {duration: 200, delay: order(i, old.length) * 28, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards'});
+  });
+  setTimeout(swap, 200 + Math.max(0, old.length - 1) * 28);
+}
+
 function shelfHtml(p) {
   if (view.tab !== 'players') return '';
-  var inv = (p.fx || []).slice();
   var act = (p.active || []).slice();
   var focus = view.right === 'fx' && !!view.fx;
-  var list = [];
-  act.concat(inv).forEach(function (n) { if (n && list.indexOf(n) < 0) list.push(n); });
-  var shown = list.slice(0, 6);
-  if (focus && list.indexOf(view.fx) >= 0 && shown.indexOf(view.fx) < 0) shown[5] = view.fx;
-  var tiles = '';
+  var list = shelfList(p);
   var total = list.length;
+  if (view.shelfFor !== p.id) { view.shelfFor = p.id; view.shelfOff = 0; }
+  var picked = focus ? list.indexOf(view.fx) : -1;
+  if (picked >= 0 && picked < view.shelfOff) view.shelfOff = picked;
+  if (picked >= view.shelfOff + SHELF_SIZE) view.shelfOff = picked - SHELF_SIZE + 1;
+  view.shelfOff = Math.max(0, Math.min(view.shelfOff, total - SHELF_SIZE));
+  var shown = list.slice(view.shelfOff, view.shelfOff + SHELF_SIZE);
+  var paged = total > SHELF_SIZE;
+  var tiles = '';
   var anim = focus ? view.anim : (view.anim === 'out' && view.prev ? 'out' : '');
   var prevName = view.prev;
   view.anim = ''; view.prev = null;
@@ -1194,21 +1267,26 @@ function shelfHtml(p) {
     var live = act.indexOf(n) >= 0;
     var sel = focus && n === view.fx;
     var prev = !sel && !!prevName && (anim === 'sel' || anim === 'out') && n === prevName;
-    var mark = sel ? MARKS.sel : (live ? MARKS.done : MARKS.open);
     return '<button class="prop' + (sel ? ' sel' : '') + (prev ? ' prev' : '') + '" data-do="fx" data-name="' + esc(n) + '"' + (sel ? ' aria-current="true"' : '') + '>' +
       '<span class="propFrame"></span>' +
       '<span class="propBody">' +
-      '<span class="propMark ' + (live ? 'live ' : '') + c + '"><img src="' + mark + '" alt=""></span>' +
+      '<span class="propMark ' + (live ? 'live ' : '') + c + '"><i></i></span>' +
       '<span class="propName">' + esc(n) + '</span>' +
       artHtml(e, sel) +
       '</span>' +
     '</button>';
   }
   shown.forEach(function (n) { tiles += tile(n); });
+  function arrow(dir, side, label, off) {
+    return '<button class="arrowDia ' + side + '" data-do="shelf" data-d="' + dir + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '><i></i></button>';
+  }
   return '<div id="shelf" class="show">' +
     '<div class="shelfHead"><span class="cnt">Эффекты [<b>' + pad(act.length) + '</b> | ' + pad(total) + ']</span></div>' +
     '<div class="shelfLine"></div>' +
+    '<div class="propsWrap' + (paged ? ' paged' : '') + '">' +
+    (paged ? arrow(-1, 'left', 'Предыдущие эффекты', view.shelfOff === 0) + arrow(1, 'right', 'Следующие эффекты', view.shelfOff >= total - SHELF_SIZE) : '') +
     '<div class="props' + (focus ? ' focus' : '') + (anim ? ' anim-' + anim : '') + '">' + (tiles || '<span class="empty">Эффектов нет</span>') + '</div>' +
+    '</div>' +
   '</div>';
 }
 function pad(n) { return (num(n) < 10 ? '0' : '') + num(n); }
@@ -1729,6 +1807,7 @@ function doAction(node) {
       play('row'); render(); return;
     }
     case 'back': view.right = 'card'; play('back'); render(); return;
+    case 'shelf': shelfPage(Number(node.getAttribute('data-d')) || 1); return;
     case 'fx':
       var n = node.getAttribute('data-name');
       if (view.tab === 'players') {
@@ -1974,4 +2053,3 @@ start();
 </script>
 </body>
 </html>
-
