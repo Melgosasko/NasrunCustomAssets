@@ -1,41 +1,63 @@
-const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release'.split(',');
+const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick'.split(',');
 const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз'];
 const HISTORY = ['когда','id','игрок','эффект','действие','кроны','игра','цель'];
-const ACTIVE = ['id','игрок','эффект','когда','игра'];
-const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны'];
+const ACTIVE = ['id','игрок','эффект','когда','игра','от'];
+const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны','действие'];
 const GAME_HEAD = ['название','часов HLTB','обложка (https)'];
 const RULES_TEXT = ``;
 
 const EFFECTS = [
-  {name:'Заказ на чудовище', icon:'🐲', dice:'c', category:'positive', immediate:20, text:'Крон сразу +20', details:'Срабатывает автоматически в момент выпадения: сразу начисляет +20 крон и показывает уведомление. В инвентарь не попадает.'},
-  {name:'Гром', icon:'⚡', dice:'c', category:'positive', text:'Самая лёгкая сложность', details:'Позволяет проходить текущую игру на самой лёгкой доступной сложности. Действует только на ту игру, к которой привязан активный эффект; после завершения или дропа игры сгорает.'},
-  {name:'Ведьмачье чутьё', icon:'🐺', dice:'c', category:'positive', text:'Любые гайды, спидраны и глитчи; штурман может смотреть стрим', details:'Снимает обычные ограничения на разведку и источники помощи: можно пользоваться любыми гайдами, спидранами и глитчами, а штурман может смотреть стрим. Эффект действует на текущую игру.'},
-  {name:'Zoltan.gif', icon:'🪓', dice:'c', category:'positive', text:'Друг помогает в коопе или становится вторым штурманом', details:'На текущую игру можно взять помощника: друг играет в кооперативе либо становится вторым штурманом рядом с основным. Помощник не получает отдельные кроны, если ведущий не решит иначе.'},
-  {name:'Аард', icon:'🔺', dice:'c', category:'positive', text:'Реролл выпавшей игры', details:'Позволяет один раз перекрутить выпавшую игру из пула. Результат реролла обязателен; использовать эффект нужно до старта таймера.'},
-  {name:'Масло против чудовищ', icon:'🧪', dice:'c', category:'positive', text:'+15% крон за игру, объявить до ролла', details:'Увеличивает итоговые кроны за текущую игру на 15%. Об использовании нужно объявить ведущему до броска кубиков или до начала игры, чтобы бонус не потерялся.'},
-  {name:'Белый мёд', icon:'🍯', dice:'c', category:'positive', text:'Снимает негативный эффект или блокирует следующий', details:'При применении снимает один отрицательный активный эффект с текущей игры. Если отрицательных эффектов сейчас нет, «Белый мёд» остаётся защитой и блокирует следующий полученный негативный эффект.'},
-  {name:'Второе дыхание', icon:'🫁', dice:'c', category:'passive', text:'Третья попытка', details:'Даёт дополнительную, третью попытку на текущую игру: после двух провалов или дропов можно попробовать ещё раз без потери слота. Эффект расходуется, когда попытка действительно понадобилась.'},
-  {name:'Заказ на трупоеда', icon:'🦴', dice:'o', category:'positive', immediate:10, text:'Крон сразу +10', details:'Срабатывает автоматически в момент выпадения: сразу начисляет +10 крон и показывает уведомление. В инвентарь не попадает.'},
-  {name:'Выгодная позиция', icon:'🏔️', dice:'o', category:'passive', text:'+5 крон за каждое место в таблице', details:'Пассивный бонус на текущую игру: после её завершения добавляет +5 крон за каждое место, которое игрок занимает в таблице на момент расчёта. Точный порядок начисления фиксирует ведущий.'},
-  {name:'Пурга', icon:'🌨️', dice:'o', category:'passive', text:'Следующий дроп не тратит слот', details:'Следующий дроп не считается использованным слотом и не обнуляет прогресс. Если на игроке одновременно висит «Черешня», оба эффекта сгорают при попытке использовать дроп.'},
-  {name:'Доспех Медведя', icon:'🐻', dice:'o', category:'passive', text:'Блокирует следующую потерю положительного эффекта', details:'Защищает один положительный эффект от потери или сгорания. Когда другой эффект должен забрать положительный эффект, «Доспех Медведя» тратится вместо него.'},
-  {name:'Wordle', icon:'🔤', dice:'o', category:'positive', text:'Wordle: 1–2 попытки +25, 3–4 +15, 5 ничего, 6 −10, не угадал −25', details:'Мини-игра на угадывание слова из пяти букв. Угадал за 1–2 попытки — +25 крон, за 3–4 — +15, за 5 — без бонуса, за 6 — −10 крон. Если слово не угадано, −25 крон. Результат применяется после подтверждения ведущим.'},
-  {name:'Соломинки', icon:'🌾', dice:'o', category:'positive', text:'До 5 бросков d6. Бросок N проигран, если выпало N или меньше: −25. Иначе можно забрать 5, 10, 20, 30 или 50', details:'Игрок делает до пяти бросков шестигранника. На N-м броске попытка проиграна, если выпало N или меньше; тогда итог −25 крон. Если все нужные броски удачны, можно забрать один из призов: 5, 10, 20, 30 или 50 крон — чем больше приз, тем выше риск.'},
-  {name:'Коровья лепёха', icon:'💩', dice:'o', category:'negative', immediate:-15, text:'−15 крон сразу', details:'Срабатывает автоматически в момент выпадения: сразу списывает 15 крон и показывает уведомление. В инвентарь не попадает.'},
-  {name:'Черешня', icon:'🍒', dice:'o', category:'negative', text:'Дроп следующей игры −50 крон. Вместе с Пургой оба сгорают', details:'Если следующая игра будет дропнута, итоговый штраф составит −50 крон. Если одновременно активна «Пурга», при попытке использовать дроп оба эффекта сгорают без штрафа.'},
-  {name:'Интоксикация', icon:'☠️', dice:'o', category:'negative', text:'Максимальная сложность, кроме режима с одной жизнью', details:'Текущую игру нужно проходить на максимальной доступной сложности. Исключение — режим с одной жизнью: его включать нельзя. Эффект действует на текущую игру.'},
-  {name:'Зараза', icon:'🦠', dice:'o', category:'negative', text:'Теряешь случайный положительный эффект', details:'При применении один случайный активный положительный эффект текущей игры сгорает. Если положительных активных эффектов нет, «Зараза» просто занимает слот до конца игры.'},
-  {name:'Фисштех', icon:'🌿', dice:'o', category:'passive', text:'Положительный эффект срабатывает с шансом 50% и тратится в любом случае', details:'Пока эффект активен, каждый положительный эффект текущей игры срабатывает только с вероятностью 50%. Проверка делается при применении; эффект тратится даже при неудачном броске.'},
-  {name:'Тематический кудесник', icon:'🎭', dice:'o', category:'passive', text:'Следующая игра только из случайного жанра', details:'Следующая игра должна быть из одного случайного жанра, который объявляет ведущий. Если игрок уже выбрал игру из другого жанра, её нужно заменить.'},
-  {name:'Половинчатый', icon:'✂️', dice:'g', category:'negative', text:'Половина крон за следующую игру', details:'Кроны за следующую завершённую игру начисляются в половинном размере. Применяется к первой игре, которая будет доведена до результата «Пройдено» или «Дроп».'},
-  {name:'Игни', icon:'🔥', dice:'g', category:'negative', text:'Сгорает случайный положительный эффект', details:'При применении сгорает один случайный активный положительный эффект текущей игры. Если таких нет, «Игни» остаётся на игре до завершения.'},
-  {name:'Дырявая кружка', icon:'🍺', dice:'g', category:'negative', text:'Нет заряженной кости', details:'На следующую игру игрок не получает заряженную кость: доступны только обычные броски. Эффект действует на текущую игру и сгорает после её завершения.'},
-  {name:'Туман', icon:'🌫️', dice:'g', category:'negative', text:'Нет разведки', details:'Разведка — это до 30 минут пробной игры и один гайд перед стартом. «Туман» запрещает и то и другое: игрок начинает игру сразу, без пробного запуска и без гайда.'},
-  {name:'Спешка', icon:'⏳', dice:'g', category:'negative', text:'Только одна попытка', details:'На текущую игру даётся только одна попытка. После дропа или провала повторно вернуться к этой игре в рамках слота нельзя.'},
-  {name:'Разряженные кости', icon:'🪫', dice:'g', category:'negative', text:'Следующая обычная кость d6 + 6, то есть пункты 7–12', details:'Следующий обычный бросок кубика d6 считается как d6 + 6: результат будет от 7 до 12. Заряженные и гнусные кубики это правило не меняет.'},
-  {name:'Сундук с хламом', icon:'🧰', dice:'g', category:'negative', text:'Игру выбирает соперник (соло — самая длинная)', details:'Игру выбирает соперник. Если игрок играет соло, берётся самая длинная игра из доступного пула. Выбранную игру нужно сохранить в карточке игрока.'},
-  {name:'Ржавая подкова', icon:'🧲', dice:'g', category:'negative', text:'Норма −10%', details:'Итоговые кроны за следующую игру уменьшаются на 10%. Сначала считается обычная награда, затем вычитается штраф.'}
+  // жёлтый (заряженный) кубик
+  {name:'Заказ на чудовище', icon:'🐲', dice:'c', type:'positive', marks:'pos,instant', immediate:20, text:'Крон сразу +20', details:'Срабатывает автоматически в момент выпадения: сразу начисляет +20 крон и показывает уведомление. В инвентарь не попадает.'},
+  {name:'Гром', icon:'⚡', dice:'c', type:'positive', marks:'pos,game', text:'Самая лёгкая сложность', details:'Позволяет проходить текущую игру на самой лёгкой доступной сложности. Действует только на ту игру, к которой привязан активный эффект; после завершения или дропа игры сгорает.'},
+  {name:'Ведьмачье чутьё', icon:'🐺', dice:'c', type:'positive', marks:'pos,game', text:'Любые гайды, спидраны и глитчи; штурман может смотреть стрим', details:'Снимает обычные ограничения на разведку и источники помощи: можно пользоваться любыми гайдами, спидранами и глитчами, а штурман может смотреть стрим. Эффект действует на текущую игру.'},
+  {name:'Ahegao.gif', icon:'🪓', dice:'c', type:'positive', marks:'pos,game', text:'Друг помогает в коопе или становится вторым штурманом', details:'На текущую игру можно взять помощника: друг играет в кооперативе либо становится вторым штурманом рядом с основным. Помощник не получает отдельные кроны, если ведущий не решит иначе.'},
+  {name:'Аард', icon:'🔺', dice:'c', type:'positive', marks:'pos,after', text:'Реролл выпавшей игры', details:'Позволяет один раз перекрутить выпавшую игру из пула. Результат реролла обязателен; использовать эффект нужно до старта таймера.'},
+  {name:'Масло против чудовищ', icon:'🧪', dice:'c', type:'positive', marks:'pos,auction', text:'+15% крон за игру, объявить до ролла', details:'Увеличивает итоговые кроны за текущую игру на 15%. Об использовании нужно объявить ведущему до броска кубиков или до начала игры, чтобы бонус не потерялся.'},
+  {name:'Белый мёд', icon:'🍯', dice:'c', type:'positive', marks:'pos,game', text:'Снимает негативный эффект или блокирует следующий', details:'При применении снимает один отрицательный активный эффект с текущей игры. Если отрицательных эффектов сейчас нет, «Белый мёд» остаётся защитой и блокирует следующий полученный негативный эффект.'},
+  {name:'Второе дыхание', icon:'🫁', dice:'c', type:'neutral', marks:'neu,game', text:'Вторая попытка на лучшее время', details:'Даёт дополнительную попытку перепройти игру на лучшее время. Время игры в любом случае будет взято со второй попытки. При активации таймер сбрасывается до 0.'},
+  // белый (обычный) кубик
+  {name:'Заказ на трупоеда', icon:'🦴', dice:'o', type:'positive', marks:'pos,instant', immediate:10, text:'Крон сразу +10', details:'Срабатывает автоматически в момент выпадения: сразу начисляет +10 крон и показывает уведомление. В инвентарь не попадает.'},
+  {name:'Выгодная позиция', icon:'🏔️', dice:'o', type:'neutral', marks:'neu,auto', text:'+5 крон за каждое место в таблице', details:'Пассивный бонус на текущую игру: после её завершения добавляет +5 крон за каждое место, которое игрок занимает в таблице на момент расчёта. Точный порядок начисления фиксирует ведущий.'},
+  {name:'Пурга', icon:'🌨️', dice:'o', type:'neutral', marks:'neu,auto', text:'Следующий дроп не тратит слот', details:'Следующий дроп не считается использованным слотом и не обнуляет прогресс. Если на игроке одновременно висит «Черешня», оба эффекта сгорают при попытке использовать дроп.'},
+  {name:'Доспех Медведя', icon:'🐻', dice:'o', type:'neutral', marks:'neu,auto', text:'Блокирует следующую потерю положительного эффекта', details:'Защищает один положительный эффект от потери или сгорания. Когда другой эффект должен забрать положительный эффект, «Доспех Медведя» тратится вместо него.'},
+  {name:'Что-то на Старшей речи', icon:'🔤', dice:'o', type:'positive', marks:'pos,game', text:'Wordle: 1–2 попытки +10, 3–4 +6, 5 — 0, 6 −2, не угадал −5', details:'Спидранер играет в Wordle и за шесть попыток отгадывает слово. 1–2 попытки: +10 крон, 3–4 попытки: +6 крон, 5 попыток: 0 крон, 6 попыток: −2 кроны, не угадал: −5 крон.'},
+  {name:'Игра в соломинки', icon:'🌾', dice:'o', type:'positive', marks:'pos,game', text:'Не достань короткую соломинку: от +2 до +20 крон', details:'У судьи 6 соломинок, 1 из которых короткая. Цель — не достать короткую соломинку. Спидранер может совершить ещё 4 попытки не достать короткую соломинку, но с каждой попыткой количество коротких соломинок увеличивается на 1, а длинных уменьшается на 1. С каждой попыткой растёт и награда: 1: +2 кроны, 2: +4 кроны, 3: +8 крон, 4: +12 крон, 5: +20 крон. Можно пригласить дополнительного спидранера для подтверждения соломинок у судьи по демке.'},
+  {name:'Коровья лепёха', icon:'💩', dice:'o', type:'negative', marks:'neg,instant', immediate:-15, text:'−15 крон сразу', details:'Срабатывает автоматически в момент выпадения: сразу списывает 15 крон и показывает уведомление. В инвентарь не попадает.'},
+  {name:'Черешня', icon:'🍒', dice:'o', type:'negative', marks:'neg,auto', text:'Дроп следующей игры −50 крон. Вместе с Пургой оба сгорают', details:'Если следующая игра будет дропнута, итоговый штраф составит −50 крон. Если одновременно активна «Пурга», при попытке использовать дроп оба эффекта сгорают без штрафа.'},
+  {name:'Интоксикация', icon:'☠️', dice:'o', type:'negative', marks:'neg,game', text:'Максимальная сложность, кроме режима с одной жизнью', details:'Текущую игру нужно проходить на максимальной доступной сложности. Исключение — режим с одной жизнью: его включать нельзя. Эффект действует на текущую игру.'},
+  {name:'Зараза', icon:'🦠', dice:'o', type:'negative', marks:'neg,instant', text:'Теряешь случайный положительный эффект', details:'При применении один случайный активный положительный эффект текущей игры сгорает. Если положительных активных эффектов нет, «Зараза» просто занимает слот до конца игры.'},
+  {name:'Фисштех', icon:'🌿', dice:'o', type:'neutral', marks:'neu,auto', text:'Положительный эффект срабатывает с шансом 50% и тратится в любом случае', details:'Пока эффект активен, каждый положительный эффект текущей игры срабатывает только с вероятностью 50%. Проверка делается при применении; эффект тратится даже при неудачном броске.'},
+  {name:'Тематический кудесник', icon:'🎭', dice:'o', type:'neutral', marks:'neu,before', text:'Следующая игра только из случайного жанра', details:'Следующая игра должна быть из одного случайного жанра, который объявляет ведущий. Если игрок уже выбрал игру из другого жанра, её нужно заменить.'},
+  {name:'Сундук с хламом', icon:'🧰', dice:'o', type:'negative', marks:'neg,before', text:'Игру выбирает соперник (соло — самая длинная)', details:'Игру выбирает соперник. Если игрок играет соло, берётся самая длинная игра из доступного пула. Выбранную игру нужно сохранить в карточке игрока.'},
+  {name:'Ржавая подкова', icon:'🧲', dice:'o', type:'negative', marks:'neg,auto', text:'Норма −10%', details:'Итоговые кроны за следующую игру уменьшаются на 10%. Сначала считается обычная награда, затем вычитается штраф.'},
+  // гнусный кубик: ложится сразу на соперника и сгорает сам
+  {name:'Ведьмачий налог', icon:'💰', dice:'g', type:'gnus', marks:'neg,auto', text:'Цель получит на 12 крон меньше, ты получишь 6', details:'Выбранный спидранер получает на 12 крон меньше за прохождение его текущей игры. Вы получаете 6 крон, когда он проходит эту игру.'},
+  {name:'Половинчатый', icon:'✂️', dice:'g', type:'gnus', marks:'neg,auto', text:'Половина наград, кроме оценки времени', details:'Текущая игра у выбранного спидранера даёт половину от награды, положенной за все показатели, кроме оценки времени.'},
+  {name:'Зелье с кровью допплера', icon:'🧪', dice:'g', type:'gnus', marks:'neu,instant', text:'Скопируй положительный эффект цели', details:'Скопируйте любой положительный эффект выпавшего спидранера по своему желанию.'},
+  {name:'Северный ветер', icon:'🌬️', dice:'g', type:'gnus', marks:'neg,auto', text:'Один бонус к стоимости игры не работает', details:'У выбранного спидранера один случайный эффект на увеличение стоимости его текущей игры перестаёт работать.'},
+  {name:'Прирожденный неудачник', icon:'🎲', dice:'g', type:'gnus', marks:'neg,auto', text:'Следующая мини-игра без выигрыша, проигрыш удвоен', details:'Выбранный спидранер не может получить кроны за следующую сыгранную мини-игру, при этом потеря крон в случае негативного результата этой мини-игры удваивается.'},
+  {name:'Дырявая кружка', icon:'🍺', dice:'g', type:'gnus', marks:'neg,auto', text:'Нет заряженной кости за прохождение', details:'Выбранный спидранер не получает бросок заряженных костей за следующее прохождение игры.'},
+  {name:'Игни', icon:'🔥', dice:'g', type:'gnus', marks:'neg,instant', text:'Сгорает случайный положительный эффект', details:'Выбранный спидранер теряет случайный положительный эффект.'},
+  {name:'Разряженные кости', icon:'🪫', dice:'g', type:'gnus', marks:'neg,auto', text:'Следующий обычный бросок без положительных эффектов', details:'Следующий обычный бросок костей у выбранного спидранера состоит исключительно из негативных и нейтральных эффектов.'},
+  // судейские: выдаёт только админ
+  {name:'Непреднамеренная гнусность', icon:'↪️', dice:'', type:'judge', marks:'neu,auto', text:'Следующая гнусность уйдёт другому', details:'Получив гнусность от другого игрока, спидранер отправит её на другого случайного спидранера. После этого эффект пропадает.'},
+  {name:'Лепреконский подгон', icon:'🍀', dice:'', type:'judge', marks:'pos,auto', text:'Минусы следующего обычного броска = +4 кроны', details:'Выбранный спидранер получает судейские кости на следующий бросок обычных костей. Все негативные пункты заменяются на +4 кроны.'},
+  {name:'Лепреконский подсер', icon:'🥀', dice:'', type:'judge', marks:'neg,auto', text:'Плюсы следующего обычного броска = −3 кроны', details:'Выбранный спидранер получает судейские кости на следующий бросок обычных костей. Все позитивные пункты заменяются на −3 кроны.'},
+  {name:'Спидранерская дуэль', icon:'⚔️', dice:'', type:'judge', marks:'neu,game', text:'Вызови соперника: победа +10, поражение −4', details:'Выбранный спидранер может выбрать второго спидранера, чтобы вызвать его на дуэль. Выбранного спидранера нельзя вызвать больше одного раза. Победивший спидранер получает 10 крон, проигравший теряет 4 кроны.'},
+  {name:'Лучший голос НАСРАНа', icon:'🎤', dice:'', type:'judge', marks:'neu,instant', text:'Песня: +5, отказ: −5', details:'Случайный спидранер исполняет песню. За исполнение получает 5 крон, за отказ: −5 крон.'}
 ];
+
+const RENAMED = {'Zoltan.gif': 'Ahegao.gif', 'Wordle': 'Что-то на Старшей речи', 'Соломинки': 'Игра в соломинки'};
+const REMOVED = ['Туман', 'Спешка'];
+const CHANGED = ['Второе дыхание', 'Половинчатый', 'Дырявая кружка', 'Игни', 'Разряженные кости', 'Выгодная позиция', 'Пурга', 'Доспех Медведя', 'Фисштех', 'Тематический кудесник'];
+const fixName_ = n => REMOVED.indexOf(n) >= 0 ? '' : (RENAMED[n] || n);
+const GNUS_LIMIT = 4;
+const BOOSTERS = ['Масло против чудовищ', 'Выгодная позиция'];
+// что переживает конец игры
+const KEEP_FINISH = ['Пурга', 'Черешня', 'Разряженные кости', 'Лепреконский подгон', 'Лепреконский подсер', 'Непреднамеренная гнусность'];
+const KEEP_DROP = ['Дырявая кружка', 'Разряженные кости', 'Лепреконский подгон', 'Лепреконский подсер', 'Непреднамеренная гнусность'];
+const rand_ = a => a[Math.floor(Math.random() * a.length)];
 
 const DICE = {
   c: EFFECTS.filter(e => e.dice === 'c'),
@@ -66,7 +88,7 @@ function setup() {
   sheet_();
   tab_('Игры', GAME_HEAD);
   tab_('Образы', ['ник', 'картинка или webm']);
-  tab_('Эффекты', EFFECT_HEAD, EFFECTS.map(e => [e.name, e.icon, e.text, '', '', e.category, e.details, e.immediate || '']));
+  tab_('Эффекты', EFFECT_HEAD, EFFECTS.map(effectRow_));
   tab_('Активные эффекты', ACTIVE);
   tab_('История эффектов', HISTORY);
   settings_();
@@ -197,7 +219,25 @@ function rules_() {
 function read_() {
   return sheet_().getDataRange().getValues().slice(1)
     .map((r, i) => Object.assign({row: i + 2}, Object.fromEntries(HEAD.map((h, j) => [h, r[j] === undefined || r[j] === null ? '' : r[j]]))))
-    .filter(p => p.id);
+    .filter(p => p.id)
+    .map(p => {
+      p.fx = split_(p.fx).map(fixName_).filter(Boolean).join(';');
+      if (String(p.gotDay) !== today_()) p.got = 0;
+      return p;
+    });
+}
+const today_ = () => 'd' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
+function resetAt_() {
+  const t = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'HH:mm:ss').split(':').map(Number);
+  const now = Date.now();
+  return now - now % 1000 + (86400 - (t[0] * 3600 + t[1] * 60 + t[2])) * 1000;
+}
+// всё, что есть у игрока: активное на текущей игре или ждущее своего часа
+const mine_ = (rows, p) => rows.filter(a => a.id === String(p.id) && (a.game === '' || (p.game && a.game === String(p.game))));
+function positives_(p, rows, effects) {
+  const tone = n => (effects.find(e => e.name === n) || {}).tone;
+  const all = mine_(rows, p).map(a => a.effect).concat(split_(p.fx));
+  return all.filter((n, i) => all.indexOf(n) === i && tone(n) === 'pos');
 }
 function save_(p) {
   sheet_().getRange(p.row, 1, 1, HEAD.length).setValues([HEAD.map(h => p[h] === undefined || p[h] === null ? '' : p[h])]);
@@ -211,59 +251,85 @@ function who_(token) {
 
 function normCategory_(v, def) {
   const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (/^(gnus|гнус)/.test(s)) return 'gnus';
+  if (/^(global|глоб)/.test(s)) return 'global';
+  if (/^(judge|суд)/.test(s)) return 'judge';
   if (/^(negative|отриц|плох|негатив)/.test(s)) return 'negative';
-  if (/^(passive|пассив|нейтр|нейтрал)/.test(s)) return 'passive';
+  if (/^(neutral|passive|пассив|нейтр)/.test(s)) return 'neutral';
   if (/^(positive|полож|хорош)/.test(s)) return 'positive';
-  return def && def.category ? def.category : ((def && def.bad) ? 'negative' : 'positive');
+  return (def && def.type) || 'positive';
+}
+
+const MARK_WORDS = [['pos', /^(pos$|положит)/], ['neu', /^(neu$|нейтр)/], ['neg', /^(neg$|отриц|негатив)/], ['instant', /^(instant|моментал)/],
+  ['auto', /^(auto|автомат)/], ['before', /^(before|.*до вращения)/], ['after', /^(after|.*после вращения)/], ['auction', /^(auction|.*во время аукциона)/], ['game', /^(game|.*во время игры)/]];
+function marks_(v, type, def) {
+  let out = String(v == null ? '' : v).split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean)
+    .map(x => (MARK_WORDS.find(m => m[1].test(x)) || [''])[0]).filter(Boolean);
+  if (!out.length) out = String((def && def.marks) || '').split(',').filter(Boolean);
+  if (!out.some(m => m === 'pos' || m === 'neu' || m === 'neg')) out.unshift(type === 'positive' ? 'pos' : (type === 'negative' || type === 'gnus' ? 'neg' : 'neu'));
+  return out;
+}
+
+const effectRow_ = e => [e.name, e.icon, e.text, '', '', e.type, e.details, e.immediate || '', ''];
+
+// один раз переводит старый лист «Эффекты» на новый список, свои строки и картинки сохраняет
+function upgradeEffects_(s) {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('FXV') === '2') return;
+  const data = s.getDataRange().getValues();
+  const head = EFFECT_HEAD;
+  const have = {};
+  const rows = [];
+  data.slice(1).forEach(r => {
+    const name = String(r[0] || '').trim();
+    if (!name || REMOVED.indexOf(name) >= 0 || RENAMED[name]) return;
+    have[name] = true;
+    const def = EFFECTS.find(e => e.name === name);
+    const row = head.map((h, i) => r[i] === undefined || r[i] === null ? '' : r[i]);
+    if (def && CHANGED.indexOf(name) >= 0) {
+      const fresh = effectRow_(def);
+      [2, 5, 6].forEach(i => { row[i] = fresh[i]; });
+    }
+    rows.push(row);
+  });
+  EFFECTS.forEach(e => { if (!have[e.name]) rows.push(effectRow_(e)); });
+  const all = [head].concat(rows);
+  s.clearContents();
+  s.getRange(1, 1, all.length, head.length).setValues(all);
+  props.setProperty('FXV', '2');
 }
 
 function effects_() {
-  const s = tab_('Эффекты', EFFECT_HEAD, EFFECTS.map(e => [e.name, e.icon, e.text, '', '', e.category, e.details, e.immediate || '']));
-  const rows = rowsObj_(s);
+  const s = tab_('Эффекты', EFFECT_HEAD, EFFECTS.map(effectRow_));
+  upgradeEffects_(s);
   const byName = {};
-  rows.forEach(r => {
+  rowsObj_(s).forEach(r => {
     const n = String(r['название'] || '').trim();
-    if (n) byName[n] = r;
+    if (n && REMOVED.indexOf(n) < 0 && !RENAMED[n]) byName[n] = r;
   });
-  const out = [];
-  const seen = {};
-  EFFECTS.forEach(def => {
-    const r = byName[def.name] || {};
-    seen[def.name] = true;
-    const category = normCategory_(r['раздел'], def);
+  const names = EFFECTS.map(e => e.name);
+  Object.keys(byName).forEach(n => { if (names.indexOf(n) < 0) names.push(n); });
+  return names.map(n => {
+    const def = EFFECTS.find(e => e.name === n) || {};
+    const r = byName[n] || {};
+    const type = normCategory_(r['раздел'], def);
     const at = r['кроны'];
     const immediate = at !== '' && at !== undefined && at !== null ? num_(at, 0) : num_(def.immediate, 0);
-    let details = String(r['подробно'] || def.details || def.text || '');
-    if (def.immediate && /не начисляются автоматически|не списываются автоматически|не мгновенное начисление|применяется кнопкой «Использовать»/i.test(details)) details = def.details;
-    out.push({
-      name: def.name,
-      icon: String(r['значок'] || def.icon),
-      text: String(r['описание'] || def.text || ''),
-      details: details,
-      img: url_(r['картинка или webm']),
-      anim: url_(r['webm в окне']),
-      category: category,
-      bad: category === 'negative',
-      immediate: immediate
-    });
-  });
-  Object.keys(byName).forEach(n => {
-    if (seen[n]) return;
-    const r = byName[n];
-    const category = normCategory_(r['раздел'], {category: 'positive'});
-    out.push({
+    const marks = marks_(r['действие'], type, def);
+    return {
       name: n,
-      icon: String(r['значок'] || r['описание'] || '❔'),
-      text: String(r['описание'] || ''),
-      details: String(r['подробно'] || r['описание'] || ''),
+      icon: String(r['значок'] || def.icon || '❔'),
+      text: String(r['описание'] || def.text || ''),
+      details: String(r['подробно'] || def.details || r['описание'] || ''),
       img: url_(r['картинка или webm']),
       anim: url_(r['webm в окне']),
-      category: category,
-      bad: category === 'negative',
-      immediate: num_(r['кроны'], 0)
-    });
+      category: type,
+      marks: marks,
+      tone: marks.find(m => m === 'pos' || m === 'neu' || m === 'neg'),
+      bad: marks.indexOf('neg') >= 0,
+      immediate: immediate
+    };
   });
-  return out;
 }
 
 function activeRows_() {
@@ -271,14 +337,15 @@ function activeRows_() {
   return rowsObj_(s).map(r => ({
     id: String(r['id'] || ''),
     player: String(r['игрок'] || ''),
-    effect: String(r['эффект'] || ''),
+    effect: fixName_(String(r['эффект'] || '')),
     when: r['когда'] || '',
-    game: String(r['игра'] || '')
+    game: String(r['игра'] || ''),
+    from: String(r['от'] || '')
   })).filter(r => r.id && r.effect);
 }
 function writeActive_(rows) {
   const s = tab_('Активные эффекты', ACTIVE);
-  const data = [ACTIVE].concat((rows || []).map(r => [r.id, r.player || '', r.effect, r.when || new Date(), r.game || '']));
+  const data = [ACTIVE].concat((rows || []).map(r => [r.id, r.player || '', r.effect, r.when || new Date(), r.game || '', r.from || '']));
   s.clearContents();
   s.getRange(1, 1, data.length, ACTIVE.length).setValues(data);
 }
@@ -306,7 +373,14 @@ function getState(token) {
     p.release = text_(p.release, 32);
     const gm = p.game && game_(p.game);
     p.cover = gm ? url_(gm[2]) : '';
-    p.active = activeAll.filter(a => a.id === String(p.id) && p.game && a.game === String(p.game)).map(a => a.effect);
+    p.active = mine_(activeAll, p).map(a => a.effect);
+    delete p.gotDay;
+    const dopId = (w.admin || w.id === p.id) && PropertiesService.getScriptProperties().getProperty('dop_' + p.id);
+    if (dopId) {
+      const src = read_().find(x => String(x.id) === dopId);
+      const options = src ? positives_(src, activeAll, effects) : [];
+      if (options.length) p.doppler = {from: src.name, options: options};
+    }
     p.skins = (skinMap[String(p.name).trim().toLowerCase()] || []).slice(0, 12);
     const cache = CacheService.getScriptCache();
     if (w.id === p.id) cache.put('seen' + p.id, '1', 90);
@@ -325,7 +399,7 @@ function getState(token) {
     note: r[8],
     cover: url_(r[9]),
     res: r[10],
-    fx: split_(r[11]),
+    fx: split_(r[11]).map(fixName_).filter(Boolean),
     release: text_(r[12], 32)
   })).reverse();
   const history = rowsObj_(tab_('История эффектов', HISTORY)).map(r => ({
@@ -344,6 +418,8 @@ function getState(token) {
     runs: runs,
     history: history,
     now: Date.now(),
+    gnusResetAt: resetAt_(),
+    duels: split_(PropertiesService.getScriptProperties().getProperty('DUELS')),
     admin: !!w.admin,
     me: w.id || '',
     skins: rows_(tab_('Образы', ['ник', 'картинка или webm'])).map(r => ({name: String(r[0] == null ? '' : r[0]).trim(), url: url_(r[1])})),
@@ -406,15 +482,15 @@ function saveSettings_(v) {
 function act(token, action, id, v) {
   const w = who_(token);
   if (!w) throw new Error('Нет доступа');
-  const adminOnly = ['add', 'del', 'adj', 'give', 'settings'];
+  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant'];
   if (adminOnly.indexOf(action) >= 0 && !w.admin) throw new Error('Это действие только для админа');
   if (!adminOnly.includes(action) && !w.admin && String(id) !== String(w.id)) throw new Error('Это не ваш игрок');
-  v = v || {};
+  if (v === undefined || v === null || v === '') v = {}; // 0 — это первый предмет инвентаря
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     if (action === 'add') {
-      sheet_().appendRow(['p' + Date.now(), text_(v, 40) || 'Игрок', 0, '', 0, '', 0, 0, 0, 0, 0, '', '', Utilities.getUuid().slice(0, 8), 0, 0, 0, 0, 0, '']);
+      sheet_().appendRow(['p' + Date.now(), text_(v, 40) || 'Игрок', 0, '', 0, '', 0, 0, 0, 0, 0, '', '', Utilities.getUuid().slice(0, 8), 0, 0, 0, 0, 0, '', '', '', '', '', '']);
     } else if (action === 'del') {
       const list = read_();
       const d = list.find(x => x.id === id);
@@ -431,19 +507,101 @@ function act(token, action, id, v) {
       let notice = null;
       const num = k => num_(p[k], 0);
       const allEffects = effects_();
-      const effectByName = n => allEffects.find(e => e.name === n) || {name: n, category: 'positive', immediate: 0};
+      const effectByName = n => allEffects.find(e => e.name === n) || {name: n, category: 'positive', tone: 'pos', marks: ['pos'], immediate: 0};
+      const touched = [];
+      const touch = x => { if (x !== p && touched.indexOf(x) < 0) touched.push(x); };
+      const addActive = (t, name, from) => {
+        const rows = activeRows_();
+        rows.push({id: t.id, player: t.name, effect: name, when: new Date(), game: String(t.game || ''), from: from || ''});
+        writeActive_(rows);
+      };
+      // снимает одну штуку эффекта из активных или инвентаря
+      const takeAway = (t, name) => {
+        const rows = activeRows_();
+        const row = mine_(rows, t).find(a => a.effect === name);
+        if (row) { writeActive_(rows.filter((a, i) => i !== rows.findIndex(b => b.id === row.id && b.effect === name && b.game === row.game))); return true; }
+        const inv = t === p ? fx : split_(t.fx);
+        const i = inv.indexOf(name);
+        if (i < 0) return false;
+        inv.splice(i, 1);
+        if (t !== p) { t.fx = inv.join(';'); touch(t); }
+        return true;
+      };
+      const has = (t, name) => mine_(activeRows_(), t).some(a => a.effect === name) || (t === p ? fx : split_(t.fx)).indexOf(name) >= 0;
+      // Игни и Зараза: сначала тратится Доспех Медведя
+      const burn = (t, by) => {
+        const list_ = positives_(Object.assign({}, t, {fx: (t === p ? fx.join(';') : t.fx)}), activeRows_(), allEffects);
+        const victim = has(t, 'Доспех Медведя') ? 'Доспех Медведя' : (list_.length ? rand_(list_) : '');
+        if (!victim) return '';
+        takeAway(t, victim);
+        logEffect_(t.id, t.name, by, 'сжёг', 0, t.game || '', victim);
+        return victim;
+      };
+      // выдаёт эффект: from пустой, когда выдаёт админ или сам себе
+      const give = (target, name, from) => {
+        const meta = effectByName(name);
+        const imm = num_(meta.immediate, 0);
+        let t = target;
+        let lead = '';
+        if (meta.category === 'gnus') {
+          if (has(t, 'Непреднамеренная гнусность')) {
+            let pool = list.filter(x => x !== t && x !== from && num_(x.got, 0) < GNUS_LIMIT);
+            if (!pool.length) pool = list.filter(x => x !== t && num_(x.got, 0) < GNUS_LIMIT);
+            if (pool.length) {
+              takeAway(t, 'Непреднамеренная гнусность');
+              lead = t.name + ' перенаправляет гнусность: ';
+              t = rand_(pool);
+            }
+          }
+          t.got = num_(t.got, 0) + 1;
+          t.gotDay = today_();
+        }
+        if (t !== p) touch(t);
+        const tgtText = from && t !== from ? from.name : '';
+        let text;
+        if (imm) {
+          t.kr = num_(t.kr, 0) + imm;
+          logEffect_(t.id, t.name, name, 'начислено автоматически', imm, t.game || '', tgtText);
+          text = name + ': ' + (imm > 0 ? '+' : '') + imm + ' крон начислено автоматически';
+        } else if (name === 'Зелье с кровью допплера' && from && from !== t) {
+          const options = positives_(Object.assign({}, t, {fx: t === p ? fx.join(';') : t.fx}), activeRows_(), allEffects);
+          if (options.length) PropertiesService.getScriptProperties().setProperty('dop_' + from.id, String(t.id));
+          logEffect_(t.id, t.name, name, 'выпал', 0, t.game || '', tgtText);
+          text = options.length ? 'Выберите эффект для копирования у ' + t.name : 'У ' + t.name + ' нет положительных эффектов';
+        } else if (name === 'Игни' || name === 'Зараза') {
+          const victim = burn(t, name);
+          if (meta.category === 'gnus') addActive(t, name, from && from.id);
+          else if (!victim) { if (t === p) fx.push(name); else t.fx = split_(t.fx).concat(name).join(';'); }
+          logEffect_(t.id, t.name, name, 'выпал', 0, t.game || '', tgtText);
+          text = name + (victim ? ': сгорел ' + victim : ': положительных эффектов нет');
+        } else if (meta.category === 'gnus' || (meta.category === 'judge' && meta.marks.indexOf('auto') >= 0)) {
+          addActive(t, name, from && from.id);
+          logEffect_(t.id, t.name, name, 'применён', 0, t.game || '', tgtText);
+          text = name + ' действует на ' + t.name;
+        } else {
+          if (t === p) fx.push(name); else t.fx = split_(t.fx).concat(name).join(';');
+          logEffect_(t.id, t.name, name, 'выпал', 0, t.game || '', tgtText);
+          text = name + ' добавлен в инвентарь';
+        }
+        t.log = (t === p && !from ? '' : 'Получено: ') + name;
+        return {target: t, text: lead + text, kr: imm};
+      };
 
       const end = (res, kr) => {
         const gameName = String(p.game || '');
-        const gm = game_ ? game_(gameName) : null;
-        const active = activeRows_();
-        const applied = active.filter(a => a.id === String(p.id) && a.game === gameName).map(a => a.effect);
+        const gm = game_(gameName);
+        const keep = res === 'Дроп' ? KEEP_DROP : KEEP_FINISH;
+        const applied = [];
+        const rest = [];
+        activeRows_().forEach(a => {
+          if (a.id !== String(p.id) || (a.game !== gameName && a.game !== '')) { rest.push(a); return; }
+          if (keep.indexOf(a.effect) >= 0) { a.game = ''; rest.push(a); } else applied.push(a.effect);
+        });
+        writeActive_(rest);
         tab_('Забеги', RUNS).appendRow([
           new Date(), p.id, p.name, text_(p.game), Math.round(secs_(p)), num('par'), kr,
           rate_(v.rate), text_(v.note, 300), gm ? url_(gm[2]) : '', res, applied.join(';'), text_(p.release, 32)
         ]);
-        const rest = active.filter(a => !(a.id === String(p.id) && a.game === gameName));
-        if (rest.length !== active.length) writeActive_(rest);
         p.total = num('total') + secs_(p);
         p.log = res + ' ' + text_(p.game) + (kr ? ', +' + kr + ' крон' : '');
         p.game = p.nav = ''; p.par = p.acc = p.start = 0; p.release = '';
@@ -460,9 +618,14 @@ function act(token, action, id, v) {
         if (!p.par && gm) p.par = num_(gm[1], 0);
         else if (p.par && p.game && !gm) games_().appendRow([p.game, p.par, '']);
         if (oldGame !== p.game) {
-          const active = activeRows_();
-          const keep = active.filter(a => a.id !== String(p.id) || (p.game && a.game === p.game));
-          if (keep.length !== active.length) writeActive_(keep);
+          const keep = [];
+          activeRows_().forEach(a => {
+            if (a.id !== String(p.id)) { keep.push(a); return; }
+            // гнусности и отложенные эффекты переезжают на новую игру, остальное сгорает
+            const stays = a.game === '' || effectByName(a.effect).category === 'gnus' || KEEP_FINISH.indexOf(a.effect) >= 0;
+            if (stays) { a.game = p.game; keep.push(a); }
+          });
+          writeActive_(keep);
         }
       }
 
@@ -473,16 +636,33 @@ function act(token, action, id, v) {
       if (action === 'finish') {
         const s = secs_(p);
         if (!s || !p.par) throw new Error('Нужны HLTB и время на таймере');
-        let k = Math.round(Math.min(200, Math.max(50, 100 * num_(p.par) * 3600 / s)));
-        const actNames = activeRows_().filter(a => a.id === String(p.id) && a.game === String(p.game)).map(a => a.effect);
+        const base = Math.round(Math.min(200, Math.max(50, 100 * num_(p.par) * 3600 / s)));
+        const rows = mine_(activeRows_(), p);
+        const names = rows.map(a => a.effect);
+        const on = n => names.indexOf(n) >= 0;
         const mods = [];
-        if (actNames.indexOf('Масло против чудовищ') >= 0) { k = Math.round(k * 1.15); mods.push('Масло: +15%'); }
-        if (actNames.indexOf('Половинчатый') >= 0) { k = Math.round(k * 0.5); mods.push('Половинчатый: −50%'); }
-        if (actNames.indexOf('Ржавая подкова') >= 0) { k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
+        let boosters = BOOSTERS.filter(on);
+        if (on('Северный ветер') && boosters.length) {
+          const off = rand_(boosters);
+          boosters = boosters.filter(n => n !== off);
+          mods.push('Северный ветер: не действует ' + off);
+        }
+        let bonus = 0;
+        if (boosters.indexOf('Масло против чудовищ') >= 0) { bonus = Math.round(base * 1.15) - base; mods.push('Масло: +15%'); }
+        if (on('Половинчатый') && bonus) { bonus = Math.round(bonus / 2); mods.push('Половинчатый: половина бонусов'); }
+        let k = base + bonus;
+        if (on('Ржавая подкова')) { k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
+        rows.filter(a => a.effect === 'Ведьмачий налог').forEach(a => {
+          k = Math.max(0, k - 12);
+          mods.push('Ведьмачий налог: −12');
+          const from = list.find(x => String(x.id) === a.from);
+          if (from && from !== p) { from.kr = num_(from.kr, 0) + 6; touch(from); }
+        });
         const nav = list.find(x => x.name === p.nav && x.id !== p.id);
-        if (nav) { nav.kr = num_(nav.kr, 0) + Math.round(k * 0.3); save_(nav); }
+        if (nav) { nav.kr = num_(nav.kr, 0) + Math.round(k * 0.3); touch(nav); }
         p.kr = num('kr') + k; p.done = num('done') + 1; p.streak = num('streak') + 1;
-        p.kz = num('kz') + 1; p.ko = num('ko') + 1;
+        if (!on('Дырявая кружка')) p.kz = num('kz') + 1;
+        p.ko = num('ko') + 1;
         if (p.streak % 2 === 0) p.kg = num('kg') + 1;
         end('Пройдено', k);
         notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + k + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: k};
@@ -490,8 +670,14 @@ function act(token, action, id, v) {
 
       if (action === 'drop') {
         if (!p.game) throw new Error('Нет игры');
-        p.drop = num('drop') + 1; p.streak = 0; p.ko = num('ko') + 1;
+        const names = mine_(activeRows_(), p).map(a => a.effect);
+        const purga = names.indexOf('Пурга') >= 0, cherry = names.indexOf('Черешня') >= 0;
+        if (!(purga && !cherry)) { p.drop = num('drop') + 1; p.streak = 0; }
+        p.ko = num('ko') + 1;
+        if (cherry && !purga) p.kr = num('kr') - 50;
         end('Дроп', 0);
+        if (cherry && !purga) p.log += ', Черешня: −50 крон';
+        if (purga && !cherry) p.log += ', Пурга: слот не потрачен';
       }
 
       if (action === 'adj') p.kr = num('kr') + num_(v, 0);
@@ -500,7 +686,8 @@ function act(token, action, id, v) {
       }
 
       if (action === 'use') {
-        const idx = Number(v);
+        const o = typeof v === 'object' ? v : {idx: v};
+        const idx = Number(o.idx);
         if (!Number.isInteger(idx) || idx < 0 || idx >= fx.length) throw new Error('Эффект не найден в инвентаре');
         const name = fx[idx];
         const meta = effectByName(name);
@@ -513,96 +700,86 @@ function act(token, action, id, v) {
           notice = {id: Date.now() + '_use', kind: 'use', title: 'Эффект использован', text: name + ': ' + (immediate > 0 ? '+' : '') + immediate + ' крон', effect: name, kr: immediate};
         } else {
           if (!p.game) throw new Error('Сначала выберите игру, затем активируйте эффект');
-          const active = activeRows_();
-          if (name === 'Белый мёд') {
-            const neg = active.find(a => a.id === String(p.id) && a.game === String(p.game) && effectByName(a.effect).category === 'negative');
-            if (neg) {
-              const rest = active.filter(a => a !== neg);
-              writeActive_(rest);
-              fx.splice(idx, 1);
-              logEffect_(p.id, p.name, name, 'применён', 0, p.game, neg.effect);
-              p.log = 'Белый мёд снял эффект ' + neg.effect;
-            } else {
-              active.push({id: p.id, player: p.name, effect: name, when: new Date(), game: p.game});
-              writeActive_(active);
-              fx.splice(idx, 1);
-              logEffect_(p.id, p.name, name, 'активирован', 0, p.game, '');
-              p.log = 'Активирован эффект ' + name;
-            }
+          let from = '', other = '';
+          if (name === 'Спидранерская дуэль') {
+            const props = PropertiesService.getScriptProperties();
+            const used = split_(props.getProperty('DUELS'));
+            const rival = list.find(x => x.id === o.target && x !== p);
+            if (!rival) throw new Error('Выберите соперника');
+            if (used.indexOf(String(rival.id)) >= 0) throw new Error('Этого игрока уже вызывали на дуэль');
+            props.setProperty('DUELS', used.concat(rival.id).join(';'));
+            from = rival.id; other = rival.name;
+          }
+          fx.splice(idx, 1);
+          const negative = name === 'Белый мёд' && mine_(activeRows_(), p).find(a => effectByName(a.effect).tone === 'neg');
+          if (negative) {
+            takeAway(p, negative.effect);
+            logEffect_(p.id, p.name, name, 'применён', 0, p.game, negative.effect);
+            p.log = 'Белый мёд снял эффект ' + negative.effect;
           } else {
             if (name === 'Зараза' || name === 'Игни') {
-              const armor = active.find(a => a.id === String(p.id) && a.game === String(p.game) && a.effect === 'Доспех Медведя');
-              const positives = active.filter(a => a.id === String(p.id) && a.game === String(p.game) && effectByName(a.effect).category === 'positive' && a.effect !== 'Доспех Медведя');
-              const victim = armor || (positives.length ? positives[Math.floor(Math.random() * positives.length)] : null);
-              if (victim) {
-                const rest = active.filter(a => a !== victim);
-                writeActive_(rest);
-                logEffect_(p.id, p.name, name, 'сжёг', 0, p.game, victim.effect);
-                p.log = name + ' сжёг ' + victim.effect;
-                notice = {id: Date.now() + '_burn', kind: 'burn', title: 'Эффект сгорел', text: name + ' забрал ' + victim.effect, effect: victim.effect, kr: 0};
-              }
+              const victim = burn(p, name);
+              if (victim) notice = {id: Date.now() + '_burn', kind: 'burn', title: 'Эффект сгорел', text: name + ' забрал ' + victim, effect: victim, kr: 0};
             }
-            active.push({id: p.id, player: p.name, effect: name, when: new Date(), game: p.game});
-            writeActive_(active);
-            fx.splice(idx, 1);
-            logEffect_(p.id, p.name, name, 'активирован', 0, p.game, '');
-            if (!notice) p.log = 'Активирован эффект ' + name;
+            if (name === 'Второе дыхание') { p.acc = 0; p.start = 0; }
+            addActive(p, name, from);
+            logEffect_(p.id, p.name, name, 'активирован', 0, p.game, other);
+            p.log = other ? 'Дуэль: вызван ' + other : 'Активирован эффект ' + name;
           }
         }
+      }
+
+      if (action === 'copy') {
+        const props = PropertiesService.getScriptProperties();
+        const src = list.find(x => String(x.id) === props.getProperty('dop_' + p.id));
+        if (!src) throw new Error('Копировать нечего');
+        const name = String(v);
+        if (positives_(src, activeRows_(), allEffects).indexOf(name) < 0) throw new Error('У цели нет такого эффекта');
+        fx.push(name);
+        props.deleteProperty('dop_' + p.id);
+        logEffect_(p.id, p.name, name, 'скопирован', 0, p.game, src.name);
+        p.log = 'Скопирован эффект ' + name;
+      }
+
+      if (action === 'grant') {
+        const name = String(v);
+        if (!allEffects.some(e => e.name === name)) throw new Error('Нет такого эффекта');
+        const r = give(p, name, null);
+        notice = {id: Date.now() + '_grant', kind: 'roll', title: 'Выдано: ' + r.target.name, text: r.text, effect: name, kr: r.kr};
       }
 
       if (action === 'roll') {
         const col = {c: 'kz', o: 'ko', g: 'kg'}[v.type];
         if (!col || num(col) < 1) throw new Error('Нет бросков этого кубика');
-        const t = v.type === 'g' ? list.find(x => x.id === v.target) : p;
+        const t = v.type === 'g' ? list.find(x => x.id === v.target && x !== p) : p;
         if (!t) throw new Error('Выберите цель');
+        if (v.type === 'g' && num_(t.got, 0) >= GNUS_LIMIT) throw new Error(t.name + ' уже получил ' + GNUS_LIMIT + ' гнусности за сутки');
         p[col] = num(col) - 1;
-        const set = DICE[v.type];
-        const e = set[Math.floor(Math.random() * set.length)];
-        const meta = effectByName(e.name);
-        const imm = num_(meta.immediate, 0);
-        let noticeText;
-        if (imm) {
-          t.kr = num_(t.kr, 0) + imm;
-          logEffect_(t.id, t.name, e.name, 'начислено автоматически', imm, t.game || '', t.id === p.id ? '' : p.name);
-          t.log = 'Автоматически: ' + e.name + (imm > 0 ? ', +' : ', ') + imm + ' крон';
-          noticeText = e.name + ': ' + (imm > 0 ? '+' : '') + imm + ' крон начислено автоматически';
-        } else if (e.name === 'Зараза' || e.name === 'Игни') {
-          const actRows = activeRows_();
-          const mine = actRows.filter(a => a.id === String(t.id) && String(a.game) === String(t.game || ''));
-          const armor = mine.find(a => a.effect === 'Доспех Медведя');
-          const pos = mine.filter(a => effectByName(a.effect).category === 'positive' && a.effect !== 'Доспех Медведя');
-          const victim = armor || (pos.length ? pos[Math.floor(Math.random() * pos.length)] : null);
-          if (victim) {
-            writeActive_(actRows.filter(a => a !== victim));
-            logEffect_(t.id, t.name, e.name, 'сжёг', 0, t.game || '', victim.effect);
-            t.log = e.name + ' сжёг ' + victim.effect;
-            noticeText = e.name + ': автоматически сгорел ' + victim.effect;
-          } else {
-            const tfx = split_(t.fx);
-            tfx.push(e.name);
-            t.fx = tfx.join(';');
-            logEffect_(t.id, t.name, e.name, 'выпал', 0, t.game || '', t.id === p.id ? '' : p.name);
-            t.log = t === p ? 'Выпало ' + e.name : 'Получено: ' + e.name;
-            noticeText = e.name + ': положительных эффектов нет, лежит в инвентаре';
-          }
-        } else {
-          const tfx = split_(t.fx);
-          tfx.push(e.name);
-          t.fx = tfx.join(';');
-          logEffect_(t.id, t.name, e.name, 'выпал', 0, t.game || '', t.id === p.id ? '' : p.name);
-          t.log = t === p ? 'Выпало ' + e.name : 'Получено: ' + e.name;
-          noticeText = e.name + ' добавлен в инвентарь';
+        let set = DICE[v.type];
+        let boon = false, trick = false;
+        if (v.type === 'o') {
+          if (takeAway(p, 'Разряженные кости')) set = set.filter(e => effectByName(e.name).tone !== 'pos');
+          boon = takeAway(p, 'Лепреконский подгон');
+          trick = takeAway(p, 'Лепреконский подсер');
         }
-        p.log = t === p ? t.log : 'Выпало ' + e.name + ' → ' + t.name;
-        if (v.type === 'g') t.got = num_(t.got, 0) + 1;
-        save_(t);
-        if (t !== p) save_(p);
-        const out = getState(token);
-        out.notice = {id: Date.now() + '_' + t.id, kind: 'roll', title: t !== p ? 'Эффект для ' + t.name : 'Выпал эффект', text: noticeText, effect: e.name, kr: imm, category: meta.category || ''};
-        return out;
+        const e = rand_(set);
+        const meta = effectByName(e.name);
+        let r;
+        const swap = boon && meta.tone === 'neg' ? 4 : (trick && meta.tone === 'pos' ? -3 : 0);
+        if (swap) {
+          p.kr = num('kr') + swap;
+          logEffect_(p.id, p.name, e.name, 'заменён судейскими костями', swap, p.game || '', '');
+          r = {target: p, text: e.name + ' заменён: ' + (swap > 0 ? '+' : '') + swap + ' крон', kr: swap};
+          p.log = r.text;
+        } else {
+          r = give(t, e.name, v.type === 'g' ? p : null);
+          if (r.target !== p) p.log = 'Выпало ' + e.name + ' → ' + r.target.name;
+          else p.log = 'Выпало ' + e.name;
+        }
+        notice = {id: Date.now() + '_' + r.target.id, kind: 'roll', title: r.target !== p ? 'Эффект для ' + r.target.name : 'Выпал эффект', text: r.text, effect: e.name, kr: r.kr, category: meta.category || ''};
       }
 
+      touched.forEach(save_);
       p.fx = fx.join(';');
       save_(p);
       if (notice) {

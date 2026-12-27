@@ -1,0 +1,6 @@
+{
+  "fiveServer.port": 5500,
+  "fiveServer.open": true,
+  "fiveServer.highlight": true,
+  "fiveServer.injectBody": true
+}

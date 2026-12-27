@@ -268,7 +268,7 @@ button.pname:hover{color:#5b4322}
   --mark:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-open.webp')}
 .propMark.live i{--mark:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-done.webp')}
 .propMark.pos{color:#3f8f43}
-.propMark.neg{color:#a93d24}
+.propMark.neg{color:#8f2434}
 .propMark.pass{color:#8b877f}
 /* полосы по бокам (только у активного эффекта) */
 .propMark:before,.propMark:after{content:"";position:absolute;top:50%;margin-top:calc(-2.5*var(--k));height:calc(5*var(--k));min-width:calc(20*var(--k));border-radius:calc(2.5*var(--k));opacity:0;transition:opacity .18s}
@@ -277,8 +277,8 @@ button.pname:hover{color:#5b4322}
 .propMark.live:before,.propMark.live:after{opacity:.95}
 .propMark.live.pos:before{background:linear-gradient(90deg,#4c9a4f00,#4c9a4f)}
 .propMark.live.pos:after{background:linear-gradient(90deg,#4c9a4f,#4c9a4f00)}
-.propMark.live.neg:before{background:linear-gradient(90deg,#b3432800,#b34328)}
-.propMark.live.neg:after{background:linear-gradient(90deg,#b34328,#b3432800)}
+.propMark.live.neg:before{background:linear-gradient(90deg,#8f243400,#8f2434)}
+.propMark.live.neg:after{background:linear-gradient(90deg,#8f2434,#8f243400)}
 .propMark.live.pass:before{background:linear-gradient(90deg,#8b877f00,#8b877f)}
 .propMark.live.pass:after{background:linear-gradient(90deg,#8b877f,#8b877f00)}
 .propName{font:500 calc(11.5*var(--k))/1.15 var(--f-d);letter-spacing:calc(.3*var(--k));text-transform:uppercase;color:#4c3e2c;text-align:center;max-width:calc(128*var(--k));white-space:normal;overflow-wrap:break-word;flex:none}
@@ -325,8 +325,67 @@ button.pname:hover{color:#5b4322}
 .propsWrap .arrowDia:disabled>i{filter:none}
 .propsWrap .arrowDia:focus-visible{outline:2px solid #6d5b41;outline-offset:4px}
 
+/* узкая зона нажатия: картинки больше не перекрывают соседей и кнопки */
+#shelf,.props .prop{pointer-events:none}
+.prop>.propHit{position:absolute;top:0;bottom:0;left:50%;width:calc(108*var(--k));max-width:82%;transform:translateX(-50%);z-index:3;pointer-events:auto;cursor:pointer}
+#shelf .arrowDia{pointer-events:auto}
+
+/* ── карточка идущей игры ── */
+#cardWrap.playing{justify-content:flex-start;gap:calc(10*var(--k))}
+.pcRule{display:flex;align-items:center;gap:calc(16*var(--k));flex:none;font:400 calc(15*var(--k))/1 var(--f-d);text-transform:uppercase;color:var(--ink2)}
+.pcRule i{position:relative;flex:1;height:calc(2*var(--k));background:#2b2318aa}
+.pcRule i:before{content:"";position:absolute;left:0;top:calc(-6*var(--k));width:calc(2*var(--k));height:calc(14*var(--k));background:inherit}
+.pcRule i:after{content:"";position:absolute;right:0;top:calc(-5*var(--k));width:calc(10*var(--k));height:calc(10*var(--k));border:solid #2b2318cc;border-width:calc(2*var(--k)) calc(2*var(--k)) 0 0;transform:rotate(45deg)}
+.pcMain{display:flex;align-items:flex-start;gap:calc(22*var(--k));flex:none}
+.pcCover{width:calc(178*var(--k));height:calc(178*var(--k));flex:none;background:#2b2318 center/cover no-repeat;display:flex;align-items:center;justify-content:center;
+  font:700 calc(70*var(--k))/1 var(--f-d);color:#e4d4b2;clip-path:polygon(calc(9*var(--k)) 0,calc(100% - 9*var(--k)) 0,100% calc(9*var(--k)),100% calc(100% - 9*var(--k)),calc(100% - 9*var(--k)) 100%,calc(9*var(--k)) 100%,0 calc(100% - 9*var(--k)),0 calc(9*var(--k)))}
+.pcInfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:calc(9*var(--k));padding-top:calc(4*var(--k))}
+.pcTitle{font:700 calc(23*var(--k))/1.08 var(--f-d);text-transform:uppercase;color:#241b10;max-height:2.16em;overflow:hidden}
+.pcHltb{font:400 calc(15*var(--k))/1 var(--f-d);color:var(--ink2)}
+#cardWrap .pcTimer{display:flex;align-items:baseline;gap:calc(9*var(--k));padding:calc(10*var(--k)) calc(34*var(--k));margin-top:calc(5*var(--k));background:#3d362d;color:#fbf6ea;
+  font:700 calc(25*var(--k))/1 var(--f-d);letter-spacing:0;clip-path:polygon(calc(11*var(--k)) 0,calc(100% - 11*var(--k)) 0,100% calc(11*var(--k)),100% calc(100% - 11*var(--k)),calc(100% - 11*var(--k)) 100%,calc(11*var(--k)) 100%,0 calc(100% - 11*var(--k)),0 calc(11*var(--k)))}
+#cardWrap .pcTimer em{font:400 calc(14*var(--k))/1 var(--f-d);letter-spacing:0;text-transform:none;color:#d8cfbd}
+#cardWrap .pcTimer.paused{opacity:.65}
+.pcNav{display:flex;align-items:center;gap:calc(12*var(--k));margin-top:calc(4*var(--k));font:700 calc(17*var(--k))/1.2 var(--f-d);color:#241b10}
+.pcNav svg{width:calc(30*var(--k));height:calc(30*var(--k));flex:none}
+.pcCrowns{flex:none;min-width:calc(170*var(--k));text-align:right;font:400 calc(16*var(--k))/1.35 var(--f-d);color:var(--ink2)}
+.pcCrowns strong{display:block;font:700 calc(56*var(--k))/1 var(--f-c);color:#6a5f4e;margin-bottom:calc(10*var(--k))}
+.pcCrowns b{color:#241b10;font-weight:700}
+.pcActions{display:flex;justify-content:center;gap:calc(8*var(--k));flex:none}
+.pcProfile{display:flex;justify-content:center;flex:1;align-items:center;min-height:0}
+.socials{display:flex;gap:calc(9*var(--k));flex:none}
+.soc{width:calc(40*var(--k));height:calc(40*var(--k));border-radius:50%;display:flex;align-items:center;justify-content:center;border:calc(2.5*var(--k)) solid #2b2318;background:#aaa294;transition:transform .15s,filter .15s}
+a.soc:hover{transform:translateY(calc(-2*var(--k)));filter:brightness(1.12)}
+.soc svg{width:62%;height:62%;fill:#fff}
+a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4bc4}a.soc.kick{background:#4cae2c}
+
 /* ── описание эффекта ── */
 #fxWrap{min-height:0}
+.fxType{font:600 calc(16*var(--k))/1 var(--f-d);letter-spacing:calc(1.8*var(--k));text-transform:uppercase}
+.fxType.pos{color:var(--pos)}.fxType.neg{color:#8f2434}.fxType.pass{color:#6f6b63}
+.fxSide{display:flex;flex-direction:column;align-items:flex-start;gap:calc(7*var(--k));margin-left:auto}
+.fxMark{display:flex;align-items:center;gap:calc(12*var(--k));font:700 calc(15*var(--k))/1.35 var(--f-d);text-transform:uppercase;color:#241b10;max-width:calc(400*var(--k))}
+.fxMark>i{width:calc(30*var(--k));height:calc(30*var(--k));flex:none;display:flex;align-items:center;justify-content:center;background:center/contain no-repeat}
+.fxMark>i svg{width:100%;height:100%;fill:none;stroke:#2b2318;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fxMark .propMark{width:100%;height:100%}.fxMark .propMark:before,.fxMark .propMark:after{display:none}
+.fxMark .propMark i{width:calc(24*var(--k));height:calc(23*var(--k))}
+.fxBtn{flex:none;min-width:calc(280*var(--k));height:calc(56*var(--k));padding:0 calc(34*var(--k));display:flex;align-items:center;justify-content:center;
+  background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/button.webp') center/100% 100% no-repeat;font:700 calc(21*var(--k))/1 var(--f-d);letter-spacing:calc(1.4*var(--k));text-transform:uppercase;color:#241b10;transition:transform .15s,filter .15s}
+.fxBtn:hover:not(:disabled){transform:scale(1.04);filter:drop-shadow(0 calc(2*var(--k)) calc(4*var(--k)) #0005)}
+.fxBtn:active:not(:disabled){transform:scale(.97)}
+.fxBtn:disabled{opacity:.42;cursor:default}
+.fxText a{color:#5b3b1c;font-weight:700}
+.fxTabFoot{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(18*var(--k));flex:none;position:relative;z-index:4}
+/* появление только по клику, а не при каждом обновлении */
+@keyframes fxUnfold{from{opacity:0;transform:translateY(calc(26*var(--k)));clip-path:inset(100% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(-5% -5% -5% -5%)}}
+@keyframes fxLine{from{opacity:0;transform:translateX(calc(-22*var(--k)))}to{transform:none}}
+.fxFrame.fxIn{animation:fxUnfold .42s cubic-bezier(.2,.8,.25,1) both}
+.fxIn .fxTitle,.fxIn .fxType,.fxIn .fxText,.fxIn .fxBtn,.fxIn .fxMark{animation:fxLine .34s cubic-bezier(.2,.8,.3,1) both}
+.fxIn .fxType{animation-delay:.07s}.fxIn .fxText{animation-delay:.13s}.fxIn .fxBtn{animation-delay:.2s}.fxIn .fxMark{animation-delay:.24s}.fxIn .fxMark+.fxMark{animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.fxFrame.fxIn,.fxFrame.fxIn *{animation:none!important}}
+.gEmpty{padding:calc(6*var(--k)) calc(14*var(--k));font:400 calc(14*var(--k))/1.3 var(--f-t);color:var(--ink2)}
+.leftRow .lm{display:inline-block;width:calc(9*var(--k));height:calc(9*var(--k));transform:rotate(45deg);margin-right:calc(11*var(--k));flex:none;background:#8b877f}
+.leftRow .lm.pos{background:#3f8f43}.leftRow .lm.neg{background:#8f2434}
 #fxWrap.fxPlayer{padding-bottom:calc(250*var(--k))}
 .fxFrame{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(26*var(--k)) calc(26*var(--k)) calc(16*var(--k))}
 .fxHead{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(20*var(--k));flex:none}
@@ -387,7 +446,7 @@ button.pname:hover{color:#5b4322}
 .profStats b{font-family:var(--f-d);font-weight:600;letter-spacing:calc(.4*var(--k));color:#1f1810;font-variant-numeric:tabular-nums}
 .profStats .rd{display:inline-block;width:calc(8*var(--k));height:calc(8*var(--k));margin:0 calc(5*var(--k));transform:rotate(45deg);border-radius:calc(1*var(--k));vertical-align:middle;flex:none}
 .profStats .rd-g{background:#3f8f4a;box-shadow:0 0 0 calc(1*var(--k)) #0002}
-.profStats .rd-r{background:#b34328;box-shadow:0 0 0 calc(1*var(--k)) #0002}
+.profStats .rd-r{background:#8f2434;box-shadow:0 0 0 calc(1*var(--k)) #0002}
 .profStats .rd-b{background:#7d8590;box-shadow:0 0 0 calc(1*var(--k)) #0002}
 .profGames{flex:1;min-height:0;display:flex;flex-direction:column}
 .profGames>h2{font:500 calc(24*var(--k))/1 var(--f-d);letter-spacing:calc(1.4*var(--k));text-transform:uppercase;margin:calc(8*var(--k)) 0 calc(6*var(--k));color:#241b10;flex:none}
@@ -633,14 +692,23 @@ button.pname:hover{color:#5b4322}
 #cArrows .dia>i{font-size:calc(15*var(--k))!important}
 
 .tip{position:relative}
-.tipB{position:absolute;left:50%;bottom:calc(100% + 10*var(--k));transform:translateX(-50%);white-space:nowrap;z-index:5;
-  padding:calc(5*var(--k)) calc(11*var(--k));background:linear-gradient(#f5ebd3,#dcccaa);color:#332a1d;
-  font:500 calc(11.5*var(--k))/1 var(--f-d);letter-spacing:calc(1.1*var(--k));text-transform:uppercase;
-  clip-path:polygon(calc(6*var(--k)) 0,calc(100% - 6*var(--k)) 0,100% 50%,calc(100% - 6*var(--k)) 100%,calc(6*var(--k)) 100%,0 50%);
-  opacity:0;pointer-events:none;transition:opacity .13s,transform .13s;box-shadow:0 calc(4*var(--k)) calc(9*var(--k)) #0005}
+.tipB{position:absolute;left:50%;bottom:calc(100% + 10*var(--k));transform:translateX(-50%);white-space:nowrap;z-index:30;
+  padding:calc(16.5*var(--k));background:#121110f7;color:#e4e4e4;text-align:left;
+  font:500 calc(20*var(--k))/1.25 var(--f-d);letter-spacing:calc(.3*var(--k));text-transform:none;
+  clip-path:polygon(calc(9*var(--k)) 0,calc(100% - 9*var(--k)) 0,100% calc(9*var(--k)),100% calc(100% - 9*var(--k)),calc(100% - 9*var(--k)) 100%,calc(9*var(--k)) 100%,0 calc(100% - 9*var(--k)),0 calc(9*var(--k)));
+  opacity:0;pointer-events:none;transition:opacity .13s,transform .13s}
+.tt{display:inline-block;background:linear-gradient(#fcfcfc 15%,#bbbbbb 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tipB.dn{top:calc(100% + 9*var(--k));bottom:auto}
 .tip:hover .tipB,.tip:focus-visible .tipB{opacity:1;transform:translateX(-50%) translateY(calc(-2*var(--k)))}
 .tip:hover .tipB.dn,.tip:focus-visible .tipB.dn{transform:translateX(-50%) translateY(calc(2*var(--k)))}
+.gnusTip{display:flex;flex-direction:column;gap:calc(12*var(--k));min-width:calc(380*var(--k))}
+.tt b{color:#fff;font-weight:700}
+.gtHead{display:flex;align-items:baseline;justify-content:space-between;gap:calc(30*var(--k));text-transform:uppercase}
+.gtNum{color:#999;white-space:nowrap}.gtNum b{font-size:calc(30*var(--k));font-weight:700;color:#fff}
+.gtRule{height:1px;background:#fff3}
+.gtFoot{display:flex;align-items:center;gap:calc(9*var(--k))}
+.gtFoot svg{width:calc(19*var(--k));height:calc(19*var(--k));flex:none;fill:none;stroke:#d5d5d5;stroke-width:1.6}
+#cardWrap .head{position:relative;z-index:25}
 
 /* ── письмо итогов ── */
 #letter{position:absolute;left:calc(var(--bx) + 1486*var(--k));top:calc(var(--by) + 300*var(--k));width:calc(168*var(--k));z-index:25;padding:0;transform:rotate(-1.2deg);transition:transform .2s}
@@ -812,21 +880,43 @@ var TEX = {
 };
 
 var ART = {
-  'Заказ на чудовище': 'contract_monster',
-  'Заказ на трупоеда': 'contract_rotfiend',
-  'Выгодная позиция': 'favourable_rank',
-  'Тематический кудесник': 'personal_event',
-  'Масло против чудовищ': 'petris_philter',
-  'Пурга': 'purga',
-  'Интоксикация': 'vampirism'
+  'Заказ на чудовище': 'contract_monster', 'Гром': 'grom', 'Ведьмачье чутьё': 'witcher_sense', 'Ahegao.gif': 'Gayast',
+  'Аард': 'aard', 'Масло против чудовищ': 'monster_oil', 'Белый мёд': 'white_honey', 'Второе дыхание': 'young_ciri_vibe',
+  'Заказ на трупоеда': 'contract_rotfiend', 'Выгодная позиция': 'favourable_rank', 'Пурга': 'purga', 'Доспех Медведя': 'bear_school_armor',
+  'Что-то на Старшей речи': 'wordle_runes', 'Игра в соломинки': 'straw_draw', 'Коровья лепёха': 'cowpat', 'Черешня': 'cherry_penalty',
+  'Интоксикация': 'intoxication', 'Зараза': 'zaraza', 'Фисштех': 'fisstech', 'Тематический кудесник': 'theme_wizard',
+  'Сундук с хламом': 'junk_chest', 'Ржавая подкова': 'rusty_horseshoe', 'Ведьмачий налог': 'roll_tax', 'Половинчатый': 'half_share',
+  'Зелье с кровью допплера': 'doppler_blood_potion', 'Северный ветер': 'northern_wind', 'Прирожденный неудачник': 'born_unlucky',
+  'Дырявая кружка': 'leaky_mug', 'Игни': 'igni', 'Разряженные кости': 'double_charged_dice',
+  'Непреднамеренная гнусность': 'accidental_vileness', 'Лепреконский подгон': 'leprechaun_boon', 'Лепреконский подсер': 'leprechaun_trick',
+  'Спидранерская дуэль': 'streamer_duel', 'Лучший голос НАСРАНа': 'best_voice'
 };
 var ART_URL = {}, ART_ANIM = {};
 Object.keys(ART).forEach(function (k) {
   ART_URL[k] = RAW + 'Textures/Effects/' + ART[k] + '.webp';
-  ART_ANIM[k] = RAW + 'Textures/Effects/' + ART[k] + '_anim.webp';
+  ART_ANIM[k] = ART[k] === 'Gayast' ? ART_URL[k] : RAW + 'Textures/Effects/' + ART[k] + '_anim.webp';
+  /* анимации весят по несколько МБ, заранее грузим только статичные картинки */
+  new Image().src = ART_URL[k];
 });
-Object.keys(ART).forEach(function (k) {
-  [ART_URL[k], ART_ANIM[k]].forEach(function (u) { var im = new Image(); im.src = u; });
+var TYPES = [
+  ['positive', 'Положительные', 'Положительный эффект'], ['neutral', 'Нейтральные', 'Нейтральный эффект'], ['negative', 'Негативные', 'Негативный эффект'],
+  ['gnus', 'Гнусности', 'Гнусность'], ['global', 'Глобальные', 'Глобальный эффект'], ['judge', 'Судейские', 'Судейский эффект']
+];
+var MARK_INFO = {
+  pos: ['Положительный эффект'], neu: ['Нейтральный эффект'], neg: ['Отрицательный эффект'],
+  instant: ['Моментальное применение', 'mode-instant', '<path d="M18 3 7 18h8l-2 11 12-16h-8z"/>'],
+  auto: ['Автоматическое применение', 'mode-auto', '<path d="M26 12a11 11 0 0 0-20-1M6 4v7h7M6 20a11 11 0 0 0 20 1M26 28v-7h-7"/>'],
+  before: ['Использовать по желанию до вращения колеса аукциона', 'mode-manual', '<path d="M11 17V7a2 2 0 0 1 4 0v8V5a2 2 0 0 1 4 0v10V7a2 2 0 0 1 4 0v11c0 7-3 11-9 11-5 0-7-4-10-11 0-3 3-3 5 1"/>'],
+  auction: ['Можно применять во время аукциона', 'effect-when', '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v9M16 19v9M4 16h9M19 16h9M8 8l6 6M18 18l6 6M24 8l-6 6M14 18l-6 6"/>'],
+  game: ['Можно применять во время игры', 'when-game', '<path d="M9 9h14c5 0 8 15 4 16-3 0-4-5-7-5h-8c-3 0-4 5-7 5-4-1-1-16 4-16zM9 13v6M6 16h6M22 14h.1M25 17h.1"/>']
+};
+MARK_INFO.after = ['Использовать по желанию после вращения колеса аукциона, до завершения аукциона', 'mode-manual', MARK_INFO.before[2]];
+/* пока файла значка нет в репозитории, рисуется запасной */
+var MODE_OK = {};
+['mode-instant', 'mode-auto', 'mode-manual', 'effect-when', 'when-game'].forEach(function (f) {
+  var im = new Image();
+  im.onload = function () { MODE_OK[f] = true; };
+  im.src = RAW + 'Textures/' + f + '.webp';
 });
 
 var SKINS = [
@@ -888,9 +978,11 @@ function me() { return player(S && S.me); }
 function fxMeta(name) {
   var list = (S && S.effects) || [];
   for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
-  return {name: name, icon: '❔', text: '', details: '', category: 'positive', bad: false, immediate: 0};
+  return {name: name, icon: '❔', text: '', details: '', category: 'positive', tone: 'pos', marks: ['pos'], bad: false, immediate: 0};
 }
-function catOf(e) { return e.category === 'negative' ? 'neg' : (e.category === 'passive' ? 'pass' : 'pos'); }
+function catOf(e) { return e.tone === 'neg' ? 'neg' : (e.tone === 'neu' ? 'pass' : 'pos'); }
+function typeOf(e) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === e.category) return TYPES[i][2]; return ''; }
+function artOf(e, anim) { return (anim ? e.anim || ART_ANIM[e.name] : e.img || ART_URL[e.name]) || e.img || ''; }
 function canAct(p) { return !!S && !!p && (S.admin || String(p.id) === String(S.me)); }
 function secsOf(p) { return num(p.acc) + (p.start ? Math.max(0, (nowMs() - num(p.start)) / 1000) : 0); }
 function statLine(p) {
@@ -901,6 +993,18 @@ function reward(p) {
   var s = secsOf(p);
   if (!s || !num(p.par)) return 0;
   return Math.round(Math.min(200, Math.max(50, 100 * num(p.par) * 3600 / s)));
+}
+function rewardFull(p) {
+  var base = reward(p), a = p.active || [];
+  function on(n) { return a.indexOf(n) >= 0; }
+  if (!base) return {base: 0, mods: 0, total: 0};
+  var oil = on('Масло против чудовищ') && !(on('Северный ветер') && !on('Выгодная позиция'));
+  var bonus = oil ? Math.round(base * 1.15) - base : 0;
+  if (on('Половинчатый')) bonus = Math.round(bonus / 2);
+  var k = base + bonus;
+  if (on('Ржавая подкова')) k = Math.round(k * 0.9);
+  a.forEach(function (n) { if (n === 'Ведьмачий налог') k = Math.max(0, k - 12); });
+  return {base: base, mods: k - base, total: k};
 }
 
 /* ── звук ── */
@@ -1091,15 +1195,15 @@ function renderRightKeepScroll() {
 function renderNav() {
   var tabs = [['players', 'Участники'], ['rules', 'Правила'], ['effects', 'Эффекты'], ['stats', 'Статистика']];
   var h = '<div class="side l">';
-  if (S.admin) h += '<button class="dia tip" data-do="admin" aria-label="Админ"><i>A</i><span class="tipB">Админ-панель</span></button>';
-  h += '<button class="dia tip" data-do="help" aria-label="Правила"><i>?</i><span class="tipB">Как играть</span></button>';
+  if (S.admin) h += '<button class="dia tip" data-do="admin" aria-label="Админ"><i>A</i><span class="tipB"><span class="tt">Админ-панель</span></span></button>';
+  h += '<button class="dia tip" data-do="help" aria-label="Правила"><i>?</i><span class="tipB"><span class="tt">Как играть</span></span></button>';
   h += '</div><div class="tabs">';
   tabs.forEach(function (t) {
     h += '<button class="tab' + (view.tab === t[0] ? ' on' : '') + '" data-do="tab" data-tab="' + t[0] + '"><span>' + t[1] + '</span></button>';
   });
   h += '</div><div class="side r">';
-  h += '<button class="dia tip" data-do="sound" aria-label="Звук"><i>' + (audioOn ? '♪' : '×') + '</i><span class="tipB">' + (audioOn ? 'Звук включён' : 'Звук выключен') + '</span></button>';
-  if (S.admin) h += '<button class="dia tip" data-do="settings" aria-label="Настройки"><i>⚙</i><span class="tipB">Настройки звука</span></button>';
+  h += '<button class="dia tip" data-do="sound" aria-label="Звук"><i>' + (audioOn ? '♪' : '×') + '</i><span class="tipB"><span class="tt">' + (audioOn ? 'Звук включён' : 'Звук выключен') + '</span></span></button>';
+  if (S.admin) h += '<button class="dia tip" data-do="settings" aria-label="Настройки"><i>⚙</i><span class="tipB"><span class="tt">Настройки звука</span></span></button>';
   h += '</div>';
   document.getElementById('nav').innerHTML = h;
 }
@@ -1108,17 +1212,16 @@ function renderLeft() {
   var el = document.getElementById('left');
   if (view.tab === 'players' && view.right === 'profile') { el.innerHTML = ''; return; }
   if (view.tab === 'effects') {
-    var groups = [['positive', 'Положительные'], ['negative', 'Отрицательные'], ['passive', 'Пассивные']];
     var h = '<div id="fxListWrap"><div class="sc">';
-    groups.forEach(function (g) {
+    TYPES.forEach(function (g) {
       var list = S.effects.filter(function (e) { return e.category === g[0]; });
-      if (!list.length) return;
       h += '<div class="gH">' + g[1] + '</div>';
+      if (!list.length) h += '<div class="gEmpty">Пока пусто</div>';
       list.forEach(function (e) {
-        h += '<button class="leftRow' + (view.fx === e.name ? ' on' : '') + '" data-do="fx" data-name="' + esc(e.name) + '"><span>' +
+        h += '<button class="leftRow' + (view.fx === e.name ? ' on' : '') + '" data-do="fx" data-name="' + esc(e.name) + '"><span><i class="lm ' + catOf(e) + '"></i>' +
           esc(e.name) + (e.immediate ? '<em>' + (e.immediate > 0 ? '+' : '') + e.immediate + '</em>' : '') + '</span></button>';
       });
-    }); 
+    });
     el.innerHTML = h + '</div></div>';
     return;
   }
@@ -1171,10 +1274,10 @@ function listHtml() {
 
 function diceHtml(p) {
   return '<div class="dice">' +
-    '<span class="die tip"><i style="background-image:url(' + TEX.cubeGold + ')"></i><b>x' + num(p.kz) + '</b><span class="tipB dn">Количество заряженных бросков</span></span>' +
-    '<span class="die tip"><i style="background-image:url(' + TEX.cubeWhite + ')"></i><b>x' + num(p.ko) + '</b><span class="tipB dn">Количество обычных бросков</span></span>' +
-    '<span class="die tip"><i style="background-image:url(' + TEX.cubeGnus + ')"></i><b>x' + num(p.kg) + '</b><span class="tipB dn">Количество гнусных бросков</span></span>' +
-    '<span class="slotc tip"><b>' + num(p.got) + '/4</b><i></i><span class="tipB dn">Гнусности за сутки (макс. 4)</span></span>' +
+    '<span class="die tip"><i style="background-image:url(' + TEX.cubeGold + ')"></i><b>x' + num(p.kz) + '</b><span class="tipB dn"><span class="tt">Количество заряженных бросков</span></span></span>' +
+    '<span class="die tip"><i style="background-image:url(' + TEX.cubeWhite + ')"></i><b>x' + num(p.ko) + '</b><span class="tipB dn"><span class="tt">Количество обычных бросков</span></span></span>' +
+    '<span class="die tip"><i style="background-image:url(' + TEX.cubeGnus + ')"></i><b>x' + num(p.kg) + '</b><span class="tipB dn"><span class="tt">Количество гнусных бросков</span></span></span>' +
+    '<span class="slotc tip" tabindex="0"><b>' + num(p.got) + '/4</b><i></i>' + gnusTip(p) + '</span>' +
   '</div>';
 }
 
@@ -1268,7 +1371,7 @@ function shelfHtml(p) {
     var sel = focus && n === view.fx;
     var prev = !sel && !!prevName && (anim === 'sel' || anim === 'out') && n === prevName;
     return '<button class="prop' + (sel ? ' sel' : '') + (prev ? ' prev' : '') + '" data-do="fx" data-name="' + esc(n) + '"' + (sel ? ' aria-current="true"' : '') + '>' +
-      '<span class="propFrame"></span>' +
+      '<span class="propHit"></span>' +
       '<span class="propBody">' +
       '<span class="propMark ' + (live ? 'live ' : '') + c + '"><i></i></span>' +
       '<span class="propName">' + esc(n) + '</span>' +
@@ -1291,33 +1394,83 @@ function shelfHtml(p) {
 }
 function pad(n) { return (num(n) < 10 ? '0' : '') + num(n); }
 function artHtml(e, anim) {
-  if (ART_URL[e.name]) {
-    var src = anim ? ART_ANIM[e.name] : ART_URL[e.name];
-    return '<span class="propArt" style="background-image:url(' + src + ')"></span>';
-  }
+  var src = artOf(e, anim);
+  if (src) return '<span class="propArt" style="background-image:url(' + src + ')"></span>';
   return '<span class="propArt"><span class="propEmoji">' + esc(e.icon || '❔') + '</span></span>';
 }
+
+var SOCIALS = [
+  ['tg', 'Telegram', '<path d="M3 11.5 21 4l-3 16-5.5-4-3 3 .5-5L18 7 7 13z"/>'],
+  ['yt', 'YouTube', '<path d="M8 5v14l11-7z"/>'],
+  ['tw', 'Twitch', '<path d="M4 3h17v11l-4 4h-4l-3 3v-3H5V6zm7 4v6h2V7zm5 0v6h2V7z"/>'],
+  ['kick', 'Kick', '<path d="M5 3h5v6h2V6h2V3h5v6h-2v2h-2v2h2v2h2v6h-5v-3h-2v-3h-2v6H5z"/>']
+];
+function socialsHtml(p) {
+  return '<div class="socials">' + SOCIALS.map(function (x) {
+    var url = String(p[x[0]] || ''), ok = /^https?:\/\//i.test(url);
+    var tag = ok ? 'a' : 'span';
+    return '<' + tag + ' class="soc tip ' + x[0] + '"' + (ok ? ' href="' + esc(url) + '" target="_blank" rel="noopener"' : '') + '>' +
+      '<svg viewBox="0 0 24 24">' + x[2] + '</svg><span class="tipB dn"><span class="tt">' + x[1] + (ok ? '' : ': нет ссылки') + '</span></span></' + tag + '>';
+  }).join('') + '</div>';
+}
+var HELM = '<svg viewBox="0 0 32 32" fill="#241b10"><path d="M16 2C8 2 4 8 4 15v13l7 2v-9l-3-2v-5l8 2 8-2v5l-3 2v9l7-2V15C28 8 24 2 16 2z"/></svg>';
+function crownsHtml(p) {
+  var r = rewardFull(p);
+  return '<strong>+' + r.total + '</strong><div><b>+' + r.base + '</b> текущий</div><div><b>' + (r.mods < 0 ? '−' : '+') + Math.abs(r.mods) + '</b> модификатор(ы)</div>';
+}
+function gameHtml(p, own, dop) {
+  return '<div class="pcRule"><span>Игра</span><i></i><span>Максимум крон</span></div>' +
+    '<div class="pcMain">' +
+    '<div class="pcCover"' + (p.cover ? ' style="background-image:url(' + esc(p.cover) + ')">' : '>' + esc(String(p.game).charAt(0).toUpperCase())) + '</div>' +
+    '<div class="pcInfo"><div class="pcTitle">' + esc(p.game) + '</div>' +
+    '<div class="pcHltb">HLTB - ' + hours(p.par) + (p.release ? ', релиз ' + esc(p.release) : '') + '</div>' +
+    '<div class="gtime pcTimer' + (p.start ? '' : ' paused') + '">' + hms(secsOf(p)) + '<em>' + (p.start ? 'таймер' : 'пауза') + '</em></div>' +
+    (p.nav ? '<div class="pcNav">' + HELM + '<span>Штурман:<br>' + esc(p.nav) + '</span></div>' : '') +
+    '</div>' +
+    '<div class="pcCrowns">' + crownsHtml(p) + '</div>' +
+    '</div>' +
+    (own ? '<div class="pcActions">' +
+      '<button class="btn dark" data-do="timer"><span>' + (p.start ? 'Пауза' : 'Старт') + '</span></button>' +
+      '<button class="btn dark" data-do="finish"><span>Пройдено</span></button>' +
+      '<button class="btn dark" data-do="drop"><span>Дроп</span></button>' +
+      '<button class="btn" data-do="game"><span>Сменить игру</span></button>' + dop + '</div>' : '') +
+    '<div class="pcProfile"><div class="wolfRow"><span class="dia3"><b></b><b></b><b></b></span>' +
+    '<button class="wolfBtn" data-do="profile"><i></i><span>Игрок</span></button>' +
+    '<span class="dia3"><b></b><b></b><b></b></span></div></div>';
+}
+function gnusTip(p) {
+  var d = new Date(num(S.gnusResetAt));
+  var at = num(S.gnusResetAt) ? ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : '00:00';
+  var full = num(p.got) >= 4;
+  return '<span class="tipB dn gnusTip">' +
+    '<span class="gtHead"><span class="tt">Гнусности за сутки</span><span class="gtNum"><b>' + num(p.got) + '</b> / 4</span></span>' +
+    '<span class="gtRule"></span>' +
+    '<span class="gtFoot"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>' +
+    '<span class="tt">' + (full ? 'Новые гнусности можно отправить после ' : 'Счётчик обнулится в ') + '<b>' + at + '</b></span></span></span>';
+}
+function markHtml(code) {
+  var m = MARK_INFO[code];
+  if (!m) return '';
+  var icon;
+  if (!m[1]) icon = '<i><span class="propMark live ' + (code === 'neg' ? 'neg' : code === 'neu' ? 'pass' : 'pos') + '"><i></i></span></i>';
+  else if (MODE_OK[m[1]]) icon = '<i style="background-image:url(' + RAW + 'Textures/' + m[1] + '.webp)"></i>';
+  else icon = '<i><svg viewBox="0 0 32 32">' + m[2] + '</svg></i>';
+  return '<div class="fxMark">' + icon + '<span>' + m[0] + '</span></div>';
+}
+function marksHtml(e) { return '<div class="fxSide">' + (e.marks || []).map(markHtml).join('') + '</div>'; }
+var DUEL_GAMES = [['Гвинт', 'https://gwent-classic-multiplayer.pages.dev'], ['Морской бой', 'https://battleships.io/ru/'], ['Тетрис', 'https://tetr.io/'], ['4 в ряд', 'https://boardgames.io/ru/connect-4']];
 
 function cardHtml(p) {
   var own = canAct(p), s = secsOf(p), kr = reward(p);
   var tools = '';
 
   var mid;
+  var dop = own && p.doppler ? '<button class="btn" data-do="dopOpen"><span>Скопировать эффект</span></button>' : '';
   if (p.game) {
-    mid = '<div class="gameNow">' +
-      '<div class="gn">' + esc(p.game) + '</div>' +
-      '<div class="gtime' + (p.start ? '' : ' paused') + '">' + hms(s) + '<em>' + (p.start ? 'идёт' : 'пауза') + '</em></div>' +
-      '<div class="gmeta"><span>HLTB <b>' + hours(p.par) + '</b></span><span>Кроны за игру <b>+' + kr + '</b></span>' +
-      (p.nav ? '<span>Штурман <b>' + esc(p.nav) + '</b></span>' : '') +
-      (p.release ? '<span>Релиз <b>' + esc(p.release) + '</b></span>' : '') + '</div>' +
-      '<div class="gbar">' +
-      '<button class="btn dark" data-do="timer"' + (own ? '' : ' disabled') + '><span>' + (p.start ? 'Пауза' : 'Старт') + '</span></button>' +
-      '<button class="btn dark" data-do="finish"' + (own ? '' : ' disabled') + '><span>Пройдено</span></button>' +
-      '<button class="btn dark" data-do="drop"' + (own ? '' : ' disabled') + '><span>Дроп</span></button>' +
-      '<button class="btn" data-do="game"' + (own ? '' : ' disabled') + '><span>Сменить игру</span></button>' +
-      '</div>' +
-      (p.log ? '<div class="gnote">' + esc(p.log) + '</div>' : '') +
-      '</div>';
+    return '<div class="view playing" id="cardWrap">' +
+      '<div class="head"><div class="who"><button class="pname" data-do="profile">' + esc(p.name) + '</button>' + diceHtml(p) + '</div>' + socialsHtml(p) + '</div>' +
+      gameHtml(p, own, dop) +
+      '</div>' + shelfHtml(p);
   } else {
     mid = '<div class="overLine">' + esc(p.log || (own ? 'Ход свободен — выберите игру' : 'Ход завершён')) + '</div>' +
       '<div class="wolfRow"><span class="dia3"><b></b><b></b><b></b></span>' +
@@ -1326,44 +1479,50 @@ function cardHtml(p) {
       '<div class="gbar" style="margin-top:calc(26*var(--k))">' +
       '<button class="btn dark" data-do="game"' + (own ? '' : ' disabled') + '><span>Выбрать игру</span></button>' +
       '<button class="btn" data-do="roll"' + (own ? '' : ' disabled') + '><span>Кинуть кубики</span></button>' +
+      dop +
       '</div>';
   }
 
   return '<div class="view" id="cardWrap">' +
     '<div class="head"><div class="who"><button class="pname" data-do="profile" title="Открыть профиль">' + esc(p.name) + '</button>' + diceHtml(p) + '</div>' + tools + '</div>' +
-    '<div class="mid"' + (p.game ? ' data-do="profile" title="Открыть профиль"' : '') + '>' + mid + '</div>' +
+    '<div class="mid">' + mid + '</div>' +
     '</div>' + shelfHtml(p);
 }
 
 function fxHtml(p) {
   p = p || {};
   var e = fxMeta(view.fx);
-  var active = (p.active || []).indexOf(e.name) >= 0;
-  var inv = (p.fx || []).indexOf(e.name);
-  var own = canAct(p);
+  var tab = view.tab !== 'players';
+  var fresh = view.fxIn ? ' fxIn' : '';
+  view.fxIn = false;
   var lead = String(e.text || '').trim();
   var det = String(e.details || '').trim();
   var body = (lead && lead !== det ? '<p class="lead">' + esc(lead) + '</p>' : '') + '<p>' + esc(det) + '</p>';
+  if (e.name === 'Спидранерская дуэль') body += '<p>Игры для дуэли:<br>' + DUEL_GAMES.map(function (g) { return '<a href="' + g[1] + '" target="_blank" rel="noopener">' + g[0] + '</a>'; }).join('<br>') + '</p>';
   if (e.immediate) body += '<p><b>' + (e.immediate > 0 ? '+' : '') + e.immediate + ' крон</b> начисляется автоматически в момент выпадения.</p>';
-  var label = active ? 'Активно' : 'Неактивно';
-  var canUse = own && inv >= 0 && p.game;
-  if (view.tab !== 'players') return '<div class="view" id="fxWrap"><div class="fxFrame">' +
-    '<div class="fxHead"><div class="fxHeadL"><h1 class="fxTitle">' + esc(e.name) + '</h1>' +
-    '<span class="fxCat cat ' + catOf(e) + '"><i></i>' + (e.category === 'negative' ? 'Негативный эффект' : e.category === 'passive' ? 'Пассивный эффект' : 'Положительный эффект') + '</span></div></div>' +
-    '<div class="fxText">' + body + '</div>' +
-    '<div class="fxRule"></div>' +
-    '<div class="fxBottom">' +
-    '<span class="fxAnim" style="' + (ART_ANIM[e.name] ? 'background-image:url(' + ART_ANIM[e.name] + ')' : 'font-size:calc(150*var(--k));line-height:1') + '">' + (ART_ANIM[e.name] ? '' : esc(e.icon || '❔')) + '</span>' +
-    '</div>' +
-    '</div></div>';
-  return '<div class="view fxPlayer" id="fxWrap"><div class="fxFrame">' +
-    '<div class="fxHead"><div class="fxHeadL"><h1 class="fxTitle">' + esc(e.name) + '</h1>' +
-    '<span class="fxCat cat ' + catOf(e) + '"><i></i>' + (e.category === 'negative' ? 'Негативный эффект' : e.category === 'passive' ? 'Пассивный эффект' : 'Положительный эффект') + '</span></div>' +
-    '<button class="cross" data-do="fxclose" aria-label="Закрыть"></button></div>' +
+  var head = '<div class="fxHead"><div class="fxHeadL"><h1 class="fxTitle">' + esc(e.name) + '</h1>' +
+    '<span class="fxType ' + catOf(e) + '">' + typeOf(e) + '</span></div>' +
+    (tab ? '' : '<button class="cross" data-do="fxclose" aria-label="Закрыть"></button>') + '</div>';
+  if (tab) {
+    var art = artOf(e, true);
+    var grant = S.admin && p.id && e.name ? '<button class="fxBtn" data-do="grant" data-name="' + esc(e.name) + '">Выдать: ' + esc(p.name) + '</button>' : '';
+    return '<div class="view" id="fxWrap"><div class="fxFrame' + fresh + '">' + head +
+      '<div class="fxText">' + body + '</div>' +
+      '<div class="fxRule"></div>' +
+      '<div class="fxBottom"><span class="fxAnim" style="' + (art ? 'background-image:url(' + art + ')' : 'font-size:calc(150*var(--k));line-height:1') + '">' + (art ? '' : esc(e.icon || '❔')) + '</span></div>' +
+      '<div class="fxTabFoot">' + grant + marksHtml(e) + '</div>' +
+      '</div></div>';
+  }
+  var active = (p.active || []).indexOf(e.name) >= 0;
+  var inBag = (p.fx || []).indexOf(e.name) >= 0;
+  var can = !active && inBag && canAct(p) && !!p.game;
+  var label = active ? 'Активно' : can ? 'Активировать' : inBag ? 'В инвентаре' : 'Неактивно';
+  return '<div class="view fxPlayer" id="fxWrap"><div class="fxFrame' + fresh + '">' + head +
     '<div class="fxText">' + body + '</div>' +
     '<div class="fxFoot">' +
-    '<button class="btn" data-do="usefx" data-name="' + esc(e.name) + '"' + (canUse ? '' : ' disabled') + '><span>' + label + '</span></button>' +
-    '</div></div>' + shelfHtml(p);
+    '<button class="fxBtn" data-do="usefx" data-name="' + esc(e.name) + '"' + (can ? '' : ' disabled') + '>' + label + '</button>' +
+    marksHtml(e) +
+    '</div></div></div>' + shelfHtml(p);
 }
 
 function profileHtml(p) {
@@ -1382,8 +1541,8 @@ function profileHtml(p) {
   var list = runs.length ? runs.map(runHtml).join('') : '<div class="empty">Забегов ещё нет</div>';
   return '<div class="view" id="profWrap">' +
     '<div class="profHead"><div class="profId"><div class="profNav">' +
-      '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn">Предыдущий участник</span></button>' +
-      '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn">Следующий участник</span></button>' +
+      '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn"><span class="tt">Предыдущий участник</span></span></button>' +
+      '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn"><span class="tt">Следующий участник</span></span></button>' +
     '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
     '<button class="profBack" data-do="back"><span>Назад</span><i></i></button></div>' +
     '<div class="profKrLine"><b>' + num(p.kr) + '</b> <em class="krWord">крон</em></div>' +
@@ -1562,8 +1721,8 @@ function renderChar() {
     (p.online ? 'в сети' : 'оффлайн') + '</div>' +
     '<div class="num">#' + rank + '</div>';
   document.getElementById('cArrows').innerHTML =
-    '<button class="arrowDia left tip" data-do="skin" data-d="-1" aria-label="Предыдущий образ"><i></i><span class="tipB dn">Предыдущий образ</span></button>' +
-    '<button class="arrowDia tip" data-do="skin" data-d="1" aria-label="Следующий образ"><i></i><span class="tipB dn">Следующий образ</span></button>'
+    '<button class="arrowDia left tip" data-do="skin" data-d="-1" aria-label="Предыдущий образ"><i></i><span class="tipB dn"><span class="tt">Предыдущий образ</span></span></button>' +
+    '<button class="arrowDia tip" data-do="skin" data-d="1" aria-label="Следующий образ"><i></i><span class="tipB dn"><span class="tt">Следующий образ</span></span></button>'
 }
 
 function mdHtml(src) {
@@ -1682,7 +1841,7 @@ function openFinish(p) {
   modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
     '<h2>Пройдено</h2>' +
     '<div style="font:400 calc(15*var(--k))/1.5 var(--f-t);margin-bottom:calc(12*var(--k))">Время <b style="font-family:var(--f-d)">' + hms(secsOf(p)) +
-    '</b> · HLTB ' + hours(p.par) + ' · награда <b style="font-family:var(--f-d);color:#2c6b3a">+' + reward(p) + '</b></div>' +
+    '</b> · HLTB ' + hours(p.par) + ' · награда <b style="font-family:var(--f-d);color:#2c6b3a">+' + rewardFull(p).total + '</b></div>' +
     '<div class="cols">' +
     '<div><label>Оценка 1–10</label><input id="fRate" value="' + esc(p.rate || '') + '" placeholder="8" inputmode="decimal"></div>' +
     '<div><label>Релиз</label><input id="fRel" value="' + esc(p.release || '') + '" placeholder="2024"></div>' +
@@ -1693,10 +1852,26 @@ function openFinish(p) {
     '<button class="btn dark" data-do="fsave" data-id="' + esc(p.id) + '"><span>Зачесть</span></button></div>');
 }
 
+function openDuel(p, idx) {
+  var opts = S.players.filter(function (x) { return x.id !== p.id && (S.duels || []).indexOf(String(x.id)) < 0; })
+    .map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
+  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button><h2>Вызов на дуэль</h2>' +
+    '<div><label>Соперник</label><select id="duelWho">' + (opts || '<option value="">все уже вызваны</option>') + '</select></div>' +
+    '<div class="msgErr" id="mErr"></div>' +
+    '<div class="foot"><button class="mini" data-do="mclose">Отмена</button><button class="btn dark" data-do="duelGo" data-i="' + idx + '"><span>Вызвать</span></button></div>');
+}
+function openDoppler(p) {
+  if (!p.doppler) return;
+  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button><h2>Что скопировать у ' + esc(p.doppler.from) + '</h2>' +
+    '<div class="foot" style="flex-wrap:wrap;justify-content:center">' + p.doppler.options.map(function (n) {
+      return '<button class="btn" data-do="dopPick" data-name="' + esc(n) + '"><span>' + esc(n) + '</span></button>';
+    }).join('') + '</div>');
+}
+
 function openRoll(p) {
   var can = {c: num(p.kz), o: num(p.ko), g: num(p.kg)};
   var tgt = S.players.filter(function (x) { return x.id !== p.id; })
-    .map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
+    .map(function (x) { return '<option value="' + esc(x.id) + '"' + (num(x.got) >= 4 ? ' disabled' : '') + '>' + esc(x.name) + ' (' + num(x.got) + '/4)</option>'; }).join('');
   window._rollType = '';
   modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
     '<h2>Бросок</h2>' +
@@ -1778,6 +1953,7 @@ function doAction(node) {
       view.right = view.tab === 'players' ? 'card' : (view.tab === 'effects' ? 'fx' : view.tab);
       if (view.tab === 'effects') {
         view.fx = (S.effects[0] || {}).name || '';
+        view.fxIn = true;
         view.anim = 'in'; view.prev = null;
       }
       if (view.tab === 'rules') view.rule = 0;
@@ -1810,6 +1986,7 @@ function doAction(node) {
     case 'shelf': shelfPage(Number(node.getAttribute('data-d')) || 1); return;
     case 'fx':
       var n = node.getAttribute('data-name');
+      view.fxIn = !(view.right === 'fx' && view.fx === n);
       if (view.tab === 'players') {
         if (view.right === 'fx' && view.fx === n) {
           view.prev = n; view.anim = 'out'; view.fx = ''; view.right = 'card'; play('back'); render(); return;
@@ -1828,9 +2005,24 @@ function doAction(node) {
       var nm = node.getAttribute('data-name');
       var idx = (p.fx || []).indexOf(nm);
       if (idx < 0) { closeModal(); return; }
-      send('use', p.id, idx).then(function () { view.right = 'card'; }).catch(function () {});
+      if (nm === 'Спидранерская дуэль') { openDuel(p, idx); return; }
+      send('use', p.id, idx).then(function () { view.right = 'card'; render(); }).catch(function () {});
       return;
     }
+
+    case 'duelGo': {
+      var rival = document.getElementById('duelWho');
+      if (!p || !rival || !rival.value) return;
+      send('use', p.id, {idx: Number(node.getAttribute('data-i')), target: rival.value})
+        .then(function () { closeModal(); view.right = 'card'; render(); }).catch(function (e) {
+          var box = document.getElementById('mErr');
+          if (box) box.textContent = (e && e.message) || 'Не получилось';
+        });
+      return;
+    }
+    case 'dopOpen': if (p) openDoppler(p); return;
+    case 'dopPick': if (p) send('copy', p.id, node.getAttribute('data-name')).then(function () { closeModal(); }).catch(function () {}); return;
+    case 'grant': if (p) send('grant', p.id, node.getAttribute('data-name')).catch(function () {}); return;
 
     case 'game': if (p) { play('click'); openGame(p); } return;
 
@@ -1889,7 +2081,11 @@ function doAction(node) {
       if (!window._rollType) return;
       var tsel = document.getElementById('rTarget');
       send('roll', id, {type: window._rollType, target: window._rollType === 'g' && tsel ? tsel.value : id})
-        .then(function () { closeModal(); }).catch(function (e) {
+        .then(function () {
+          closeModal();
+          var me_ = player(id);
+          if (me_ && me_.doppler) openDoppler(me_);
+        }).catch(function (e) {
           var box = document.getElementById('mErr');
           if (box) box.textContent = (e && e.message) || 'Не получилось';
         });
@@ -2021,6 +2217,8 @@ function tick() {
   if (!p || !p.start) return;
   var t = document.querySelector('#cardWrap .gtime');
   if (t && t.firstChild) t.firstChild.nodeValue = hms(secsOf(p));
+  var cr = document.querySelector('#cardWrap .pcCrowns');
+  if (cr) cr.innerHTML = crownsHtml(p);
   var pr = document.querySelector('#profWrap .profStats b');
   if (pr && view.right === 'profile') pr.textContent = hms(num(p.total) + Math.max(0, (nowMs() - num(p.start)) / 1000));
 }
