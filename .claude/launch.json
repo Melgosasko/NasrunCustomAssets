@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"nasrun","runtimeExecutable":"python","runtimeArgs":["-I","-m","http.server","8765","--directory",".preview"],"port":8765}]}
+{"version":"0.0.1","configurations":[{"name":"nasrun","runtimeExecutable":"python","runtimeArgs":["-I","-m","http.server","8765","--directory","."],"port":8765}]}

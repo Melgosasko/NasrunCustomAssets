@@ -1,5 +1,5 @@
 const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick'.split(',');
-const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз'];
+const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз','серия','заряженные','гнусный бонус','дельта крон','базово','модификаторы'];
 const HISTORY = ['когда','id','игрок','эффект','действие','кроны','игра','цель'];
 const ACTIVE = ['id','игрок','эффект','когда','игра','от'];
 const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны','действие'];
@@ -359,17 +359,62 @@ function writeActive_(rows) {
   s.clearContents();
   s.getRange(1, 1, data.length, ACTIVE.length).setValues(data);
 }
-function logEffect_(id, player, effect, action, kr, game, target) {
-  tab_('История эффектов', HISTORY).appendRow([new Date(), id, player || '', effect || '', action || '', num_(kr, 0), game || '', target || '']);
+function logEffect_(id, player, effect, action, kr, game, target, when) {
+  tab_('История эффектов', HISTORY).appendRow([when || new Date(), id, player || '', effect || '', action || '', num_(kr, 0), game || '', target == null ? '' : target]);
 }
-function logEvent_(id, player, action, game, target, kr) {
-  tab_('История эффектов', HISTORY).appendRow([new Date(), id, player || '', '', action || '', num_(kr, 0), game || '', target || '']);
+function logEvent_(id, player, action, game, target, kr, when) {
+  tab_('История эффектов', HISTORY).appendRow([when || new Date(), id, player || '', '', action || '', num_(kr, 0), game || '', target == null ? '' : target]);
+}
+function krSigned_(n) {
+  n = Math.round(num_(n, 0));
+  if (!n) return '';
+  const a = Math.abs(n), n10 = a % 10, n100 = a % 100;
+  const w = n10 === 1 && n100 !== 11 ? 'крона' : (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20) ? 'кроны' : 'крон');
+  return (n > 0 ? '+' : '−') + a + ' ' + w;
 }
 function codeSkins_(p) {
   const name = String(p.name == null ? '' : p.name).trim();
   const list = SKINS_CODE[name.toLowerCase()] || SKINS_CODE[name] || SKINS_CODE[String(p.id || '')];
   if (!list) return [];
   return (Array.isArray(list) ? list : [list]).map(url_).filter(Boolean).slice(0, 12);
+}
+
+// Турнир на время: быстрее рекорда другого участника +15, рекордсмену −10; медленнее наоборот.
+// Вызывать до записи нового забега. Повторное прохождение той же игры в турнире не участвует.
+const WIN_KR = 15, LOSE_KR = -10;
+function speedDuel_(p, list, secs, touch) {
+  const s = tab_('Забеги', RUNS);
+  const data = s.getDataRange().getValues();
+  const game = String(p.game).trim().toLowerCase();
+  let best = null;
+  for (let i = 1; i < data.length; i++) {
+    const r = data[i];
+    if (String(r[3]).trim().toLowerCase() !== game || r[10] !== 'Пройдено' || !num_(r[4], 0)) continue;
+    if (String(r[1]) === String(p.id)) return null;
+    if (!best || num_(r[4], 0) < best.secs) best = {row: i + 1, id: String(r[1]), secs: num_(r[4], 0), r: r};
+  }
+  const rival = best && list.find(x => String(x.id) === best.id);
+  if (!rival || secs === best.secs) return null;
+  const won = secs < best.secs;
+  const theirs = won ? LOSE_KR : WIN_KR, mine = won ? WIN_KR : LOSE_KR;
+  rival.kr = num_(rival.kr, 0) + theirs;
+  touch(rival);
+  // карточка забега соперника показывает тот же модификатор
+  const r = best.r, kr = num_(r[6], 0);
+  const base = r[17] === undefined || r[17] === '' ? kr - num_(r[16], 0) : num_(r[17], 0);
+  const mods = split_(r[18]).concat(theirs + '~Турнир: ' + p.name);
+  s.getRange(best.row, 7).setValue(kr + theirs);
+  s.getRange(best.row, 17).setValue(kr + theirs - base);
+  s.getRange(best.row, 18).setValue(base);
+  s.getRange(best.row, 19).setValue(mods.join(';'));
+  const head = 'Дуэль на скорость: рекорд в «' + p.game + '» ';
+  const times = secs_text_(secs) + ' · рекорд ' + secs_text_(best.secs) + ' · ';
+  logEvent_(p.id, p.name, head + (won ? 'побит у ' + rival.name : 'не побит у ' + rival.name) + ' · время ' + times + krSigned_(mine), '', '', 0);
+  logEvent_(rival.id, rival.name, head + (won ? 'побит участником ' + p.name : 'отстоян против ' + p.name) + ' · время ' + times + krSigned_(theirs), '', '', 0);
+  return {kr: mine, label: 'Турнир: ' + rival.name};
+}
+function secs_text_(t) {
+  return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => (n < 10 ? '0' : '') + n).join(':');
 }
 
 function getState(token) {
@@ -397,7 +442,8 @@ function getState(token) {
     const dopId = (w.admin || w.id === p.id) && PropertiesService.getScriptProperties().getProperty('dop_' + p.id);
     if (dopId) {
       const src = read_().find(x => String(x.id) === dopId);
-      const options = src ? positives_(src, activeAll, effects) : [];
+      const have = mine_(activeAll, p).map(a => a.effect).concat(split_(p.fx));
+      const options = src ? positives_(src, activeAll, effects).filter(n => have.indexOf(n) < 0) : [];
       if (options.length) p.doppler = {from: src.name, options: options};
     }
     const code = codeSkins_(p);
@@ -420,7 +466,13 @@ function getState(token) {
     cover: url_(r[9]),
     res: r[10],
     fx: split_(r[11]).map(fixName_).filter(Boolean),
-    release: text_(r[12], 32)
+    release: text_(r[12], 32),
+    streak: r[13] === undefined || r[13] === '' ? '' : num_(r[13], 0),
+    charged: r[14] === undefined || r[14] === '' ? '' : num_(r[14], 0),
+    gnusBonus: r[15] === undefined || r[15] === '' ? 0 : num_(r[15], 0),
+    delta: r[16] === undefined || r[16] === '' ? '' : num_(r[16], 0),
+    base: r[17] === undefined || r[17] === '' ? '' : num_(r[17], 0),
+    mods: split_(r[18]).map(x => ({kr: num_(x.split('~')[0], 0), name: x.split('~').slice(1).join('~')}))
   })).reverse();
   const history = rowsObj_(tab_('История эффектов', HISTORY)).map(r => ({
     when: iso_(r['когда']),
@@ -431,7 +483,7 @@ function getState(token) {
     kr: num_(r['кроны'], 0),
     game: String(r['игра'] || ''),
     target: String(r['цель'] || '')
-  })).reverse().slice(0, 300);
+  })).reverse().slice(0, 3000);
   return {
     players: players,
     effects: effects,
@@ -535,6 +587,28 @@ function act(token, action, id, v) {
         rows.push({id: t.id, player: t.name, effect: name, when: new Date(), game: String(t.game || ''), from: from || ''});
         writeActive_(rows);
       };
+      // ── без повторов: то, что уже есть, не выпадает, не копируется и не выдаётся ──
+      const DOPPLER = 'Зелье с кровью допплера';
+      const owned = t => mine_(activeRows_(), t).map(a => a.effect).concat(t === p ? fx : split_(t.fx));
+      const copyable = (src, to) => {
+        const have = owned(to);
+        return positives_(Object.assign({}, src, {fx: src === p ? fx.join(';') : src.fx}), activeRows_(), allEffects).filter(n => have.indexOf(n) < 0);
+      };
+      const pendingCopy = from => {
+        const src = list.find(x => String(x.id) === PropertiesService.getScriptProperties().getProperty('dop_' + from.id));
+        return !!src && copyable(src, from).length > 0;
+      };
+      // есть ли смысл получать эффект: моментальные кроны можно повторять, остальное только по одному
+      const fits = (t, name, from) => {
+        if (name === DOPPLER && from && from !== t) return !pendingCopy(from) && copyable(t, from).length > 0;
+        return !!num_(effectByName(name).immediate, 0) || owned(t).indexOf(name) < 0;
+      };
+      // кому может уйти перенаправленная гнусность
+      const recipients = (t, from, name) => {
+        const can = x => x !== t && num_(x.got, 0) < GNUS_LIMIT && fits(x, name, from);
+        const others = list.filter(x => x !== from && can(x));
+        return others.length ? others : list.filter(can);
+      };
       // снимает одну штуку эффекта из активных или инвентаря
       const takeAway = (t, name) => {
         const rows = activeRows_();
@@ -557,16 +631,15 @@ function act(token, action, id, v) {
         logEffect_(t.id, t.name, by, 'сжёг', 0, t.game || '', victim);
         return victim;
       };
-      // выдаёт эффект: from пустой, когда выдаёт админ или сам себе
-      const give = (target, name, from) => {
+      // выдаёт эффект: from пустой, когда выдаёт админ или сам себе; kind — тип броска c/o/g
+      const give = (target, name, from, kind) => {
         const meta = effectByName(name);
         const imm = num_(meta.immediate, 0);
         let t = target;
         let lead = '';
         if (meta.category === 'gnus') {
           if (has(t, 'Непреднамеренная гнусность')) {
-            let pool = list.filter(x => x !== t && x !== from && num_(x.got, 0) < GNUS_LIMIT);
-            if (!pool.length) pool = list.filter(x => x !== t && num_(x.got, 0) < GNUS_LIMIT);
+            const pool = recipients(t, from, name);
             if (pool.length) {
               takeAway(t, 'Непреднамеренная гнусность');
               lead = t.name + ' перенаправляет гнусность: ';
@@ -578,36 +651,46 @@ function act(token, action, id, v) {
         }
         if (t !== p) touch(t);
         const tgtText = from && t !== from ? from.name : '';
+        const drop = type => { if (type) logEffect_(t.id, t.name, name, 'drop:' + type, 0, t.game || '', tgtText); };
+        const note = (action, kr, target) => logEffect_(t.id, t.name, name, action, kr || 0, t.game || '', target || '');
         let text;
         if (imm) {
           t.kr = num_(t.kr, 0) + imm;
-          logEffect_(t.id, t.name, name, 'начислено автоматически', imm, t.game || '', tgtText);
+          drop(kind);
+          if (!kind) note('выпал', 0, tgtText);
+          note('начислено автоматически', imm, tgtText);
           text = name + ': ' + (imm > 0 ? '+' : '') + imm + ' крон начислено автоматически';
         } else if (name === 'Зелье с кровью допплера' && from && from !== t) {
-          const options = positives_(Object.assign({}, t, {fx: t === p ? fx.join(';') : t.fx}), activeRows_(), allEffects);
+          const options = copyable(t, from);
           if (options.length) PropertiesService.getScriptProperties().setProperty('dop_' + from.id, String(t.id));
-          logEffect_(t.id, t.name, name, 'выпал', 0, t.game || '', tgtText);
-          text = options.length ? 'Выберите эффект для копирования у ' + t.name : 'У ' + t.name + ' нет положительных эффектов';
+          drop(kind);
+          if (!kind) note('выпал', 0, tgtText);
+          note('принят', 0, tgtText);
+          text = options.length ? 'Выберите эффект для копирования у ' + t.name : 'У ' + t.name + ' нечего копировать';
         } else if (name === 'Игни' || name === 'Зараза') {
           const victim = burn(t, name);
           if (meta.category === 'gnus') addActive(t, name, from && from.id);
           else if (!victim) { if (t === p) fx.push(name); else t.fx = split_(t.fx).concat(name).join(';'); }
-          logEffect_(t.id, t.name, name, 'выпал', 0, t.game || '', tgtText);
+          drop(kind);
+          if (!kind) note('выпал', 0, tgtText);
+          else if (kind !== 'g') note('принят', 0, tgtText);
           text = name + (victim ? ': сгорел ' + victim : ': положительных эффектов нет');
         } else if (meta.category === 'gnus' || (meta.category === 'judge' && meta.marks.indexOf('auto') >= 0)) {
           addActive(t, name, from && from.id);
-          logEffect_(t.id, t.name, name, 'применён', 0, t.game || '', tgtText);
+          drop(kind);
+          if (!kind) note('получен', 0, tgtText);
           text = name + ' действует на ' + t.name;
         } else {
           if (t === p) fx.push(name); else t.fx = split_(t.fx).concat(name).join(';');
-          logEffect_(t.id, t.name, name, 'выпал', 0, t.game || '', tgtText);
+          drop(kind);
+          note(kind ? 'принят' : 'получен', 0, tgtText);
           text = name + ' добавлен в инвентарь';
         }
         t.log = (t === p && !from ? '' : 'Получено: ') + name;
         return {target: t, text: lead + text, kr: imm};
       };
 
-      const end = (res, kr) => {
+      const end = (res, kr, extra) => {
         const gameName = String(p.game || '');
         const gm = game_(gameName);
         const keep = res === 'Дроп' ? KEEP_DROP : KEEP_FINISH;
@@ -619,9 +702,17 @@ function act(token, action, id, v) {
         });
         writeActive_(rest);
         logEvent_(p.id, p.name, res === 'Пройдено' ? 'Игра пройдена' : 'Игра дропнута', gameName, '', kr);
+        applied.forEach(n => logEffect_(p.id, p.name, n, 'закончился', 0, gameName, ''));
+        const runInfo = Object.assign({
+          when: new Date(), id: p.id, name: p.name, game: text_(p.game), secs: Math.round(secs_(p)), par: num('par'), kr: kr,
+          rate: rate_(v.rate), note: text_(v.note, 300), cover: gm ? url_(gm[2]) : '', res: res, fx: applied.join(';'),
+          release: text_(p.release, 32), streak: num('streak'), charged: 0, gnusBonus: 0, delta: 0, base: 0, mods: ''
+        }, extra || {});
         tab_('Забеги', RUNS).appendRow([
-          new Date(), p.id, p.name, text_(p.game), Math.round(secs_(p)), num('par'), kr,
-          rate_(v.rate), text_(v.note, 300), gm ? url_(gm[2]) : '', res, applied.join(';'), text_(p.release, 32)
+          runInfo.when, runInfo.id, runInfo.name, runInfo.game, runInfo.secs, runInfo.par, runInfo.kr,
+          runInfo.rate, runInfo.note, runInfo.cover, runInfo.res, runInfo.fx, runInfo.release,
+          runInfo.streak, runInfo.charged, runInfo.gnusBonus, runInfo.delta,
+          runInfo.base, runInfo.mods
         ]);
         p.total = num('total') + secs_(p);
         p.log = res + ' ' + text_(p.game) + (kr ? ', +' + kr + ' крон' : '');
@@ -649,6 +740,7 @@ function act(token, action, id, v) {
             // гнусности и отложенные эффекты переезжают на новую игру, остальное сгорает
             const stays = a.game === '' || effectByName(a.effect).category === 'gnus' || KEEP_FINISH.indexOf(a.effect) >= 0;
             if (stays) { a.game = p.game; keep.push(a); }
+            else if (oldGame) logEffect_(p.id, p.name, a.effect, 'закончился', 0, oldGame, '');
           });
           writeActive_(keep);
           if (p.game) logEvent_(p.id, p.name, 'Игра начата', p.game, '', 0);
@@ -674,6 +766,8 @@ function act(token, action, id, v) {
         const names = rows.map(a => a.effect);
         const on = n => names.indexOf(n) >= 0;
         const mods = [];
+        const parts = [];   // числовые модификаторы для карточки забега
+        const part = (n, name) => { if (n) parts.push(n + '~' + name); };
         let boosters = BOOSTERS.filter(on);
         if (on('Северный ветер') && boosters.length) {
           const off = rand_(boosters);
@@ -681,11 +775,12 @@ function act(token, action, id, v) {
           mods.push('Северный ветер: не действует ' + off);
         }
         let bonus = 0;
-        if (boosters.indexOf('Масло против чудовищ') >= 0) { bonus = Math.round(base * 1.15) - base; mods.push('Масло: +15%'); }
-        if (on('Половинчатый') && bonus) { bonus = Math.round(bonus / 2); mods.push('Половинчатый: половина бонусов'); }
+        if (boosters.indexOf('Масло против чудовищ') >= 0) { bonus = Math.round(base * 1.15) - base; mods.push('Масло: +15%'); part(bonus, 'Масло против чудовищ'); }
+        if (on('Половинчатый') && bonus) { part(Math.round(bonus / 2) - bonus, 'Половинчатый'); bonus = Math.round(bonus / 2); mods.push('Половинчатый: половина бонусов'); }
         let k = base + bonus;
-        if (on('Ржавая подкова')) { k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
+        if (on('Ржавая подкова')) { part(Math.round(k * 0.9) - k, 'Ржавая подкова'); k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
         rows.filter(a => a.effect === 'Ведьмачий налог').forEach(a => {
+          part(Math.max(0, k - 12) - k, 'Ведьмачий налог');
           k = Math.max(0, k - 12);
           mods.push('Ведьмачий налог: −12');
           const from = list.find(x => String(x.id) === a.from);
@@ -694,11 +789,16 @@ function act(token, action, id, v) {
         const nav = list.find(x => x.name === p.nav && x.id !== p.id);
         if (nav) { nav.kr = num_(nav.kr, 0) + Math.round(k * 0.3); touch(nav); }
         p.kr = num('kr') + k; p.done = num('done') + 1; p.streak = num('streak') + 1;
+        const charged = on('Дырявая кружка') ? 0 : 1;
         if (!on('Дырявая кружка')) p.kz = num('kz') + 1;
         p.ko = num('ko') + 1;
-        if (p.streak % 2 === 0) p.kg = num('kg') + 1;
-        end('Пройдено', k);
-        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + k + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: k};
+        const gnusBonus = p.streak % 2 === 0 ? 1 : 0;
+        if (gnusBonus) p.kg = num('kg') + 1;
+        const duel = speedDuel_(p, list, Math.round(s), touch);
+        if (duel) { p.kr = num('kr') + duel.kr; part(duel.kr, duel.label); mods.push(duel.label + ': ' + (duel.kr > 0 ? '+' : '−') + Math.abs(duel.kr)); }
+        const total = k + (duel ? duel.kr : 0);
+        end('Пройдено', total, {rate: rate_(v.rate), note: text_(v.note, 300), charged: charged, gnusBonus: gnusBonus, delta: total - base, base: base, mods: parts.join(';')});
+        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + total + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: total};
       }
 
       if (action === 'drop') {
@@ -708,14 +808,19 @@ function act(token, action, id, v) {
         if (!(purga && !cherry)) { p.drop = num('drop') + 1; p.streak = 0; }
         p.ko = num('ko') + 1;
         if (cherry && !purga) p.kr = num('kr') - 50;
-        end('Дроп', 0);
+        end('Дроп', 0, {charged: 0, gnusBonus: 0, delta: cherry && !purga ? -50 : 0, mods: cherry && !purga ? '-50~Черешня' : ''});
         if (cherry && !purga) p.log += ', Черешня: −50 крон';
         if (purga && !cherry) p.log += ', Пурга: слот не потрачен';
       }
 
-      if (action === 'adj') p.kr = num('kr') + num_(v, 0);
+      if (action === 'adj') {
+        p.kr = num('kr') + num_(v, 0);
+        if (num_(v, 0)) logEvent_(p.id, p.name, 'Судья изменил кроны', '', '', num_(v, 0));
+      }
       if (action === 'give' && ['kz', 'ko', 'kg'].indexOf(v.col) >= 0) {
         p[v.col] = Math.max(0, num(v.col) + num_(v.n, 0));
+        const die = {kz: 'заряженные', ko: 'обычные', kg: 'гнусные'}[v.col];
+        logEvent_(p.id, p.name, 'Судья изменил броски', '', die + ': ' + (num_(v.n, 0) > 0 ? '+' : '') + num_(v.n, 0), 0);
       }
 
       if (action === 'use') {
@@ -767,7 +872,7 @@ function act(token, action, id, v) {
         const src = list.find(x => String(x.id) === props.getProperty('dop_' + p.id));
         if (!src) throw new Error('Копировать нечего');
         const name = String(v);
-        if (positives_(src, activeRows_(), allEffects).indexOf(name) < 0) throw new Error('У цели нет такого эффекта');
+        if (copyable(src, p).indexOf(name) < 0) throw new Error(owned(p).indexOf(name) >= 0 ? 'Этот эффект у вас уже есть' : 'У цели нет такого эффекта');
         fx.push(name);
         props.deleteProperty('dop_' + p.id);
         logEffect_(p.id, p.name, name, 'скопирован', 0, p.game, src.name);
@@ -777,7 +882,9 @@ function act(token, action, id, v) {
       if (action === 'grant') {
         const name = String(v);
         if (!allEffects.some(e => e.name === name)) throw new Error('Нет такого эффекта');
-        const r = give(p, name, null);
+        const redirected = effectByName(name).category === 'gnus' && has(p, 'Непреднамеренная гнусность') && recipients(p, null, name).length;
+        if (!redirected && !fits(p, name, null)) throw new Error('У ' + p.name + ' уже есть «' + name + '»');
+        const r = give(p, name, null, '');
         notice = {id: Date.now() + '_grant', kind: 'roll', title: 'Выдано: ' + r.target.name, text: r.text, effect: name, kr: r.kr};
       }
 
@@ -787,11 +894,18 @@ function act(token, action, id, v) {
         const t = v.type === 'g' ? list.find(x => x.id === v.target && x !== p) : p;
         if (!t) throw new Error('Выберите цель');
         if (v.type === 'g' && num_(t.got, 0) >= GNUS_LIMIT) throw new Error(t.name + ' уже получил ' + GNUS_LIMIT + ' гнусности за сутки');
+        // набор кубика собирается до траты броска: если выпасть нечему, бросок не сгорает
+        const discharged = v.type === 'o' && has(p, 'Разряженные кости');
+        const redirect = v.type === 'g' && has(t, 'Непреднамеренная гнусность');
+        const set = DICE[v.type].filter(e => !(discharged && effectByName(e.name).tone === 'pos') &&
+          (redirect && recipients(t, p, e.name).length ? true : fits(t, e.name, v.type === 'g' ? p : null)));
+        if (!set.length) throw new Error(v.type === 'g' ? t.name + ' уже получил всё, что может выпасть. Выберите другую цель' : 'У вас уже есть всё, что может выпасть на этом кубике');
         p[col] = num(col) - 1;
-        let set = DICE[v.type];
         let boon = false, trick = false;
         if (v.type === 'o') {
-          if (takeAway(p, 'Разряженные кости')) set = set.filter(e => effectByName(e.name).tone !== 'pos');
+          if (takeAway(p, 'Разряженные кости')) {
+            logEffect_(p.id, p.name, 'Разряженные кости', 'потрачен', 0, p.game || '', '');
+          }
           boon = takeAway(p, 'Лепреконский подгон');
           trick = takeAway(p, 'Лепреконский подсер');
         }
@@ -805,9 +919,32 @@ function act(token, action, id, v) {
           r = {target: p, text: e.name + ' заменён: ' + (swap > 0 ? '+' : '') + swap + ' крон', kr: swap};
           p.log = r.text;
         } else {
-          r = give(t, e.name, v.type === 'g' ? p : null);
+          r = give(t, e.name, v.type === 'g' ? p : null, v.type);
+          if (v.type === 'g') logEffect_(p.id, p.name, e.name, 'drop:g', 0, p.game || '', '');
           if (r.target !== p) p.log = 'Выпало ' + e.name + ' → ' + r.target.name;
           else p.log = 'Выпало ' + e.name;
+        }
+        if (v.type === 'o' && num('ko') === 0) {
+          const hist = rowsObj_(tab_('История эффектов', HISTORY));
+          let startAt = 0, made = 0;
+          hist.forEach(h => {
+            if (String(h['id']) !== String(p.id)) return;
+            const a = String(h['действие'] || '');
+            const d = h['когда'] instanceof Date ? h['когда'] : new Date(h['когда']);
+            const t = d.getTime();
+            if (!Number.isFinite(t)) return;
+            if (a === 'Игра начата' && String(h['игра'] || '') === String(p.game || '') && t > startAt) startAt = t;
+          });
+          hist.forEach(h => {
+            if (String(h['id']) !== String(p.id) || String(h['действие'] || '') !== 'drop:o') return;
+            const d = h['когда'] instanceof Date ? h['когда'] : new Date(h['когда']);
+            const t = d.getTime();
+            if (!Number.isFinite(t)) return;
+            if (!startAt || t >= startAt) made++;
+          });
+          if (!made) made = 1;
+          const next = num_(p.kz, 0) > 0 ? 'заряженные броски' : 'конец хода';
+          logEvent_(p.id, p.name, 'Обычные броски закончены', p.game || '', 'сделано ' + made + ' · дальше ' + next, 0);
         }
         notice = {id: Date.now() + '_' + r.target.id, kind: 'roll', title: r.target !== p ? 'Эффект для ' + r.target.name : 'Выпал эффект', text: r.text, effect: e.name, kr: r.kr, category: meta.category || ''};
       }

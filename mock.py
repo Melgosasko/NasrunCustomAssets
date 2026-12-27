@@ -1,11 +1,14 @@
 """Локальный предпросмотр: собирает index.html в корне проекта из Code/Player.html.
 
+Сервер не имитируется отдельным кодом: в страницу вставляется настоящий Code/Code.gs,
+а Google-таблица заменена объектом в памяти. Ходы и логи пишутся так же, как в игре.
+Данные сохраняются в браузере; сбросить: открыть index.html?reset
+
 Запуск: python mock.py  (или python watch.py для автопересборки)
 """
 import json
 import pathlib
 import re
-import time
 
 ROOT = pathlib.Path(__file__).resolve().parent
 RAW = 'https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/'
@@ -21,27 +24,9 @@ def read(name, default=None):
 
 
 src = read('Player.html')
-rules = read('RULES.md', '# Правила')
+rules = read('RULES.md', '')
 gs = read('Code.gs')
-
-
-def load_effects():
-    """Эффекты берутся из Code.gs, чтобы предпросмотр не расходился с игрой."""
-    block = gs[gs.index('const EFFECTS = ['):gs.index('const RENAMED')]
-    out = []
-    for line in block.splitlines():
-        if not line.strip().startswith('{name:'):
-            continue
-        d = dict(re.findall(r"(\w+):'([^']*)'", line))
-        imm = re.search(r'immediate:(-?\d+)', line)
-        marks = d['marks'].split(',')
-        out.append({'name': d['name'], 'icon': d['icon'], 'text': d['text'], 'details': d['details'],
-                    'img': '', 'anim': '', 'category': d['type'], 'marks': marks, 'tone': marks[0],
-                    'bad': marks[0] == 'neg', 'immediate': int(imm.group(1)) if imm else 0})
-    return out
-
-
-effects = load_effects()
+server_names = [n for n in re.findall(r'^function (\w+)\s*\(', gs, re.M) if not n.endswith('_')]
 
 names = ['MELHARUCOS', 'LASQA', 'KARMIKKOALA', 'PRADEN', 'MADDYSON', 'DUNDUK', 'ARROWWOODS',
          'CHARMU_GAMES', 'DAWGONOSIK', 'ALINARINRIN', 'NENORMOVA', 'GLADVALAKAS', 'VIKTORZU',
@@ -101,63 +86,137 @@ history = [
     {'when': '2026-12-24T18:14:00.000Z', 'id': 'p2', 'player': 'LASQA', 'effect': 'Заказ на чудовище', 'action': 'начислено автоматически', 'kr': 20, 'game': 'Cyberpunk 2077', 'target': ''},
     {'when': '2026-12-24T19:02:00.000Z', 'id': 'p4', 'player': 'PRADEN', 'effect': 'Коровья лепёха', 'action': 'начислено автоматически', 'kr': -15, 'game': '', 'target': ''}]
 
-state = {
-    'players': players, 'effects': effects, 'runs': runs, 'history': history, 'now': 0,
-    'gnusResetAt': int((time.time() // 86400 + 1) * 86400 + time.timezone) * 1000, 'duels': [],
-    'admin': True, 'me': 'p2', 'skins': [],
-    'art': {'bg': '', 'logo': '', 'on': '', 'off': ''},
-    'config': {'pointauc': 'https://pointauc.com', 'poolCount': 214,
-               'poolInfo': 'Пул сезона: 214 игр, от 2 до 80 часов HLTB',
-               'musicUrl': '', 'ambientUrl': '', 'clickUrl': '',
-               'musicVolume': 0.2, 'ambientVolume': 0.35, 'uiVolume': 0.5},
-    'adminSettings': {'pool': 'The Witcher 3 | 51.5\nHades II | 22', 'pointauc': 'https://pointauc.com',
-                      'poolInfo': 'Пул сезона: 214 игр', 'musicUrl': '', 'ambientUrl': '', 'clickUrl': '',
-                      'musicVolume': 0.2, 'ambientVolume': 0.35, 'uiVolume': 0.5},
-    'rules': rules,
-    'eventPaused': False,
-    'base': 'https://script.google.com/macros/s/demo/exec'
-}
+
+seed = {'players': players, 'runs': runs, 'history': history}
 
 MOCK = """<script>
-window.__MOCK = __STATE__;
 (function () {
-  var ST = window.__MOCK;
-  function deep() { ST.now = Date.now(); return JSON.parse(JSON.stringify(ST)); }
-  function P(id) { return ST.players.filter(function (x) { return String(x.id) === String(id); })[0]; }
-  function trap(fn) {
+  var SEED = __SEED__, RULES = __RULES__, KEY = 'nasrun-mock-v2';
+  var sheets = {}, props = {KEY: 'admin'};
+
+  function sheet(data) {
     return {
-      withSuccessHandler: function (ok) {
-        return {
-          withFailureHandler: function (bad) {
-            return {
-              getState: function () { var o = deep(); setTimeout(function () { ok(o); }, 60); },
-              act: function (t, action, id, v) { setTimeout(function () { ok(fn(action, id, v)); }, 900); /* задержка как у настоящего сервера */ }
-            };
-          }
-        };
-      }
+      data: data,
+      getDataRange: function () { return {getValues: function () {
+        var w = data.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
+        return data.map(function (r) { var o = []; for (var i = 0; i < w; i++) o.push(r[i] === undefined ? '' : r[i]); return o; });
+      }}; },
+      getRange: function (r, c) { return {
+        setValues: function (v) { v.forEach(function (row, i) { data[r - 1 + i] = data[r - 1 + i] || []; row.forEach(function (x, j) { data[r - 1 + i][c - 1 + j] = x; }); }); },
+        setValue: function (x) { data[r - 1] = data[r - 1] || []; data[r - 1][c - 1] = x; }
+      }; },
+      getLastColumn: function () { return data.length ? data[0].length : 0; },
+      getLastRow: function () { return data.length; },
+      appendRow: function (row) { data.push(row.slice()); },
+      clearContents: function () { data.length = 0; },
+      deleteRow: function (n) { data.splice(n - 1, 1); }
     };
   }
-  function act(action, id, v) {
-    var out = deep();
-    var p;
-    if (action === 'timer') { p = P(id); if (p) { if (p.start) { p.acc = Number(p.acc) + (Date.now() - Number(p.start)) / 1000; p.start = 0; } else { p.start = Date.now(); } } }
-    if (action === 'finish') { p = P(id); if (p) { p.done = Number(p.done) + 1; p.kr = Number(p.kr) + 150; p.game = ''; p.start = 0; p.acc = 0; p.log = 'Пройдено, +150 крон'; } out.notice = {id: '1', kind: 'use', title: 'Забег закрыт', text: 'Игра зачтена', effect: 'Гром', kr: 150, category: 'positive'}; }
-    if (action === 'drop') { p = P(id); if (p) { p.drop = Number(p.drop) + 1; p.game = ''; p.start = 0; p.acc = 0; p.log = 'Дроп'; } }
-    if (action === 'game') { p = P(id); if (p) { p.game = v.game; p.par = Number(v.par) || 0; p.nav = v.nav; p.release = v.release; p.cover = v.cover || ''; p.log = ''; } }
-    p = P(id);
-    function note(title, text, effect, kr) { out.notice = {id: String(Date.now()), kind: 'roll', title: title, text: text, effect: effect, kr: kr || 0}; }
-    if (p && action === 'roll') { var col = {c: 'kz', o: 'ko', g: 'kg'}[v.type]; p[col] = Math.max(0, Number(p[col]) - 1); var t = v.type === 'g' ? P(v.target) : p; t.fx.push('Гром'); note('Выпал эффект', 'Гром добавлен в инвентарь', 'Гром'); }
-    if (p && action === 'use') { var i = typeof v === 'object' ? v.idx : v; var n = p.fx.splice(i, 1)[0]; p.active.push(n); note('Эффект активирован', n, n); }
-    if (p && action === 'grant') { p.fx.push(v); note('Выдано: ' + p.name, v, v); }
-    if (p && action === 'give') { p[v.col] = Math.max(0, Number(p[v.col]) + Number(v.n)); }
-    if (p && action === 'adj') { p.kr = Number(p.kr) + Number(v); }
-    out = Object.assign(deep(), {notice: out.notice});
-    return out;
+  var SpreadsheetApp = {getActiveSpreadsheet: function () { return {
+    getSheetByName: function (n) { return sheets[n] || null; },
+    insertSheet: function (n) { return sheets[n] = sheet([]); }
+  }; }};
+  var PropertiesService = {getScriptProperties: function () { return {
+    getProperty: function (k) { return props[k] === undefined ? null : props[k]; },
+    setProperty: function (k, v) { props[k] = v; },
+    deleteProperty: function (k) { delete props[k]; }
+  }; }};
+  var cache = {};
+  var CacheService = {getScriptCache: function () { return {put: function (k, v) { cache[k] = v; }, get: function (k) { return cache[k] || null; }}; }};
+  var LockService = {getScriptLock: function () { return {waitLock: function () {}, releaseLock: function () {}}; }};
+  var Session = {getScriptTimeZone: function () { return 'local'; }};
+  var Utilities = {
+    getUuid: function () { return Math.random().toString(16).slice(2, 10) + '-' + Math.random().toString(16).slice(2, 10) + '0000'; },
+    formatDate: function (d, tz, f) {
+      function z(n) { return (n < 10 ? '0' : '') + n; }
+      return f.replace('yyyy', d.getFullYear()).replace('MM', z(d.getMonth() + 1)).replace('dd', z(d.getDate()))
+        .replace('HH', z(d.getHours())).replace('mm', z(d.getMinutes())).replace('ss', z(d.getSeconds()));
+    }
+  };
+  var Logger = {log: function () {}}, DriveApp = {}, HtmlService = {}, ScriptApp = {};
+
+  var server = (function () {
+/*__CODE__*/
+    return {HEAD: HEAD, fn: {__EXPORTS__}};
+  })();
+
+  function save() {
+    var raw = {};
+    Object.keys(sheets).forEach(function (n) {
+      raw[n] = sheets[n].data.map(function (r) { return r.map(function (x) { return x instanceof Date ? {d: x.getTime()} : x; }); });
+    });
+    try { localStorage.setItem(KEY, JSON.stringify({sheets: raw, props: props})); } catch (e) {}
   }
-  window.google = {script: {run: trap(act)}};
+  function load() {
+    try {
+      if (/[?&]reset/.test(location.search)) { localStorage.removeItem(KEY); return false; }
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (!s) return false;
+      Object.keys(s.sheets).forEach(function (n) {
+        sheets[n] = sheet(s.sheets[n].map(function (r) { return r.map(function (x) { return x && typeof x === 'object' ? new Date(x.d) : x; }); }));
+      });
+      props = s.props;
+      return true;
+    } catch (e) { return false; }
+  }
+  function seed() {
+    server.fn.getState('admin');              /* создаёт листы */
+    var games = sheets['Игры'];
+    function add(name, row) { if (sheets[name]) sheets[name].appendRow(row); }
+    SEED.players.forEach(function (p) {
+      add('Игроки', server.HEAD.map(function (h) {
+        var v = p[h];
+        if (h === 'fx') return [].concat(v || []).join(';');
+        if (h === 'gotDay') return 'd' + Utilities.formatDate(new Date(), '', 'yyyyMMdd');
+        return v === undefined || v === null || typeof v === 'object' ? '' : v;
+      }));
+      (p.active || []).forEach(function (n) { add('Активные эффекты', [p.id, p.name, n, new Date(), p.game || '', '']); });
+    });
+    SEED.history.slice().reverse().forEach(function (h) {
+      add('История эффектов', [new Date(h.when), h.id, h.player, h.effect, h.action, h.kr, h.game, h.target]);
+    });
+    SEED.runs.slice().reverse().forEach(function (r) {
+      add('Забеги', [new Date(r.when), r.id, '', r.game, r.secs, r.par, r.kr, r.rate, r.note, r.cover, r.res, r.fx, r.release]);
+    });
+    save();
+  }
+  if (!load()) seed();
+
+  function runner(ok, bad) {
+    var api = {
+      withSuccessHandler: function (f) { return runner(f, bad); },
+      withFailureHandler: function (f) { return runner(ok, f); }
+    };
+    Object.keys(server.fn).forEach(function (name) {
+      api[name] = function () {
+        var args = arguments;
+        setTimeout(function () {
+          var res;
+          try {
+            res = server.fn[name].apply(null, args);
+            save();
+            if (res && RULES) res.rules = RULES;
+            res = res === undefined ? res : JSON.parse(JSON.stringify(res));
+          } catch (e) { console.warn('Code.gs:', e); if (bad) bad(e); return; }
+          if (ok) ok(res);
+        }, name === 'getState' ? 60 : 600);    /* задержка как у настоящего сервера */
+      };
+    });
+    return api;
+  }
+  window.google = {script: {get run() { return runner(); }}};
 })();
 </script>"""
+
+exports = ', '.join('%s: %s' % (n, n) for n in server_names)
+
+
+def js_json(value):
+    return json.dumps(value, ensure_ascii=False).replace('</', '<\\\\/')
+
+
+mock = (MOCK.replace('__SEED__', js_json(seed)).replace('__RULES__', js_json(rules))
+        .replace('__EXPORTS__', exports).replace('/*__CODE__*/', gs.replace('</script', '<\\\\/script')))
 
 html = src.replace('<?= token ?>', 'admin').replace('<?= base ?>', 'https://script.google.com/macros/s/demo/exec')
 
@@ -167,7 +226,7 @@ if (ROOT / 'Textures').is_dir():
     html = re.sub(re.escape(RAW) + r'Textures/(?!mark-)', 'Textures/', html)
 if '<!--mock-->' not in html:
     raise SystemExit('В Player.html нет метки <!--mock-->')
-html = html.replace('<!--mock-->', MOCK.replace('__STATE__', json.dumps(state, ensure_ascii=False).replace('</', '<\\/')))
+html = html.replace('<!--mock-->', mock)
 
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 print('ok: index.html', len(html))

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.cdnfonts.com/css/bright-circle" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@300;400;500;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@300;400;500;600;700;800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Crons';src:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Fonts/Crons.woff2') format('woff2');font-display:swap}
 @font-face{
@@ -197,9 +197,9 @@ img{display:block;border:0}
 
 .head{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(12*var(--k));flex:none}
 .who{display:flex;align-items:flex-start;gap:calc(22*var(--k));min-width:0}
-.pname{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-stretch:condensed;font-size:calc(50*var(--k));line-height:0.94;letter-spacing:calc(-1.5*var(--k));text-transform:uppercase;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#241b10}
-button.pname{font-family:'Roboto Condensed',sans-serif;font-weight:700}
-button.pname:hover{color:#5b4322}
+.pname{font:800 calc(48*var(--k))/calc(68*var(--k)) var(--f-d);letter-spacing:calc(-2.4*var(--k));text-transform:uppercase;margin:0 calc(-.1em) 0 0;padding-right:.1em;max-width:100%;min-width:0;position:static;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(2*var(--k)) #00000080)}
+button.pname{font-family:var(--f-d);font-weight:800;color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text}
+button.pname:hover{filter:drop-shadow(0 calc(2*var(--k)) #00000080) brightness(1.18)}
 .dice{display:flex;align-items:flex-end;gap:calc(9*var(--k));padding-top:calc(2*var(--k))}
 .die{display:flex;flex-direction:column-reverse;align-items:center;gap:calc(1*var(--k));cursor:default}
 .die i{width:calc(34*var(--k));height:calc(34*var(--k));background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 calc(2*var(--k)) calc(3*var(--k)) #0004)}
@@ -382,7 +382,7 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .fxHeadL .fxCat i:after{inset:calc(3.2*var(--k))}
 .fxHead,.fxText,.fxFoot{position:relative;z-index:4}
 .fxTitle{font:600 calc(40*var(--k))/0.98 var(--f-d);letter-spacing:calc(-.4*var(--k));text-transform:uppercase;margin:0;color:#241b10;max-width:calc(620*var(--k))}
-.fxText{flex:1;min-height:0;overflow-y:auto;font:400 calc(17.5*var(--k))/1.5 var(--f-t);color:#2b2318;margin-top:calc(18*var(--k));padding-right:calc(8*var(--k))}
+.fxText{flex:1;min-height:0;overflow-y:auto;font:400 calc(19*var(--k))/1.5 var(--f-d);letter-spacing:calc(-.2*var(--k));color:#2b2318;margin-top:calc(18*var(--k));padding-right:calc(8*var(--k))}
 .fxText p{margin:0 0 calc(9*var(--k))}
 .fxText .lead{font-weight:700}
 .fxFoot{display:flex;align-items:center;justify-content:space-between;gap:calc(18*var(--k));flex:none;margin-top:calc(12*var(--k))}
@@ -460,23 +460,26 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .runKr b.zero{color:var(--ink3)}
 .empty{font:400 calc(17*var(--k))/1.4 var(--f-t);color:#7d6c53;padding:calc(16*var(--k)) calc(2*var(--k))}
 .turn{border-bottom:calc(1*var(--k)) solid #3b2f2226}
-.turnHead{width:100%;display:flex;align-items:center;gap:calc(12*var(--k));padding:calc(11*var(--k)) calc(6*var(--k));text-align:left;font:600 calc(19*var(--k))/1.2 var(--f-d);letter-spacing:calc(.3*var(--k));color:#241b10}
-.turnHead:hover{background:#2b23180a}
+.turnHead{width:100%;display:flex;align-items:center;gap:calc(12*var(--k));padding:calc(11*var(--k)) calc(6*var(--k));text-align:left;font:600 calc(20*var(--k))/1.2 var(--f-d);letter-spacing:calc(-.3*var(--k));color:#241b10;text-transform:none}
+button.turnHead:hover{background:#2b23180a}
+.turn.current>.turnHead{font:800 calc(32*var(--k))/1.1 var(--f-d);letter-spacing:calc(-1*var(--k));padding-bottom:calc(6*var(--k));cursor:default}
 .turnGame{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .turnTime{font:400 calc(15*var(--k))/1 var(--f-t);color:#5d4c36;white-space:nowrap;font-variant-numeric:tabular-nums}
 .turnArrow{width:calc(22*var(--k));height:calc(22*var(--k));flex:none;background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/effects-arrow-right.webp') center/contain no-repeat;transition:transform .16s}
 .turn.open .turnArrow{transform:rotate(90deg)}
 .turnBody{display:none;padding:0 0 calc(10*var(--k)) calc(16*var(--k))}
 .turn.open .turnBody{display:block}
-.turnLine{display:grid;grid-template-columns:calc(118*var(--k)) 1fr;gap:calc(14*var(--k));padding:calc(6*var(--k)) calc(6*var(--k)) calc(6*var(--k)) 0;border-top:calc(1*var(--k)) solid #3b2f2214;font:400 calc(15.5*var(--k))/1.3 var(--f-t);color:#2b2318}
-.turnLine time{color:#5d4c36;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums}
+.turnLine{display:grid;grid-template-columns:calc(34*var(--k)) calc(126*var(--k)) 1fr;gap:calc(8*var(--k));padding:calc(5*var(--k)) calc(6*var(--k)) calc(5*var(--k)) 0;border-top:calc(1*var(--k)) solid #3b2f2214;font:400 calc(15.5*var(--k))/1.3 var(--f-d);color:#2b2318}
+.turnLine time{color:#5d4c36;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.turnLine .turnNo{color:#5d4c36;opacity:.8;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* ── правила / статистика ── */
 .md{
   flex:1;
   overflow-y:auto;
   padding:calc(2*var(--k)) calc(14*var(--k)) calc(22*var(--k)) calc(14*var(--k));
-  font:400 calc(21*var(--k))/1.65 var(--f-t);
+  font:400 calc(21*var(--k))/1.55 var(--f-d);
+  letter-spacing:calc(-.3*var(--k));
   color:#000000;
   background:linear-gradient(180deg,#0000 0%,#00000008 100%);
 }
@@ -517,6 +520,9 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 }
 
 .md p{margin:0 0 calc(11*var(--k))}
+.md p{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(2*var(--k)) #00000080);padding-right:.1em;margin-right:-.1em}
+.md p b,.md p strong,.md p i,.md p em,.md p a,.md p code{color:inherit}
+.fxTitle,.fxText,.fxText p{text-shadow:none;filter:none}
 .md b,.md strong{color:#1a140d;font-weight:700}
 .md i,.md em{color:#4a3b2a}
 .md a{color:#6a4a1e;text-decoration:underline}
@@ -780,6 +786,22 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 #stage.waiting,#stage.waiting [data-do]{cursor:progress}
 @keyframes spinDia{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
 
+/* ── обложки: пропорции бокс-арта HowLongToBeat и рамка ── */
+.pcCover,.runCover,.gPrev{border:calc(3*var(--k)) solid #2b2318;border-radius:calc(5*var(--k));box-shadow:0 calc(3*var(--k)) calc(7*var(--k)) #0005;clip-path:none}
+.pcCover{width:calc(142*var(--k));height:calc(202*var(--k))}
+.runCover{width:calc(100*var(--k));height:calc(142*var(--k))}
+.runCover.none{background:#2b231833;opacity:1}
+.gPrev{width:calc(232*var(--k));height:calc(330*var(--k))}
+.run{grid-template-columns:calc(100*var(--k)) 1fr auto}
+.pcNav small{font-weight:400;color:var(--ink2)}
+.runMain .pcNav{margin:calc(3*var(--k)) 0}
+.runSum{font:400 calc(16*var(--k))/1.5 var(--f-d);color:var(--ink2);text-transform:none;letter-spacing:0}
+.runSum em{font-style:normal;font-weight:700;color:#241b10}
+.runSum .q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:calc(19*var(--k));height:calc(19*var(--k));margin-left:calc(7*var(--k));border:calc(1.6*var(--k)) solid #2b2318;border-radius:50%;font:700 calc(12*var(--k))/1 var(--f-d);color:#241b10;cursor:help}
+.runSum .tip .tipB.modTip{left:auto;right:calc(-6*var(--k));transform:none;text-align:left}
+.modTip>span{display:table}
+.modTip>i{display:block;height:1px;margin:calc(11*var(--k)) 0;background:#fff3}
+
 /* ── письмо итогов ── */
 #letter{position:absolute;left:calc(var(--bx) + 1486*var(--k));top:calc(var(--by) + 300*var(--k));width:calc(168*var(--k));z-index:25;padding:0;transform:rotate(-1.2deg);transition:transform .2s}
 #letter:hover{transform:rotate(-.2deg) translateY(calc(-3*var(--k)))}
@@ -899,6 +921,61 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 #boot{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#111a1f;color:#cfc8ba;
   font:500 calc(20*var(--k))/1 var(--f-d);letter-spacing:calc(3*var(--k));text-transform:uppercase;text-align:center;transition:opacity .4s;padding:40px}
 #boot.hide{opacity:0;pointer-events:none}
+
+/* ── снег ── */
+.snowfall {
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 5s ease-in-out;
+  position:absolute;
+  inset:0;
+  overflow:hidden
+}
+#snow{z-index:60}
+.snowfall.is-shown {
+  opacity:1
+}
+.snowfall__flake {
+  width:var(--size);
+  height:calc(var(--size) * var(--aspect));
+  will-change:transform;
+  animation:linear infinite snow-fall;
+  position:absolute;
+  top:0
+}
+.snowfall__sway {
+  border-radius:var(--shape);
+  opacity:var(--alpha);
+  filter:blur(var(--blur));
+  background:#fff;
+  animation:ease-in-out infinite alternate snow-sway;
+  position:absolute;
+  inset:0;
+  box-shadow:0 0 2px #ffffff40
+}
+.snowfall.is-paused .snowfall__flake,
+.snowfall.is-paused .snowfall__sway {
+  animation-play-state:paused
+}
+@keyframes snow-fall {
+  0% {
+    transform:translateY(-12px)
+  }
+  to {
+    transform:translate3d(var(--drift), calc(100vh + 12px), 0)
+  }
+}
+@keyframes snow-sway {
+  0% {
+    transform:translateX(calc(var(--sway) * -1)) rotate(var(--tilt)) scaleX(1)
+  }
+  50% {
+    transform:translateX(0) rotate(calc(var(--tilt) + var(--spin) / 2)) scaleX(var(--flip))
+  }
+  to {
+    transform:translateX(var(--sway)) rotate(calc(var(--tilt) + var(--spin))) scaleX(1)
+  }
+}
 </style>
 </head>
 <body>
@@ -928,6 +1005,7 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
   <div id="busy" role="status" aria-live="polite"><i></i><span></span></div>
   <div id="boot">NASRUN 2027</div>
 </div>
+<div class="snowfall" id="snow" aria-hidden="true"></div>
 <!--mock-->
 
 <script>
@@ -1522,6 +1600,7 @@ function gameHtml(p, own, dop) {
     '<div class="pcInfo"><div class="pcTitle">' + esc(p.game) + '</div>' +
     '<div class="pcHltb">HLTB - ' + hours(p.par) + (p.release ? ', релиз ' + esc(p.release) : '') + '</div>' +
     '<div class="gtime pcTimer' + (p.start ? '' : ' paused') + '">' + hms(secsOf(p)) + '<em>' + (p.start ? 'таймер' : 'пауза') + '</em></div>' +
+    winnerHtml(p.game) +
     (p.nav ? '<div class="pcNav">' + HELM + '<span>Штурман:<br>' + esc(p.nav) + '</span></div>' : '') +
     '</div>' +
     '<div class="pcCrowns">' + crownsHtml(p) + '</div>' +
@@ -1620,6 +1699,33 @@ function fxHtml(p) {
     '</div></div></div>' + shelfHtml(p);
 }
 
+/* победитель турнира: лучшее время среди прошедших эту игру */
+var HELMET = '<svg viewBox="0 0 32 32" fill="#241b10"><path d="M16 2C8 2 4 8 4 15v13l7 2v-9l-3-2v-5l8 2 8-2v5l-3 2v9l7-2V15C28 8 24 2 16 2z"/></svg>';
+function winnerHtml(game) {
+  var best = null, who = {}, g = String(game || '').trim().toLowerCase();
+  (S.runs || []).forEach(function (r) {
+    if (r.res !== 'Пройдено' || !num(r.secs) || String(r.game || '').trim().toLowerCase() !== g) return;
+    who[r.id] = 1;
+    if (!best || num(r.secs) < num(best.secs)) best = r;
+  });
+  var p = best && player(best.id);
+  if (!p) return '';
+  return '<div class="pcNav">' + HELMET + '<span>' + (Object.keys(who).length > 1 ? 'Победитель турнира:' : 'Лучшее время:') +
+    '<br>' + esc(p.name) + ' <small>[' + hms(best.secs) + ']</small></span></div>';
+}
+function signNum(n) { return (n < 0 ? '−' : '+') + Math.abs(n); }
+function runKrHtml(r) {
+  var kr = num(r.kr);
+  var base = r.base === '' || r.base === undefined ? kr - num(r.delta) : num(r.base);
+  var diff = kr - base;
+  var mods = (r.mods && r.mods.length) ? r.mods : (diff ? [{kr: diff, name: 'Эффекты'}] : []);
+  var tip = mods.length ? '<span class="tip q" tabindex="0">?<span class="tipB dn modTip"><span class="tt">Модификаторы: эффекты и турнир</span><i></i>' +
+    mods.map(function (m) { return '<span class="tt">' + signNum(num(m.kr)) + ' ' + esc(m.name) + '</span>'; }).join('') + '</span></span>' : '';
+  return '<div class="runKr">кроны за игру<b class="' + (kr > 0 ? '' : 'zero') + '">' + (kr ? signNum(kr) : 0) + '</b>' +
+    '<div class="runSum"><em>' + signNum(base) + '</em> базово</div>' +
+    '<div class="runSum"><em>' + signNum(diff) + '</em> модификатор(ы)' + tip + '</div></div>';
+}
+
 function runHtml(r) {
   var kr = num(r.kr);
   var done = r.res === 'Пройдено';
@@ -1632,10 +1738,11 @@ function runHtml(r) {
         (done && r.rate ? '<span class="runRate">' + String(r.rate).replace('.', ',') + '/10</span>' : '') +
         '<span class="runDone">' + esc(r.res || '') + '</span>' +
       '</div>' +
+      (done ? winnerHtml(r.game) : '') +
       (r.release ? '<div class="runRel">Релиз: <b>' + esc(r.release) + '</b></div>' : '') +
       (r.note ? '<div class="runNote">' + esc(r.note) + '</div>' : '') +
     '</div>' +
-    '<div class="runKr">кроны за игру<b class="' + (kr > 0 ? '' : 'zero') + '">' + (kr > 0 ? '+' : '') + kr + '</b></div>' +
+    runKrHtml(r) +
   '</div>';
 }
 
@@ -1649,112 +1756,222 @@ function turnKey(p, t, i) {
   return String(p.id) + ':' + String(t.startAt || '') + ':' + String(t.game || '') + ':' + i;
 }
 function isStartEvent(e) { return /^Игра начата/i.test(e.action || ''); }
-function turnLineHtml(e) {
-  var stamp = stampShort(e.at);
-  var txt = '';
-  if (isStartEvent(e)) {
-    txt = 'Игра «' + (e.game || 'без названия') + '» начата';
-  } else if (e.run) {
-    var r = e.run, kr = num(r.kr);
-    if (r.res === 'Пройдено') {
-      txt = 'Игра «' + (r.game || 'без названия') + '» пройдена';
-      var parts = [];
-      if (r.rate) parts.push('оценка ' + String(r.rate).replace('.', ',') + '/10');
-      if (kr) parts.push((kr > 0 ? '+' : '') + kr + ' крон');
-      if (num(r.secs)) parts.push('за ' + hms(r.secs));
-      if (parts.length) txt += ' · ' + parts.join(' · ');
-    } else {
-      txt = 'Игра «' + (r.game || 'без названия') + '» ' + (r.res === 'Дроп' ? 'дропнута' : 'завершена');
-    }
-  } else if (/^Таймер/i.test(e.action || '')) {
-    txt = e.action || 'Таймер';
-    if (/остановлен/i.test(txt) && num(e.target)) txt += ' · на ' + hms(num(e.target));
-  } else if (e.effect) {
-    txt = 'Эффект «' + e.effect + '» ' + (e.action || '');
-    if (num(e.kr)) txt += ' · ' + (num(e.kr) > 0 ? '+' : '') + num(e.kr) + ' крон';
-    if (e.target) txt += ' · ' + e.target;
-  } else {
-    txt = e.action || 'Событие';
-    if (e.game) txt += ' · ' + e.game;
-    if (num(e.kr)) txt += ' · ' + (num(e.kr) > 0 ? '+' : '') + num(e.kr) + ' крон';
-    if (e.target) txt += ' · ' + e.target;
+function plural(n, forms) {
+  n = Math.abs(num(n));
+  var n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return forms[0];
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+  return forms[2];
+}
+function krWord(n) { return plural(n, ['крона', 'кроны', 'крон']); }
+function signedKr(n) {
+  n = num(n);
+  if (!n) return '';
+  return (n > 0 ? '+' : '−') + Math.abs(n) + ' ' + krWord(n);
+}
+function runText(r) {
+  var g = r.game || 'без названия', kr = num(r.kr);
+  if (r.res === 'Пройдено') {
+    var s = 'Игра «' + g + '» пройдена', p = [];
+    if (r.rate) p.push('оценка ' + String(r.rate).replace('.', ',') + '/10');
+    if (kr) p.push(signedKr(kr));
+    if (num(r.secs)) p.push('за ' + hms(r.secs));
+    if (num(r.delta)) p.push(signedKr(r.delta) + ' от модификаторов');
+    if (r.streak !== undefined && r.streak !== null && r.streak !== '') p.push('серия без дропов: ' + num(r.streak));
+    if (r.charged !== undefined && r.charged !== null && r.charged !== '') p.push('заряженных бросков: ' + num(r.charged));
+    if (num(r.gnusBonus)) p.push('гнусный бросок за серию игр');
+    if (p.length) s += ' · ' + p.join(' · ');
+    return s;
   }
-  return '<div class="turnLine"><time>' + esc(stamp) + '</time><span>' + esc(txt) + '</span></div>';
+  var s2 = 'Игра «' + g + '» ' + (r.res === 'Дроп' ? 'дропнута' : 'завершена');
+  if (r.rate) s2 += ' · оценка ' + String(r.rate).replace('.', ',') + '/10';
+  if (num(r.secs)) s2 += ' · за ' + hms(r.secs);
+  if (num(r.delta)) s2 += ' · ' + signedKr(r.delta) + ' от модификаторов';
+  return s2;
+}
+function lineText(e) {
+  var a = String(e.action || ''), n = e.effect || '', t = e.target || '';
+  if (e.run) return runText(e.run);
+  if (isStartEvent(e)) return 'Игра «' + (e.game || 'без названия') + '» начата';
+  if (/^drop:/.test(a)) {
+    var kind = {o: 'обычный бросок', c: 'заряженный бросок', g: 'гнусный бросок'}[a.split(':')[1]] || 'бросок';
+    if (a === 'drop:g' && t) return 'Получен эффект «' + n + '» · от ' + t + ' · ' + kind;
+    return 'Выпал эффект «' + n + '» · ' + kind;
+  }
+  if (a === 'выпал') return 'Выпал эффект «' + n + '»' + (t ? ' · от ' + t : '');
+  if (a === 'начислено автоматически' || a === 'использован') {
+    return 'Принят эффект «' + n + '»' + (num(e.kr) ? ' · ' + signedKr(e.kr) : '');
+  }
+  if (a === 'принят') {
+    var acc = 'Принят эффект «' + n + '»';
+    if (num(e.kr)) acc += ' · ' + signedKr(e.kr);
+    if (t) acc += ' · Цель: ' + t;
+    return acc;
+  }
+  if (a === 'применён') {
+    var app = 'Принят эффект «' + n + '»';
+    if (num(e.kr)) app += ' · ' + signedKr(e.kr);
+    if (t) app += ' · Цель: ' + t;
+    return app;
+  }
+  if (a === 'получен') return 'Получен эффект «' + n + '»' + (t ? ' · от ' + t : '');
+  if (a === 'активирован') return 'Эффект «' + n + '» активирован' + (t ? ' · ' + t : '');
+  if (a === 'сжёг') return 'Эффект «' + t + '» снят эффектом «' + n + '»';
+  if (a === 'снят') return 'Эффект «' + n + '» снят эффектом «' + t + '»';
+  if (a === 'скопирован') return 'Скопирован эффект «' + n + '»' + (t ? ' · у ' + t : '');
+  if (a === 'заменён судейскими костями') return 'Выпал эффект «' + n + '» · заменён судейскими костями' + (num(e.kr) ? ' · ' + signedKr(e.kr) : '');
+  if (/^потрачен/.test(a)) return 'Эффект «' + n + '» потрачен на бросок';
+  if (a === 'Эффект закончился' || a === 'закончился') return 'Эффект «' + (t || n) + '» закончился вместе с игрой или фильмом';
+  if (/^Таймер запущен/i.test(a)) return 'Таймер запущен игроком';
+  if (/^Таймер остановлен/i.test(a)) return 'Таймер остановлен ' + (t === 'bot' ? 'чат-ботом' : 'игроком') + (num(t) ? ' · на ' + hms(num(t)) : '');
+  if (/^Обычные броски закончены/i.test(a)) return 'Обычные броски закончены' + (t ? ': ' + t : '');
+  var txt = a || 'Событие';
+  if (e.game) txt += ' · ' + e.game;
+  if (num(e.kr)) txt += ' · ' + signedKr(e.kr);
+  if (t) txt += ' · ' + t;
+  return txt;
+}
+function turnLineHtml(e, no) {
+  return '<div class="turnLine"><span class="turnNo">' + no + '.</span><time>' + esc(stampShort(e.at)) + '</time><span>' + esc(lineText(e)) + '</span></div>';
 }
 function buildTurns(p) {
-  var runs = (S.runs || []).filter(function (r) { return String(r.id) === String(p.id); });
-  var hist = (S.history || []).filter(function (h) { return String(h.id) === String(p.id); });
-  var events = [];
-  hist.forEach(function (h) {
-    var at = h.when ? new Date(h.when).getTime() : 0;
-    if (!isFinite(at) || !at) return;
-    events.push({at: at, action: h.action || '', effect: h.effect || '', game: h.game || '', kr: num(h.kr), target: h.target || ''});
+  var pid = String(p.id);
+  var runs = (S.runs || []).filter(function (r) { return String(r.id) === pid && r.when; });
+  var hist = (S.history || []).filter(function (h) { return String(h.id) === pid && h.when; });
+
+  // история приходит от новых к старым, поэтому ord растёт вместе с порядком записи
+  var total = hist.length;
+  var raw = [];
+  hist.forEach(function (h, i) {
+    var at = new Date(h.when).getTime();
+    if (!isFinite(at)) return;
+    raw.push({
+      at: at, ord: total - i, action: String(h.action || ''), effect: h.effect || '',
+      game: h.game || '', kr: num(h.kr), target: h.target || ''
+    });
   });
-  var starts = events.filter(isStartEvent);
-  var used = {};
-  runs = runs.slice().sort(function (a, b) {
-    return new Date(a.when || 0).getTime() - new Date(b.when || 0).getTime();
+  raw.sort(function (a, b) { return (a.at - b.at) || (a.ord - b.ord); });
+
+  // забеги привязываются к своим «Игра начата»
+  runs = runs.slice().sort(function (a, b) { return new Date(a.when).getTime() - new Date(b.when).getTime(); });
+  /* когда записи о начале нет, ход открывается первым действием в этой игре после прошлого забега,
+     а не временем таймера: оно сдвигается при каждом запуске */
+  var lastEnd = -Infinity;
+  function firstAt(game, after, fallback) {
+    var g = normGame(game);
+    for (var i = 0; i < raw.length; i++) {
+      if (raw[i].at > after && normGame(raw[i].game) === g) return Math.min(raw[i].at, fallback);
+    }
+    return fallback;
+  }
+  var starts = [];
+  raw.forEach(function (e) {
+    if (isStartEvent(e)) starts.push({at: e.at, ord: e.ord, game: e.game || '', action: 'Игра начата', synthetic: false});
   });
   runs.forEach(function (r) {
-    var end = r.when ? new Date(r.when).getTime() : 0;
-    if (!isFinite(end) || !end) return;
-    var g = String(r.game || '').trim().toLowerCase();
-    var startAt = 0;
+    var end = new Date(r.when).getTime();
+    if (!isFinite(end)) return;
+    var g = normGame(r.game), st = null;
     for (var i = starts.length - 1; i >= 0; i--) {
       var s = starts[i];
-      if (used[i]) continue;
-      if (s.at > end) continue;
-      if (String(s.game || '').trim().toLowerCase() !== g) continue;
-      startAt = s.at; used[i] = true; break;
+      if (s.used || s.at > end) continue;
+      if (normGame(s.game) === g) { s.used = true; st = s; break; }
     }
-    if (!startAt) {
-      startAt = end - Math.max(0, num(r.secs)) * 1000 - (num(r.secs) ? 0 : 60000);
-      events.push({at: startAt, action: 'Игра начата', game: r.game || '', synthetic: true});
+    if (!st) {
+      st = {at: firstAt(r.game, lastEnd, Math.max(0, end - Math.max(0, num(r.secs)) * 1000)), ord: -1, game: r.game || '', action: 'Игра начата', synthetic: true};
+      starts.push(st);
     }
-    events.push({at: end, run: r, action: r.res === 'Пройдено' ? 'Игра пройдена' : 'Игра дропнута', game: r.game || ''});
+    r._start = st;
+    lastEnd = end;
   });
-  events.sort(function (a, b) {
-    return (a.at - b.at) || ((isStartEvent(a) ? 0 : 1) - (isStartEvent(b) ? 0 : 1));
+
+  // строка «Игра пройдена/дропнута» из истории становится строкой забега
+  runs.slice().reverse().forEach(function (r) {
+    var end = new Date(r.when).getTime();
+    var want = 'игра ' + (r.res === 'Пройдено' ? 'пройдена' : 'дропнута');
+    var best = null, diff = Infinity;
+    raw.forEach(function (e) {
+      if (e.runDone) return;
+      if (String(e.action).toLowerCase().indexOf(want) !== 0) return;
+      if (normGame(e.game) !== normGame(r.game)) return;
+      var d = Math.abs(e.at - end);
+      if (d < diff) { diff = d; best = e; }
+    });
+    if (best) { best.run = r; best.runDone = true; }
+    else raw.push({at: end, ord: -1, run: r, action: '', effect: '', game: r.game || '', kr: 0, target: ''});
   });
+
+  // игрок сейчас в игре, но её «Игра начата» ещё не записана — открываем ход
   if (p.game) {
-    var g = String(p.game || '').trim().toLowerCase();
-    var has = starts.some(function (s) { return String(s.game || '').trim().toLowerCase() === g; });
-    if (!has) {
-      var atNow = p.start ? num(p.start) : nowMs() - Math.max(0, num(p.acc)) * 1000;
-      events.push({at: atNow, action: 'Игра начата', game: p.game, synthetic: true});
-      starts.push(events[events.length - 1]);
+    var open = starts.some(function (s) { return !s.used && normGame(s.game) === normGame(p.game); });
+    if (!open) {
+      var cand = p.start ? num(p.start) : nowMs() - Math.max(0, num(p.acc)) * 1000;
+      if (!p.start && !num(p.acc)) cand = nowMs();
+      starts.push({at: firstAt(p.game, lastEnd, cand), ord: -1, game: p.game, action: 'Игра начата', synthetic: true});
     }
   }
-  var turns = [];
-  events.forEach(function (e) {
-    if (isStartEvent(e)) {
-      turns.push({startAt: e.at, game: e.game || '', lines: []});
-      return;
-    }
-    if (!turns.length) turns.push({startAt: e.at, game: e.game || '', lines: []});
-    turns[turns.length - 1].lines.push(e);
+
+  function key(a, b) { return a < b ? -1 : (a > b ? 1 : 0); }
+  starts.sort(function (a, b) { return key(a.at, b.at) || key(a.ord, b.ord); });
+  var turns = starts.map(function (s) {
+    var t = {startAt: s.at, ord: s.ord, game: s.game || '', anchor: s, lines: []};
+    s.turn = t;
+    return t;
   });
+
+  var events = raw.filter(function (e) { return !isStartEvent(e); });
+  events.sort(function (a, b) { return key(a.at, b.at) || key(a.ord || 0, b.ord || 0); });
+  function turnFor(e) {
+    if (e.run && e.run._start && e.run._start.turn) return e.run._start.turn;
+    var pick = null;
+    for (var i = 0; i < starts.length; i++) {
+      var t = starts[i].turn;
+      if (t.startAt < e.at || (t.startAt === e.at && (t.ord || 0) <= (e.ord || 0))) pick = t; else break;
+    }
+    return pick;
+  }
+  var orphan = null;
+  events.forEach(function (e) {
+    var t = turnFor(e);
+    if (!t) {
+      if (!orphan) { orphan = {startAt: e.at, ord: -1, game: e.game || '', anchor: null, lines: []}; turns.push(orphan); }
+      t = orphan;
+    }
+    t.lines.push(e);
+  });
+  turns.forEach(function (t) {
+    if (t.anchor) {
+      t.lines.push({at: t.anchor.at, ord: t.anchor.ord, action: 'Игра начата', game: t.anchor.game, effect: '', kr: 0, target: '', isAnchor: true});
+    }
+    t.lines.sort(function (a, b) {
+      return key(a.at, b.at) || key(num(a.ord, 0), num(b.ord, 0)) || key(a.isAnchor ? 1 : 0, b.isAnchor ? 1 : 0);
+    });
+  });
+  turns.sort(function (a, b) { return key(a.startAt, b.startAt) || key(num(a.ord, 0), num(b.ord, 0)); });
+  turns = turns.filter(function (t) { return t.lines.length; });
   turns.forEach(function (t, i) {
     t.no = i + 1;
-    t.closed = i < turns.length - 1;
     t.key = turnKey(p, t, i);
-    t.label = 'Ход ' + t.no + (t.closed ? ' завершён' : ' идёт');
   });
   return turns;
 }
+function normGame(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
 function turnsHtml(p) {
   var turns = buildTurns(p);
   if (!turns.length) return '<div class="empty">Ходов ещё нет</div>';
   return turns.slice().reverse().map(function (t) {
-    var open = !!view.turns[t.key];
+    var idx = t.no - 1;
+    var isCurrent = idx === turns.length - 1;
+    var open = isCurrent || !!view.turns[t.key];
     var lines = t.lines.slice().reverse();
-    return '<div class="turn' + (open ? ' open' : '') + '">' +
-      '<button class="turnHead" data-do="turn" data-key="' + esc(t.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-        '<span class="turnGame">' + esc(t.label) + '</span>' +
-        '<span class="turnTime">' + esc(stampShort(t.startAt)) + '</span>' +
-        '<span class="turnArrow"></span>' +
-      '</button>' +
-      '<div class="turnBody">' + lines.map(turnLineHtml).join('') + '</div>' +
+    var newest = t.lines.length ? t.lines[t.lines.length - 1].at : t.startAt;
+    var head = '<span class="turnGame">' + esc(isCurrent ? 'Текущий ход' : 'Ход ' + t.no + ' завершён') + '</span>' +
+      (isCurrent ? '' : '<span class="turnTime">' + esc(stampShort(newest)) + '</span>');
+    return '<div class="turn' + (open ? ' open' : '') + (isCurrent ? ' current' : '') + '">' +
+      (isCurrent
+        ? '<div class="turnHead">' + head + '</div>'
+        : '<button class="turnHead" data-do="turn" data-key="' + esc(t.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + head + '<span class="turnArrow"></span></button>') +
+      '<div class="turnBody">' + lines.map(function (e, i) { return turnLineHtml(e, i + 1); }).join('') + '</div>' +
     '</div>';
   }).join('');
 }
@@ -1992,15 +2209,6 @@ function statsHtml() {
       '<td>' + hms(num(x.total)) + '</td>' +
       '<td><div class="bar"><span style="width:' + Math.round(num(x.kr) / maxKr * 100) + '%"></span></div></td></tr>';
   }).join('');
-  var hist = (S.history || []).slice(0, 30).map(function (h) {
-    var d = h.when ? new Date(h.when) : null;
-    var t = d && isFinite(d.getTime()) ? d.toLocaleDateString('ru-RU', {day: '2-digit', month: '2-digit'}) + ' ' +
-      d.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'}) : '';
-    return '<tr><td style="width:calc(104*var(--k));opacity:.65">' + esc(t) + '</td><td><b>' + esc(h.player) + '</b></td>' +
-      '<td>' + esc(h.effect) + '</td><td>' + esc(h.action) + '</td>' +
-      '<td class="n">' + (num(h.kr) ? (num(h.kr) > 0 ? '+' : '') + num(h.kr) : '') + '</td>' +
-      '<td style="opacity:.6">' + esc(h.target || h.game || '') + '</td></tr>';
-  }).join('');
   return '<div class="view"><div class="sc">' +
     '<div class="statTop">' +
     '<div class="statBox"><b>' + p.length + '</b><i>участников</i></div>' +
@@ -2010,7 +2218,6 @@ function statsHtml() {
     '</div>' +
     '<table class="statTable"><thead><tr><th>#</th><th>Игрок</th><th>Кроны</th><th>Прошёл</th><th>Дроп</th><th>Время</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
     (avg ? '<div class="profStats" style="margin-top:calc(10*var(--k))"><span>Средняя оценка <b>' + (Math.round(avg * 10) / 10) + '</b></span><span>Забегов <b>' + runs.length + '</b></span></div>' : '') +
-    (hist ? '<div class="statH">История эффектов</div><table class="statTable"><tbody>' + hist + '</tbody></table>' : '') +
     '</div></div>';
 }
 
@@ -2515,6 +2722,48 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 
+function initSnow() {
+  var host = document.getElementById('snow');
+  if (!host || host.childElementCount) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) return;
+  var w = window.innerWidth || 1920;
+  var count = Math.max(24, Math.min(64, Math.round(w / 26)));
+  if (w < 760) count = Math.max(16, Math.round(count * 0.55));
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < count; i++) {
+    var size = Math.random() < 0.16 ? rnd(6, 8.5) : rnd(2, 5.5);
+    var dur = rnd(11, 24) - size * 0.45;
+    var flake = document.createElement('span');
+    flake.className = 'snowfall__flake';
+    flake.style.left = rnd(-2, 102).toFixed(2) + '%';
+    flake.style.setProperty('--size', size.toFixed(1) + 'px');
+    flake.style.setProperty('--aspect', rnd(0.72, 1.08).toFixed(2));
+    flake.style.setProperty('--drift', rnd(-120, 120).toFixed(0) + 'px');
+    flake.style.animationDuration = dur.toFixed(2) + 's';
+    flake.style.animationDelay = '-' + rnd(0, dur).toFixed(2) + 's';
+    var sway = document.createElement('span');
+    sway.className = 'snowfall__sway';
+    sway.style.setProperty('--shape', Math.random() < 0.3 ? '50%' : '999px');
+    sway.style.setProperty('--alpha', rnd(0.32, 0.88).toFixed(2));
+    sway.style.setProperty('--blur', (size > 6 ? rnd(0.7, 1.5) : (Math.random() < 0.3 ? rnd(0.25, 0.6) : 0.25)).toFixed(2) + 'px');
+    sway.style.setProperty('--sway', rnd(8, 34).toFixed(0) + 'px');
+    sway.style.setProperty('--tilt', rnd(-35, 35).toFixed(0) + 'deg');
+    sway.style.setProperty('--spin', rnd(-80, 80).toFixed(0) + 'deg');
+    sway.style.setProperty('--flip', rnd(0.35, 1).toFixed(2));
+    sway.style.animationDuration = rnd(2.6, 6.5).toFixed(2) + 's';
+    sway.style.animationDelay = '-' + rnd(0, 6.5).toFixed(2) + 's';
+    flake.appendChild(sway);
+    frag.appendChild(flake);
+  }
+  host.appendChild(frag);
+  requestAnimationFrame(function () { host.classList.add('is-shown'); });
+  document.addEventListener('visibilitychange', function () {
+    host.classList.toggle('is-paused', document.hidden);
+  });
+}
+
 function tick() {
   var p = player(view.sel);
   if (!p || !p.start) return;
@@ -2534,6 +2783,7 @@ function bootError(msg) {
 
 function start() {
   resize();
+  initSnow();
   syncBg(true);
   setInterval(function () { syncBg(); syncAudio(); }, 60000);
   load().then(function (res) {
