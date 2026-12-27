@@ -1,5 +1,5 @@
 module.exports = {
-  root: '.preview',
+  root: '.',
   port: 5500,
   injectBody: true,
   highlight: true,

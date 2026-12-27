@@ -5,6 +5,8 @@ const ACTIVE = ['id','игрок','эффект','когда','игра','от']
 const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны','действие'];
 const GAME_HEAD = ['название','часов HLTB','обложка (https)'];
 const RULES_TEXT = ``;
+// ссылки на скины прямо в коде, без листа «Образы»: ключ — ник в нижнем регистре или id игрока
+const SKINS_CODE = {};
 
 const EFFECTS = [
   // жёлтый (заряженный) кубик
@@ -163,6 +165,14 @@ function rowsObj_(s) {
 
 const games_ = () => tab_('Игры', GAME_HEAD);
 const game_ = n => rows_(games_()).find(r => String(r[0]).toLowerCase() === String(n).toLowerCase());
+
+function saveCover_(name, cover) {
+  const s = games_();
+  const data = s.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]).toLowerCase() === String(name).toLowerCase()) { s.getRange(i + 1, 3).setValue(cover); return; }
+  }
+}
 
 function settings_() {
   const s = tab_('Картинки', ['что', 'ссылка (https)']);
@@ -352,6 +362,15 @@ function writeActive_(rows) {
 function logEffect_(id, player, effect, action, kr, game, target) {
   tab_('История эффектов', HISTORY).appendRow([new Date(), id, player || '', effect || '', action || '', num_(kr, 0), game || '', target || '']);
 }
+function logEvent_(id, player, action, game, target, kr) {
+  tab_('История эффектов', HISTORY).appendRow([new Date(), id, player || '', '', action || '', num_(kr, 0), game || '', target || '']);
+}
+function codeSkins_(p) {
+  const name = String(p.name == null ? '' : p.name).trim();
+  const list = SKINS_CODE[name.toLowerCase()] || SKINS_CODE[name] || SKINS_CODE[String(p.id || '')];
+  if (!list) return [];
+  return (Array.isArray(list) ? list : [list]).map(url_).filter(Boolean).slice(0, 12);
+}
 
 function getState(token) {
   const w = who_(token) || {};
@@ -381,7 +400,8 @@ function getState(token) {
       const options = src ? positives_(src, activeAll, effects) : [];
       if (options.length) p.doppler = {from: src.name, options: options};
     }
-    p.skins = (skinMap[String(p.name).trim().toLowerCase()] || []).slice(0, 12);
+    const code = codeSkins_(p);
+    p.skins = (code.length ? code : (skinMap[String(p.name).trim().toLowerCase()] || [])).slice(0, 12);
     const cache = CacheService.getScriptCache();
     if (w.id === p.id) cache.put('seen' + p.id, '1', 90);
     p.online = !!cache.get('seen' + p.id);
@@ -598,6 +618,7 @@ function act(token, action, id, v) {
           if (keep.indexOf(a.effect) >= 0) { a.game = ''; rest.push(a); } else applied.push(a.effect);
         });
         writeActive_(rest);
+        logEvent_(p.id, p.name, res === 'Пройдено' ? 'Игра пройдена' : 'Игра дропнута', gameName, '', kr);
         tab_('Забеги', RUNS).appendRow([
           new Date(), p.id, p.name, text_(p.game), Math.round(secs_(p)), num('par'), kr,
           rate_(v.rate), text_(v.note, 300), gm ? url_(gm[2]) : '', res, applied.join(';'), text_(p.release, 32)
@@ -614,9 +635,13 @@ function act(token, action, id, v) {
         p.nav = text_(v.nav, 60);
         p.par = num_(v.par, 0);
         p.release = text_(v.release, 32);
+        const rawCover = String(v.cover || '').trim().replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27');
+        const cover = url_(rawCover);
+        if (rawCover && !cover) throw new Error('Ссылка на обложку должна начинаться с http:// или https://');
         const gm = p.game && game_(p.game);
         if (!p.par && gm) p.par = num_(gm[1], 0);
-        else if (p.par && p.game && !gm) games_().appendRow([p.game, p.par, '']);
+        if (p.game && !gm && (p.par || cover)) games_().appendRow([p.game, p.par || '', cover]);
+        else if (gm && cover) saveCover_(p.game, cover);
         if (oldGame !== p.game) {
           const keep = [];
           activeRows_().forEach(a => {
@@ -626,11 +651,19 @@ function act(token, action, id, v) {
             if (stays) { a.game = p.game; keep.push(a); }
           });
           writeActive_(keep);
+          if (p.game) logEvent_(p.id, p.name, 'Игра начата', p.game, '', 0);
         }
       }
 
       if (action === 'timer') {
-        if (p.start) { p.acc = secs_(p); p.start = 0; } else p.start = Date.now();
+        if (p.start) {
+          p.acc = secs_(p);
+          p.start = 0;
+          logEvent_(p.id, p.name, 'Таймер остановлен', p.game || '', String(Math.round(p.acc)), 0);
+        } else {
+          p.start = Date.now();
+          logEvent_(p.id, p.name, 'Таймер запущен', p.game || '', '', 0);
+        }
       }
 
       if (action === 'finish') {

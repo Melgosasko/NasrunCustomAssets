@@ -133,21 +133,21 @@ img{display:block;border:0}
 /* ── список участников ── */
 #listWrap{display:flex;flex-direction:column;height:100%;min-height:0}
 #listRows{flex:1;min-height:0;padding:0 calc(6*var(--k)) 0 0}
-.row{position:relative;display:grid;grid-template-columns:calc(30*var(--k)) calc(26*var(--k)) 1fr auto;align-items:center;gap:calc(10*var(--k));
-  width:100%;min-height:calc(56*var(--k));padding:calc(4*var(--k)) calc(12*var(--k)) calc(4*var(--k)) calc(6*var(--k));text-align:left;color:var(--ink)}
+.row{position:relative;display:grid;grid-template-columns:calc(30*var(--k)) calc(30*var(--k)) 1fr auto;align-items:center;gap:calc(12*var(--k));
+  width:100%;min-height:calc(62*var(--k));padding:calc(4*var(--k)) calc(12*var(--k)) calc(4*var(--k)) calc(6*var(--k));text-align:left;color:var(--ink)}
 .row:before{content:"";position:absolute;inset:0;background:url('Textures/rule-active.webp') center/100% 100% no-repeat;opacity:0;transition:opacity .12s;clip-path:none}
 .row>*{position:relative;z-index:2}
 .row:hover:before{opacity:.14}
 .row.on:before{opacity:1}
 .row.on{color:#f8f2e4}
 .row.on .nm i{color:#d9cdb8}
-.row .rk{font:400 calc(17*var(--k))/1 var(--f-d);text-align:right;opacity:.9;font-variant-numeric:tabular-nums}
-.dm{width:calc(17*var(--k));height:calc(17*var(--k));justify-self:center;background:url('Textures/mark-open.webp') center/contain no-repeat;opacity:.85}
-.dm.on{background-image:url('Textures/mark-done.webp');opacity:1}
+.row .rk{font:400 calc(20*var(--k))/1 var(--f-d);text-align:right;opacity:.9;font-variant-numeric:tabular-nums}
+.dm{width:calc(22*var(--k));height:calc(22*var(--k));justify-self:center;background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-open.webp') center/contain no-repeat;opacity:.85}
+.dm.on{background-image:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-done.webp');opacity:1}
 .nm{display:flex;flex-direction:column;min-width:0}
-.nm b{font:500 calc(18.5*var(--k))/1.1 var(--f-d);letter-spacing:calc(.4*var(--k));text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nm i{font:400 calc(12.5*var(--k))/1.15 var(--f-t);font-style:normal;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(1.5*var(--k))}
-.row .kr{font:600 calc(22*var(--k))/1 var(--f-d);font-variant-numeric:tabular-nums;letter-spacing:calc(.4*var(--k));color:#241b10}
+.nm b{font:500 calc(23*var(--k))/1.1 var(--f-d);letter-spacing:calc(.4*var(--k));text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm i{font:400 calc(15.5*var(--k))/1.15 var(--f-t);font-style:normal;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(2*var(--k))}
+.row .kr{font:600 calc(27*var(--k))/1 var(--f-d);font-variant-numeric:tabular-nums;letter-spacing:calc(.4*var(--k));color:#241b10}
 .row.on .kr{color:#f8f2e4}
 
 .leftRow{
@@ -185,17 +185,10 @@ img{display:block;border:0}
 
 
 /* ── кнопки ── */
-.btn{position:relative;height:calc(36*var(--k));padding:0 calc(16*var(--k));display:inline-flex;align-items:center;justify-content:center;gap:calc(7*var(--k));
-  font:500 calc(13.5*var(--k))/1 var(--f-d);letter-spacing:calc(1.7*var(--k));text-transform:uppercase;color:#3a2e20}
-.btn:before{content:"";position:absolute;inset:0;background:#7b6444;opacity:.7;clip-path:polygon(calc(10*var(--k)) 0,calc(100% - 10*var(--k)) 0,100% 50%,calc(100% - 10*var(--k)) 100%,calc(10*var(--k)) 100%,0 50%)}
-.btn:after{content:"";position:absolute;inset:calc(1.5*var(--k));background:linear-gradient(#f4ead3,#ddcfae);clip-path:polygon(calc(9*var(--k)) 0,calc(100% - 9*var(--k)) 0,100% 50%,calc(100% - 9*var(--k)) 100%,calc(9*var(--k)) 100%,0 50%)}
+.btn{--h:calc(40*var(--k));position:relative;display:inline-flex;align-items:center;justify-content:center;gap:calc(7*var(--k));
+  font:700 calc(15*var(--k))/1 var(--f-d);letter-spacing:calc(1.4*var(--k));text-transform:uppercase;color:#241b10}
 .btn>span{position:relative;z-index:2}
-.btn:hover:after{background:linear-gradient(#fbf3e0,#e8dbbd)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn.dark{color:#f1e9d8}
-.btn.dark:before{background:#a38958}
-.btn.dark:after{background:linear-gradient(#42362a,#241c13)}
-.btn.dark:hover:after{background:linear-gradient(#4f4133,#2c2318)}
 
 /* ── правая бумага ── */
 #right .paperPad{display:flex;flex-direction:column;height:100%;min-height:0;padding:calc(16*var(--k)) calc(18*var(--k)) calc(4*var(--k)) calc(20*var(--k))}
@@ -229,11 +222,8 @@ button.pname:hover{color:#5b4322}
 .overLine{font:500 calc(16*var(--k))/1.2 var(--f-d);letter-spacing:calc(2*var(--k));text-transform:uppercase;color:var(--ink2);margin-bottom:calc(18*var(--k));text-align:center;max-width:calc(660*var(--k))}
 .wolfRow{display:flex;align-items:center;gap:calc(14*var(--k))}
 .dia3{display:flex;gap:calc(5*var(--k))}
-.dia3 b{width:calc(7*var(--k));height:calc(7*var(--k));transform:rotate(45deg);background:linear-gradient(#e6c684,#a5873e);box-shadow:0 0 0 calc(.6*var(--k)) #0002}
-.wolfBtn{position:relative;height:calc(58*var(--k));padding:0 calc(26*var(--k));display:flex;align-items:center;justify-content:center;gap:calc(14*var(--k))}
-.wolfBtn:before{content:"";position:absolute;inset:0;background:#2b2318;clip-path:polygon(calc(18*var(--k)) 0,calc(100% - 18*var(--k)) 0,100% 50%,calc(100% - 18*var(--k)) 100%,calc(18*var(--k)) 100%,0 50%)}
-.wolfBtn:after{content:"";position:absolute;inset:calc(2.2*var(--k));background:linear-gradient(#f0e3c6,#e4d4b2);clip-path:polygon(calc(16*var(--k)) 0,calc(100% - 16*var(--k)) 0,100% 50%,calc(100% - 16*var(--k)) 100%,calc(16*var(--k)) 100%,0 50%);transition:background .15s}
-.wolfBtn:hover:after{background:linear-gradient(#f8eed5,#ecdcba)}
+.dia3 b{width:calc(10*var(--k));height:calc(10*var(--k));transform:rotate(45deg);background:linear-gradient(135deg,#ecd094,#a5873e);border:calc(1.6*var(--k)) solid #2b2318}
+.wolfBtn{--h:calc(58*var(--k));position:relative;display:flex;align-items:center;justify-content:center;gap:calc(14*var(--k))}
 .wolfBtn>span{position:relative;z-index:2;color:#241b10;font:600 calc(25*var(--k))/1 var(--f-d);letter-spacing:calc(5*var(--k));text-transform:uppercase}
 .wolfBtn>i{position:relative;z-index:2;width:calc(50*var(--k));height:calc(40*var(--k));background:#2b2318;
   -webkit-mask:url('Textures/player-wolf.svg') center/contain no-repeat;
@@ -265,8 +255,8 @@ button.pname:hover{color:#5b4322}
 .propMark{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:calc(19*var(--k));flex:none}
 .propMark i{width:calc(19*var(--k));height:calc(18*var(--k));background:currentColor;
   -webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;
-  --mark:url('Textures/mark-open.webp')}
-.propMark.live i{--mark:url('Textures/mark-done.webp')}
+  --mark:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-open.webp')}
+.propMark.live i{--mark:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-done.webp')}
 .propMark.pos{color:#3f8f43}
 .propMark.neg{color:#8f2434}
 .propMark.pass{color:#8b877f}
@@ -342,14 +332,15 @@ button.pname:hover{color:#5b4322}
 .pcInfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:calc(9*var(--k));padding-top:calc(4*var(--k))}
 .pcTitle{font:700 calc(23*var(--k))/1.08 var(--f-d);text-transform:uppercase;color:#241b10;max-height:2.16em;overflow:hidden}
 .pcHltb{font:400 calc(15*var(--k))/1 var(--f-d);color:var(--ink2)}
-#cardWrap .pcTimer{display:flex;align-items:baseline;gap:calc(9*var(--k));padding:calc(10*var(--k)) calc(34*var(--k));margin-top:calc(5*var(--k));background:#3d362d;color:#fbf6ea;
-  font:700 calc(25*var(--k))/1 var(--f-d);letter-spacing:0;clip-path:polygon(calc(11*var(--k)) 0,calc(100% - 11*var(--k)) 0,100% calc(11*var(--k)),100% calc(100% - 11*var(--k)),calc(100% - 11*var(--k)) 100%,calc(11*var(--k)) 100%,0 calc(100% - 11*var(--k)),0 calc(11*var(--k)))}
+#cardWrap .pcTimer{display:flex;align-items:center;justify-content:center;gap:calc(9*var(--k));min-width:calc(200*var(--k));height:calc(46*var(--k));margin-top:calc(5*var(--k));color:#fbf6ea;
+  font:700 calc(25*var(--k))/1 var(--f-d);letter-spacing:0;border-style:solid;border-color:transparent;border-width:0 calc(14*var(--k));
+  border-image:url('Textures/timer-frame.webp') 0 30 fill / 0 calc(14*var(--k)) / 0 stretch}
 #cardWrap .pcTimer em{font:400 calc(14*var(--k))/1 var(--f-d);letter-spacing:0;text-transform:none;color:#d8cfbd}
 #cardWrap .pcTimer.paused{opacity:.65}
 .pcNav{display:flex;align-items:center;gap:calc(12*var(--k));margin-top:calc(4*var(--k));font:700 calc(17*var(--k))/1.2 var(--f-d);color:#241b10}
 .pcNav svg{width:calc(30*var(--k));height:calc(30*var(--k));flex:none}
 .pcCrowns{flex:none;min-width:calc(170*var(--k));text-align:right;font:400 calc(16*var(--k))/1.35 var(--f-d);color:var(--ink2)}
-.pcCrowns strong{display:block;font:700 calc(56*var(--k))/1 var(--f-c);color:#6a5f4e;margin-bottom:calc(10*var(--k))}
+.pcCrowns strong{display:block;font:400 calc(56*var(--k))/1 var(--f-cr);color:#6a5f4e;margin-bottom:calc(10*var(--k))}
 .pcCrowns b{color:#241b10;font-weight:700}
 .pcActions{display:flex;justify-content:center;gap:calc(8*var(--k));flex:none}
 .pcProfile{display:flex;justify-content:center;flex:1;align-items:center;min-height:0}
@@ -366,14 +357,10 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .fxSide{display:flex;flex-direction:column;align-items:flex-start;gap:calc(7*var(--k));margin-left:auto}
 .fxMark{display:flex;align-items:center;gap:calc(12*var(--k));font:700 calc(15*var(--k))/1.35 var(--f-d);text-transform:uppercase;color:#241b10;max-width:calc(400*var(--k))}
 .fxMark>i{width:calc(30*var(--k));height:calc(30*var(--k));flex:none;display:flex;align-items:center;justify-content:center;background:center/contain no-repeat}
-.fxMark>i svg{width:100%;height:100%;fill:none;stroke:#2b2318;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fxMark .propMark{width:100%;height:100%}.fxMark .propMark:before,.fxMark .propMark:after{display:none}
 .fxMark .propMark i{width:calc(24*var(--k));height:calc(23*var(--k))}
-.fxBtn{flex:none;min-width:calc(280*var(--k));height:calc(56*var(--k));padding:0 calc(34*var(--k));display:flex;align-items:center;justify-content:center;
-  background:url('Textures/button.webp') center/100% 100% no-repeat;font:700 calc(21*var(--k))/1 var(--f-d);letter-spacing:calc(1.4*var(--k));text-transform:uppercase;color:#241b10;transition:transform .15s,filter .15s}
-.fxBtn:hover:not(:disabled){transform:scale(1.04);filter:drop-shadow(0 calc(2*var(--k)) calc(4*var(--k)) #0005)}
-.fxBtn:active:not(:disabled){transform:scale(.97)}
-.fxBtn:disabled{opacity:.42;cursor:default}
+.fxBtn{--h:calc(56*var(--k));flex:none;min-width:calc(280*var(--k));display:flex;align-items:center;justify-content:center;
+  font:700 calc(21*var(--k))/1 var(--f-d);letter-spacing:calc(1.4*var(--k));text-transform:uppercase;color:#241b10}
 .fxText a{color:#5b3b1c;font-weight:700}
 .fxTabFoot{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(18*var(--k));flex:none;position:relative;z-index:4}
 /* появление только по клику, а не при каждом обновлении */
@@ -442,31 +429,47 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .profStatus{display:flex;align-items:baseline;flex-wrap:wrap;gap:calc(6*var(--k));font:400 calc(18*var(--k))/1.3 var(--f-t);color:#5d4c36;opacity:1;margin:calc(5*var(--k)) 0 calc(7*var(--k))}
 .profStatus .stLbl{font-family:'Roboto Condensed',var(--f-d);font-weight:500;font-size:calc(18*var(--k));line-height:1.2;letter-spacing:calc(.6*var(--k));text-transform:uppercase;color:#5d4c36;opacity:.9;margin-right:calc(6*var(--k))}
 .profStatus b{font-family:'Roboto Condensed',var(--f-d);font-weight:700;font-size:calc(18*var(--k));line-height:1.2;letter-spacing:calc(.3*var(--k));color:#1f1810}
-.profStats{display:flex;flex-wrap:wrap;gap:calc(6*var(--k)) calc(22*var(--k));font:500 calc(15*var(--k))/1.35 var(--f-d);letter-spacing:calc(.4*var(--k));color:#3b2f21;padding:calc(6*var(--k)) 0 calc(8*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2233;flex:none}
+.profStats{display:flex;flex-wrap:wrap;gap:calc(6*var(--k)) calc(22*var(--k));font:500 calc(17.5*var(--k))/1.35 var(--f-d);letter-spacing:calc(.4*var(--k));color:#3b2f21;padding:calc(6*var(--k)) 0 calc(8*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2233;flex:none}
 .profStats b{font-family:var(--f-d);font-weight:600;letter-spacing:calc(.4*var(--k));color:#1f1810;font-variant-numeric:tabular-nums}
 .profStats .rd{display:inline-block;width:calc(8*var(--k));height:calc(8*var(--k));margin:0 calc(5*var(--k));transform:rotate(45deg);border-radius:calc(1*var(--k));vertical-align:middle;flex:none}
 .profStats .rd-g{background:#3f8f4a;box-shadow:0 0 0 calc(1*var(--k)) #0002}
 .profStats .rd-r{background:#8f2434;box-shadow:0 0 0 calc(1*var(--k)) #0002}
 .profStats .rd-b{background:#7d8590;box-shadow:0 0 0 calc(1*var(--k)) #0002}
 .profGames{flex:1;min-height:0;display:flex;flex-direction:column}
-.profGames>h2{font:500 calc(24*var(--k))/1 var(--f-d);letter-spacing:calc(1.4*var(--k));text-transform:uppercase;margin:calc(8*var(--k)) 0 calc(6*var(--k));color:#241b10;flex:none}
+.profTabs{display:flex;align-items:center;justify-content:flex-end;gap:calc(18*var(--k));flex:none;margin:calc(8*var(--k)) 0 calc(6*var(--k))}
+.profTab{display:inline-flex;align-items:center;gap:calc(8*var(--k));padding:calc(4*var(--k)) calc(2*var(--k));font:500 calc(18*var(--k))/1 var(--f-d);letter-spacing:calc(1.2*var(--k));text-transform:uppercase;color:#5d4c36}
+.profTab:after{content:"";width:calc(17*var(--k));height:calc(17*var(--k));flex:none;background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-open.webp') center/contain no-repeat;opacity:.75}
+.profTab:hover{color:#241b10}
+.profTab.on{color:#241b10;font-weight:700}
+.profTab.on:after{background-image:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/mark-done.webp');opacity:1}
 .runList{flex:1}
 .run{display:grid;grid-template-columns:calc(96*var(--k)) 1fr auto;gap:calc(18*var(--k));align-items:start;padding:calc(10*var(--k)) calc(4*var(--k)) calc(12*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2226}
 .runCover{width:calc(96*var(--k));height:calc(106*var(--k));border-radius:calc(3*var(--k));background:#0001 center/cover no-repeat;box-shadow:0 calc(3*var(--k)) calc(7*var(--k)) #0004}
 .runCover.none{background:url('Textures/effect-slot-frame.webp') center/contain no-repeat;opacity:.45}
 .runMain{min-width:0;display:flex;flex-direction:column;gap:calc(3*var(--k))}
-.runMain>b{display:block;font-family:'Roboto Condensed',var(--f-d);font-weight:700;font-size:calc(22*var(--k));line-height:1.1;letter-spacing:calc(.3*var(--k));text-transform:uppercase;color:#1f1810;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.runMeta{font:500 calc(13.5*var(--k))/1.2 var(--f-t);color:#5d4c36;letter-spacing:calc(.2*var(--k))}
+.runMain>b{display:block;font-family:'Roboto Condensed',var(--f-d);font-weight:700;font-size:calc(24*var(--k));line-height:1.1;letter-spacing:calc(.3*var(--k));text-transform:uppercase;color:#1f1810;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.runMeta{font:500 calc(15.5*var(--k))/1.2 var(--f-t);color:#5d4c36;letter-spacing:calc(.2*var(--k))}
 .runRes{display:flex;align-items:baseline;gap:calc(10*var(--k));margin-top:calc(2*var(--k))}
-.runRate{font:600 calc(22*var(--k))/1 var(--f-d);color:#2c6b3a;letter-spacing:calc(.2*var(--k))}
-.runDone{font:500 calc(14*var(--k))/1.2 var(--f-t);color:#3d3122}
-.runRel{font:400 calc(12.5*var(--k))/1.25 var(--f-t);color:#5d4c36}
-.runRel b{font:500 calc(13.5*var(--k))/1 var(--f-d);color:#241b10}
-.runNote{font:700 calc(14*var(--k))/1.35 var(--f-t);color:#241b10;margin-top:calc(3*var(--k))}
+.runRate{font:600 calc(24*var(--k))/1 var(--f-d);color:#2c6b3a;letter-spacing:calc(.2*var(--k))}
+.runDone{font:500 calc(16*var(--k))/1.2 var(--f-t);color:#3d3122}
+.runRel{font:400 calc(14.5*var(--k))/1.25 var(--f-t);color:#5d4c36}
+.runRel b{font:500 calc(15.5*var(--k))/1 var(--f-d);color:#241b10}
+.runNote{font:700 calc(16*var(--k))/1.35 var(--f-t);color:#241b10;margin-top:calc(3*var(--k))}
 .runKr{text-align:right;font-family:'Bright Circle','Crons',serif;font-weight:400;font-size:calc(13*var(--k));line-height:1.15;color:#7a6a52;text-transform:uppercase;letter-spacing:calc(.6*var(--k));white-space:nowrap}
 .runKr b{display:block;font-family:'Bright Circle','Crons',serif;font-weight:400;font-size:calc(40*var(--k));line-height:1;letter-spacing:0;color:#241b10;margin-top:calc(4*var(--k))}
 .runKr b.zero{color:var(--ink3)}
-.empty{font:400 calc(15*var(--k))/1.4 var(--f-t);color:#7d6c53;padding:calc(16*var(--k)) calc(2*var(--k))}
+.empty{font:400 calc(17*var(--k))/1.4 var(--f-t);color:#7d6c53;padding:calc(16*var(--k)) calc(2*var(--k))}
+.turn{border-bottom:calc(1*var(--k)) solid #3b2f2226}
+.turnHead{width:100%;display:flex;align-items:center;gap:calc(12*var(--k));padding:calc(11*var(--k)) calc(6*var(--k));text-align:left;font:600 calc(19*var(--k))/1.2 var(--f-d);letter-spacing:calc(.3*var(--k));color:#241b10}
+.turnHead:hover{background:#2b23180a}
+.turnGame{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turnTime{font:400 calc(15*var(--k))/1 var(--f-t);color:#5d4c36;white-space:nowrap;font-variant-numeric:tabular-nums}
+.turnArrow{width:calc(22*var(--k));height:calc(22*var(--k));flex:none;background:url('Textures/effects-arrow-right.webp') center/contain no-repeat;transition:transform .16s}
+.turn.open .turnArrow{transform:rotate(90deg)}
+.turnBody{display:none;padding:0 0 calc(10*var(--k)) calc(16*var(--k))}
+.turn.open .turnBody{display:block}
+.turnLine{display:grid;grid-template-columns:calc(118*var(--k)) 1fr;gap:calc(14*var(--k));padding:calc(6*var(--k)) calc(6*var(--k)) calc(6*var(--k)) 0;border-top:calc(1*var(--k)) solid #3b2f2214;font:400 calc(15.5*var(--k))/1.3 var(--f-t);color:#2b2318}
+.turnLine time{color:#5d4c36;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* ── правила / статистика ── */
 .md{
@@ -629,15 +632,15 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 }
 
 .statTop{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(12*var(--k));margin:calc(4*var(--k)) 0 calc(14*var(--k));flex:none}
-.statBox{padding:calc(10*var(--k)) calc(12*var(--k));background:#2b23180d;box-shadow:inset 0 0 0 calc(1*var(--k)) #2b23181f}
-.statBox b{display:block;font:500 calc(30*var(--k))/1 var(--f-d);color:#241b10;font-variant-numeric:tabular-nums}
-.statBox i{display:block;font:400 calc(11.5*var(--k))/1.2 var(--f-t);font-style:normal;color:var(--ink2);text-transform:uppercase;letter-spacing:calc(.9*var(--k));margin-top:calc(5*var(--k))}
-.statTable{width:100%;border-collapse:collapse;font:400 calc(14*var(--k))/1.3 var(--f-t)}
-.statTable th{text-align:left;font:500 calc(12*var(--k))/1 var(--f-d);letter-spacing:calc(1.5*var(--k));text-transform:uppercase;color:var(--ink2);padding:calc(5*var(--k)) calc(7*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2244;white-space:nowrap}
-.statTable td{padding:calc(5*var(--k)) calc(7*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2218;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.statTable td.n{font:500 calc(15*var(--k))/1 var(--f-d);font-variant-numeric:tabular-nums}
+.statBox{padding:calc(12*var(--k)) calc(14*var(--k));background:#2b23180d;box-shadow:inset 0 0 0 calc(1*var(--k)) #2b23181f}
+.statBox b{display:block;font:500 calc(38*var(--k))/1 var(--f-d);color:#241b10;font-variant-numeric:tabular-nums}
+.statBox i{display:block;font:400 calc(14.5*var(--k))/1.2 var(--f-t);font-style:normal;color:var(--ink2);text-transform:uppercase;letter-spacing:calc(.9*var(--k));margin-top:calc(6*var(--k))}
+.statTable{width:100%;border-collapse:collapse;font:400 calc(18*var(--k))/1.3 var(--f-t)}
+.statTable th{text-align:left;font:500 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.5*var(--k));text-transform:uppercase;color:var(--ink2);padding:calc(7*var(--k)) calc(8*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2244;white-space:nowrap}
+.statTable td{padding:calc(7*var(--k)) calc(8*var(--k));border-bottom:calc(1*var(--k)) solid #3b2f2218;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statTable td.n{font:500 calc(19*var(--k))/1 var(--f-d);font-variant-numeric:tabular-nums}
 .statTable tr.hl td{background:#2b23180d}
-.statH{font:500 calc(21*var(--k))/1 var(--f-d);letter-spacing:calc(1.1*var(--k));text-transform:uppercase;margin:calc(16*var(--k)) 0 calc(5*var(--k));color:#241b10}
+.statH{font:500 calc(25*var(--k))/1 var(--f-d);letter-spacing:calc(1.1*var(--k));text-transform:uppercase;margin:calc(18*var(--k)) 0 calc(6*var(--k));color:#241b10}
 .bar{height:calc(5*var(--k));background:#2b23181c;position:relative;min-width:calc(70*var(--k))}
 .bar span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b39150,#dcc088)}
 
@@ -710,6 +713,73 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .gtFoot svg{width:calc(19*var(--k));height:calc(19*var(--k));flex:none;fill:none;stroke:#d5d5d5;stroke-width:1.6}
 #cardWrap .head{position:relative;z-index:25}
 
+/* ── все кнопки: одна текстура button.webp; края не тянутся, растягивается только середина ── */
+.btn,.mini,.wolfBtn,.fxBtn{height:var(--h);padding:0 calc(var(--h)*.2);background:none;
+  border-style:solid;border-color:transparent;border-width:0 calc(var(--h)*.34);
+  border-image:url('Textures/button.webp') 0 44 fill / 0 calc(var(--h)*.34) / 0 stretch;transition:transform .15s,filter .15s,opacity .15s}
+.btn:hover:not(:disabled),.mini:hover:not(:disabled),.wolfBtn:hover:not(:disabled),.fxBtn:hover:not(:disabled){transform:scale(1.04)}
+.btn:active:not(:disabled),.mini:active:not(:disabled),.wolfBtn:active:not(:disabled),.fxBtn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled,.mini:disabled,.fxBtn:disabled{opacity:.42;cursor:default}
+
+/* ── панели в правой части доски: бросок и выбор игры ── */
+.pnl{display:flex;flex-direction:column;flex:1;min-height:0;gap:calc(16*var(--k))}
+.pnlHead{display:flex;align-items:center;justify-content:space-between;gap:calc(16*var(--k));flex:none}
+.pnlHead h1{margin:0;font:700 calc(40*var(--k))/1 var(--f-d);text-transform:uppercase;color:#241b10}
+.pnlHead span{font:500 calc(20*var(--k))/1 var(--f-d);color:var(--ink2);margin-left:auto;text-transform:uppercase}
+.pnlRule{flex:none;height:calc(2*var(--k));background:linear-gradient(90deg,#4a3a27aa,#4a3a2700)}
+.pnl label{display:block;font:700 calc(17*var(--k))/1 var(--f-d);letter-spacing:calc(1*var(--k));text-transform:uppercase;color:var(--ink2);margin-bottom:calc(7*var(--k))}
+.pnl input,.pnl select{width:100%;height:calc(48*var(--k));padding:0 calc(14*var(--k));font:400 calc(21*var(--k))/1 var(--f-t);color:#241c12;background:#fff7;border:calc(1.5*var(--k)) solid #6d5b41;outline:none;transition:background .15s,box-shadow .15s}
+.pnl input:focus,.pnl select:focus{background:#fffb;box-shadow:0 0 0 calc(3*var(--k)) #6d5b4133}
+.pnlFoot{display:flex;justify-content:center;gap:calc(14*var(--k));flex:none;margin-top:auto}
+.pnlFoot .btn{--h:calc(54*var(--k));min-width:calc(230*var(--k));font-size:calc(20*var(--k))}
+.pnl .msgErr{font-size:calc(17*var(--k));text-align:center;flex:none}
+.gForm{display:flex;gap:calc(26*var(--k));min-height:0}
+.gPrev{flex:none;width:calc(240*var(--k));height:calc(320*var(--k));border:calc(2*var(--k)) dashed #6d5b41aa;background:center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(16*var(--k));
+  font:500 calc(18*var(--k))/1.4 var(--f-d);color:var(--ink2);text-transform:uppercase;transition:border-color .2s}
+.gPrev.has{border-style:solid;border-color:#2b2318;font-size:0}
+.gFields{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(18*var(--k));align-content:start}
+.gFields .wide{grid-column:1/-1}
+.gRow{display:flex;gap:calc(10*var(--k));align-items:center}
+.gRow .btn{--h:calc(48*var(--k));flex:none}
+.gHint{font:400 calc(16*var(--k))/1.35 var(--f-t);color:var(--ink2);margin-top:calc(6*var(--k))}
+.gHint a{color:#5b3b1c;font-weight:700}
+.rDice{display:flex;justify-content:center;gap:calc(22*var(--k));flex:none}
+.rDie{width:calc(230*var(--k));display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--k));padding:calc(10*var(--k)) 0;transition:transform .2s,opacity .2s}
+.rDie img{width:calc(116*var(--k));height:calc(116*var(--k));object-fit:contain;transition:transform .25s}
+.rDie b{font:700 calc(24*var(--k))/1 var(--f-d);text-transform:uppercase;color:#241b10}
+.rDie i{font:400 calc(18*var(--k))/1.2 var(--f-t);font-style:normal;color:var(--ink2)}
+.rDie em{width:calc(60%);height:calc(5*var(--k));background:transparent;transition:background .2s}
+.rDie:hover:not(:disabled) img{transform:translateY(calc(-7*var(--k))) rotate(-6deg)}
+.rDie.on img{transform:scale(1.18)}
+.rDie.on em{background:#4a3a27}
+.rDie:disabled{opacity:.35;cursor:default}
+.rTarget{width:calc(520*var(--k));margin:0 auto;flex:none}
+.rStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:calc(26*var(--k));text-align:center;font:500 calc(21*var(--k))/1.4 var(--f-d);color:var(--ink2)}
+.rStage .tumble{width:calc(130*var(--k));height:calc(130*var(--k));animation:tumble .9s linear infinite}
+.rStage.col{flex-direction:column;gap:calc(10*var(--k))}
+.rArt{flex:none;width:calc(190*var(--k));height:calc(190*var(--k));background:bottom center/contain no-repeat}
+.rRes{text-align:left;max-width:calc(480*var(--k));display:flex;flex-direction:column;align-items:flex-start;gap:calc(9*var(--k))}
+.rRes h2{margin:0;font:700 calc(32*var(--k))/1.05 var(--f-d);text-transform:uppercase;color:#241b10}
+.rRes p{margin:0;font:400 calc(19*var(--k))/1.4 var(--f-t);color:#2b2318}
+@keyframes tumble{0%{transform:translate(-70px,0) rotate(0)}25%{transform:translate(0,-34px) rotate(160deg)}50%{transform:translate(70px,0) rotate(330deg)}75%{transform:translate(0,-18px) rotate(520deg)}100%{transform:translate(-70px,0) rotate(720deg)}}
+@keyframes pnlIn{from{opacity:0;transform:translateY(calc(30*var(--k)))}to{transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.3) rotate(-18deg)}65%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}
+.pnl.in>*{animation:pnlIn .38s cubic-bezier(.2,.8,.3,1) both}
+.pnl.in>:nth-child(2){animation-delay:.05s}.pnl.in>:nth-child(3){animation-delay:.1s}.pnl.in>:nth-child(4){animation-delay:.15s}.pnl.in>:nth-child(5){animation-delay:.2s}.pnl.in>:nth-child(n+6){animation-delay:.25s}
+.pnl.reveal .rArt{animation:popIn .55s cubic-bezier(.3,.8,.3,1) both}
+.pnl.reveal .rRes{animation:pnlIn .4s .18s ease both}
+
+/* ── загрузка ── */
+#busy{position:absolute;left:50%;top:calc(16*var(--k));z-index:95;display:flex;align-items:center;gap:calc(16*var(--k));padding:calc(14*var(--k)) calc(28*var(--k));background:#121110f2;color:#f0f0f0;
+  font:500 calc(20*var(--k))/1 var(--f-d);letter-spacing:calc(1*var(--k));opacity:0;pointer-events:none;transform:translate(-50%,calc(-24*var(--k)));transition:opacity .18s,transform .18s;
+  clip-path:polygon(calc(12*var(--k)) 0,calc(100% - 12*var(--k)) 0,100% 50%,calc(100% - 12*var(--k)) 100%,calc(12*var(--k)) 100%,0 50%)}
+#busy.show{opacity:1;transform:translate(-50%,0)}
+#busy i,.loading:after{content:"";width:calc(14*var(--k));height:calc(14*var(--k));flex:none;border:calc(2.5*var(--k)) solid currentColor;animation:spinDia .85s cubic-bezier(.6,0,.4,1) infinite}
+.loading{pointer-events:none;position:relative;opacity:.75}
+.loading:after{position:absolute;right:calc(-7*var(--k));top:calc(50% - 9*var(--k));background:#e8d8b5}
+#stage.waiting,#stage.waiting [data-do]{cursor:progress}
+@keyframes spinDia{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
+
 /* ── письмо итогов ── */
 #letter{position:absolute;left:calc(var(--bx) + 1486*var(--k));top:calc(var(--by) + 300*var(--k));width:calc(168*var(--k));z-index:25;padding:0;transform:rotate(-1.2deg);transition:transform .2s}
 #letter:hover{transform:rotate(-.2deg) translateY(calc(-3*var(--k)))}
@@ -752,9 +822,8 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .plLink{grid-column:1/-1;width:100%;height:calc(24*var(--k));margin:calc(1*var(--k)) 0 calc(4*var(--k));padding:0 calc(7*var(--k));font:400 calc(11.5*var(--k))/1 ui-monospace,monospace;color:#4a3c2a;background:#fff5;border:calc(1*var(--k)) solid #8b744877;cursor:copy}
 .plRow b{font:500 calc(15*var(--k))/1.1 var(--f-d);letter-spacing:calc(.4*var(--k));text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
 .plRow input{padding:calc(4*var(--k)) calc(6*var(--k));font-size:calc(13*var(--k))}
-.mini{height:calc(28*var(--k));padding:0 calc(9*var(--k));font:500 calc(11.5*var(--k))/1 var(--f-d);letter-spacing:calc(1.1*var(--k));text-transform:uppercase;border:calc(1*var(--k)) solid #8b7448;background:#fff5;color:#3b2f21;white-space:nowrap}
-.mini:hover{background:#fff9}
-.mini.danger{color:#8c2a18;border-color:#a05240}
+.mini{--h:calc(32*var(--k));display:inline-flex;align-items:center;justify-content:center;font:700 calc(13*var(--k))/1 var(--f-d);letter-spacing:calc(1*var(--k));text-transform:uppercase;color:#241b10;white-space:nowrap}
+.mini.danger{color:#8c2a18}
 .mrow{display:flex;gap:calc(10*var(--k));align-items:center;margin:0 0 calc(10*var(--k))}
 .sndRow{display:grid;grid-template-columns:calc(170*var(--k)) 1fr calc(54*var(--k));align-items:center;gap:calc(12*var(--k));margin:0 0 calc(16*var(--k))}
 .sndRow label{margin:0}
@@ -856,10 +925,11 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 
   <div id="scrim"></div>
   <div id="toast"></div>
+  <div id="busy" role="status" aria-live="polite"><i></i><span></span></div>
   <div id="boot">NASRUN 2027</div>
 </div>
 <script>
-window.__MOCK = {"players": [{"row": 2, "id": "p1", "name": "MELHARUCOS", "kr": 1324, "game": "", "par": 0, "nav": "", "start": 0, "acc": 3600, "done": 12, "drop": 0, "total": 144000, "fx": "", "log": "ход завершён", "code": "c0", "kz": 0, "ko": 1, "kg": 1, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": []}, {"row": 3, "id": "p2", "name": "LASQA", "kr": 1314, "game": "The Witcher 3: Wild Hunt", "par": 51.5, "nav": "NENORMOVA", "start": 0, "acc": 7283, "done": 11, "drop": 1, "total": 144000, "fx": "Пурга;Гром;Второе дыхание;Масло против чудовищ;Zoltan.gif;Доспех Медведя;Ржавая подкова", "log": "", "code": "c1", "kz": 1, "ko": 2, "kg": 0, "streak": 1, "got": 2, "release": "2015", "active": ["Пурга"], "cover": "", "online": true, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png", "https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Slark_Default.png"]}, {"row": 4, "id": "p3", "name": "KARMIKKOALA", "kr": 1228, "game": "", "par": 0, "nav": "", "start": 0, "acc": 10800, "done": 10, "drop": 2, "total": 144000, "fx": "", "log": "играет в кости", "code": "c2", "kz": 2, "ko": 0, "kg": 0, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": []}, {"row": 5, "id": "p4", "name": "PRADEN", "kr": 1057, "game": "Hades II", "par": 22, "nav": "", "start": 0, "acc": 3200, "done": 9, "drop": 3, "total": 144000, "fx": "Черешня;Интоксикация", "log": "играет в кости", "code": "c3", "kz": 0, "ko": 1, "kg": 0, "streak": 3, "got": 2, "release": "", "active": ["Черешня"], "cover": "", "online": true, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 6, "id": "p5", "name": "MADDYSON", "kr": 1026, "game": "", "par": 0, "nav": "", "start": 0, "acc": 18000, "done": 8, "drop": 0, "total": 144000, "fx": "", "log": "ход завершён", "code": "c4", "kz": 1, "ko": 2, "kg": 0, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": []}, {"row": 7, "id": "p6", "name": "DUNDUK", "kr": 1015, "game": "", "par": 0, "nav": "", "start": 0, "acc": 21600, "done": 7, "drop": 1, "total": 144000, "fx": "", "log": "Alien Shooter", "code": "c5", "kz": 2, "ko": 0, "kg": 1, "streak": 1, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 8, "id": "p7", "name": "ARROWWOODS", "kr": 934, "game": "", "par": 0, "nav": "", "start": 0, "acc": 25200, "done": 6, "drop": 2, "total": 144000, "fx": "", "log": "ход завершён", "code": "c6", "kz": 0, "ko": 1, "kg": 0, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": []}, {"row": 9, "id": "p8", "name": "CHARMU_GAMES", "kr": 920, "game": "", "par": 0, "nav": "", "start": 0, "acc": 28800, "done": 12, "drop": 3, "total": 144000, "fx": "", "log": "играет в кости", "code": "c7", "kz": 1, "ko": 2, "kg": 0, "streak": 3, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 10, "id": "p9", "name": "DAWGONOSIK", "kr": 909, "game": "", "par": 0, "nav": "", "start": 0, "acc": 32400, "done": 11, "drop": 0, "total": 144000, "fx": "", "log": "ход завершён", "code": "c8", "kz": 2, "ko": 0, "kg": 0, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": true, "skins": []}, {"row": 11, "id": "p10", "name": "ALINARINRIN", "kr": 890, "game": "", "par": 0, "nav": "", "start": 0, "acc": 3600, "done": 10, "drop": 1, "total": 144000, "fx": "", "log": "ход завершён", "code": "c9", "kz": 0, "ko": 1, "kg": 0, "streak": 1, "got": 2, "release": "", "active": [], "cover": "", "online": false, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 12, "id": "p11", "name": "NENORMOVA", "kr": 879, "game": "", "par": 0, "nav": "", "start": 0, "acc": 7200, "done": 9, "drop": 2, "total": 144000, "fx": "", "log": "играет в кости", "code": "c10", "kz": 1, "ko": 2, "kg": 1, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": false, "skins": []}, {"row": 13, "id": "p12", "name": "GLADVALAKAS", "kr": 846, "game": "", "par": 0, "nav": "", "start": 0, "acc": 10800, "done": 8, "drop": 3, "total": 144000, "fx": "", "log": "The Witness", "code": "c11", "kz": 2, "ko": 0, "kg": 0, "streak": 3, "got": 2, "release": "", "active": [], "cover": "", "online": false, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 14, "id": "p13", "name": "VIKTORZU", "kr": 805, "game": "", "par": 0, "nav": "", "start": 0, "acc": 14400, "done": 7, "drop": 0, "total": 144000, "fx": "", "log": "ход завершён", "code": "c12", "kz": 0, "ko": 1, "kg": 0, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": false, "skins": []}, {"row": 15, "id": "p14", "name": "OZON689GAMES3", "kr": 290, "game": "", "par": 0, "nav": "", "start": 0, "acc": 18000, "done": 6, "drop": 1, "total": 144000, "fx": "", "log": "аукцион", "code": "c13", "kz": 1, "ko": 2, "kg": 0, "streak": 1, "got": 2, "release": "", "active": [], "cover": "", "online": false, "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 16, "id": "p15", "name": "VJLINKTOPGAMER", "kr": 593, "game": "", "par": 0, "nav": "", "start": 0, "acc": 21600, "done": 12, "drop": 2, "total": 144000, "fx": "", "log": "Отстранён", "code": "c14", "kz": 2, "ko": 0, "kg": 0, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": false, "skins": []}], "effects": [{"name": "Заказ на чудовище", "icon": "🐲", "text": "Крон сразу +20", "details": "Крон сразу +20. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 20}, {"name": "Гром", "icon": "⚡", "text": "Самая лёгкая сложность", "details": "Позволяет проходить текущую игру на самой лёгкой доступной сложности. Действует только на ту игру, к которой привязан активный эффект; после завершения или дропа игры сгорает.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Ведьмачье чутьё", "icon": "🐺", "text": "Любые гайды, спидраны и глитчи; штурман может смотреть стрим", "details": "Любые гайды, спидраны и глитчи; штурман может смотреть стрим. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Zoltan.gif", "icon": "🪓", "text": "Друг помогает в коопе или становится вторым штурманом", "details": "Друг помогает в коопе или становится вторым штурманом. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Аард", "icon": "🔺", "text": "Реролл выпавшей игры", "details": "Реролл выпавшей игры. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Масло против чудовищ", "icon": "🧪", "text": "+15% крон за игру, объявить до ролла", "details": "Увеличивает итоговые кроны за текущую игру на 15%. Об использовании нужно объявить ведущему до броска кубиков или до начала игры, чтобы бонус не потерялся.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Белый мёд", "icon": "🍯", "text": "Снимает негативный эффект или блокирует следующий", "details": "Снимает негативный эффект или блокирует следующий. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Второе дыхание", "icon": "🫁", "text": "Третья попытка", "details": "Даёт дополнительную, третью попытку на текущую игру: после двух провалов или дропов можно попробовать ещё раз без потери слота.", "img": "", "anim": "", "category": "passive", "bad": false, "immediate": 0}, {"name": "Заказ на трупоеда", "icon": "🦴", "text": "Крон сразу +10", "details": "Крон сразу +10. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 10}, {"name": "Выгодная позиция", "icon": "🏔️", "text": "+5 крон за каждое место в таблице", "details": "+5 крон за каждое место в таблице. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Пурга", "icon": "🌨️", "text": "Следующий дроп не тратит слот", "details": "Следующий дроп не считается использованным слотом и не обнуляет прогресс. Если на игроке одновременно висит «Черешня», оба эффекта сгорают при попытке использовать дроп.", "img": "", "anim": "", "category": "passive", "bad": false, "immediate": 0}, {"name": "Доспех Медведя", "icon": "🐻", "text": "Блокирует следующую потерю положительного эффекта", "details": "Блокирует следующую потерю положительного эффекта. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "passive", "bad": false, "immediate": 0}, {"name": "Wordle", "icon": "🔤", "text": "Мини-игра на угадывание слова", "details": "Мини-игра на угадывание слова. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Соломинки", "icon": "🌾", "text": "До 5 бросков d6", "details": "До 5 бросков d6. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "positive", "bad": false, "immediate": 0}, {"name": "Коровья лепёха", "icon": "💩", "text": "−15 крон сразу", "details": "−15 крон сразу. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": -15}, {"name": "Черешня", "icon": "🍒", "text": "Дроп следующей игры −50 крон", "details": "Дроп следующей игры −50 крон. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Интоксикация", "icon": "☠️", "text": "Максимальная сложность", "details": "Текущую игру нужно проходить на максимальной доступной сложности. Исключение — режим с одной жизнью: его включать нельзя. Эффект действует на текущую игру.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Зараза", "icon": "🦠", "text": "Теряешь случайный положительный эффект", "details": "Теряешь случайный положительный эффект. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Фисштех", "icon": "🌿", "text": "Положительный эффект срабатывает с шансом 50%", "details": "Положительный эффект срабатывает с шансом 50%. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "passive", "bad": false, "immediate": 0}, {"name": "Тематический кудесник", "icon": "🎭", "text": "Следующая игра только из случайного жанра", "details": "Следующая игра только из случайного жанра. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Половинчатый", "icon": "✂️", "text": "Половина крон за следующую игру", "details": "Половина крон за следующую игру. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Игни", "icon": "🔥", "text": "Сгорает случайный положительный эффект", "details": "Сгорает случайный положительный эффект. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Дырявая кружка", "icon": "🍺", "text": "Нет заряженной кости", "details": "Нет заряженной кости. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Туман", "icon": "🌫️", "text": "Нет разведки", "details": "Нет разведки. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Спешка", "icon": "⏳", "text": "Только одна попытка", "details": "Только одна попытка. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Разряженные кости", "icon": "🪫", "text": "Следующая кость d6 + 6", "details": "Следующая кость d6 + 6. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Сундук с хламом", "icon": "🧰", "text": "Игру выбирает соперник", "details": "Игру выбирает соперник. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}, {"name": "Ржавая подкова", "icon": "🧲", "text": "Норма −10%", "details": "Норма −10%. Правила применения фиксирует ведущий: эффект действует на текущую игру и сгорает после её завершения или дропа.", "img": "", "anim": "", "category": "negative", "bad": true, "immediate": 0}], "runs": [{"when": "2026-12-24T12:00:00.000Z", "id": "p2", "game": "The Witcher 3: Wild Hunt", "secs": 7200, "par": 51.5, "kr": 168, "rate": "9,5", "note": "Шедевр, но слишком много побочек.", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2015"}, {"when": "2026-12-23T12:01:00.000Z", "id": "p2", "game": "Hades II", "secs": 18000, "par": 43.5, "kr": 146, "rate": "8,5", "note": "Играется как масло.", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2016"}, {"when": "2026-12-22T12:02:00.000Z", "id": "p2", "game": "Elden Ring", "secs": 28800, "par": 35.5, "kr": 124, "rate": "7,5", "note": "", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2017"}, {"when": "2026-12-21T12:03:00.000Z", "id": "p2", "game": "Cyberpunk 2077", "secs": 39600, "par": 27.5, "kr": 102, "rate": "6,5", "note": "Город красивый, багов много.", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2018"}], "history": [{"when": "2026-12-24T18:12:00.000Z", "id": "p2", "player": "LASQA", "effect": "Пурга", "action": "выпал", "kr": 0, "game": "The Witcher 3", "target": ""}, {"when": "2026-12-24T18:14:00.000Z", "id": "p2", "player": "LASQA", "effect": "Заказ на чудовище", "action": "начислено автоматически", "kr": 20, "game": "", "target": ""}, {"when": "2026-12-24T19:02:00.000Z", "id": "p4", "player": "PRADEN", "effect": "Коровья лепёха", "action": "начислено автоматически", "kr": -15, "game": "", "target": ""}], "now": 0, "admin": true, "me": "p2", "skins": [], "art": {"bg": "", "logo": "", "on": "", "off": ""}, "config": {"pointauc": "https://pointauc.com", "poolCount": 214, "poolInfo": "Пул сезона: 214 игр, от 2 до 80 часов HLTB", "musicUrl": "", "ambientUrl": "", "clickUrl": "", "musicVolume": 0.2, "ambientVolume": 0.35, "uiVolume": 0.5}, "adminSettings": {"pool": "The Witcher 3 | 51.5\nHades II | 22", "pointauc": "https://pointauc.com", "poolInfo": "Пул сезона: 214 игр", "musicUrl": "", "ambientUrl": "", "clickUrl": "", "musicVolume": 0.2, "ambientVolume": 0.35, "uiVolume": 0.5}, "rules": "## Основное\n\n\n- **Победитель:** тот, у кого к концу ивента **больше всего крон**. При равенстве выше тот, кто **прошёл больше игр**.\n\n- **Судья:** \"Goatred\". Если судья тоже играет, то вопросы о нём самом **решаются голосованием** остальных.\n\n---\n# Один круг\n\n\n- **Прокрутка аукциона игр** на **pointauc.com**.\n\n- **Внесение игры на сайте**: в «Управлении» впишите игру и часы HLTB и нажмите **«Сохранить игру»**.\n\n- **Прохождение**: нажмите **«Старт / пауза»** и играйте. Паузу можно ставить хоть на неделю, но не дальше конца сезона.\n\n- **Прохождение/дроп**: при прохождении оценка, комментарий и **«Пройдено»**, при дропе **«Дроп»**.\n\n- **Броски накопленных костей**.\n\n- **Конец круга**.\n\n---\n\n  \n# Кроны\n\n  \n\n- За прохождение: **100 × время HLTB ÷ ваше время**, **не меньше 50** и **не больше 200**.\n\n- За дроп: **минус 50 крон**. Баланс **может уходить в минус**.\n\n\n---\n# Таймер\n\n  \n\n- В таймер идёт **всё время, пока вы сидите за игрой**: меню, настройки, катсцены, смерти и перезапуски.\n\n- Пауза только тогда, когда вы **отошли от игры**.\n\n- Не пройденная к концу сезона игра **крон не даёт и не отнимает**.\n  \n---\n# Командный режим\n\n  \n\n- Режим открывается **только по эффекту**.\n\n- Пилот играет и **гайды сам не смотрит**.\n\n- Штурман **читает гайды вслух** и **не видит экран пилота**.\n\n- Штурман получает сверху **30% от крон пилота**.\n\n- В этом режиме запреты на гайды и подсказки не действуют для того, что читает штурман.\n\n  \n\n---\n\n  \n\n## Общие правила\n\n\n- У каждого спидранера есть лимит: до **10 игр** из аукциона за ивент. Поэтому не нужно сидеть сутками: победить можно не количеством, а скоростью прохождения.\n\n- Все аукционы проводятся на **pointauc.com**.\n\n- Каждый должен иметь возможность **доказать, что действительно прошёл** игру: **стрим** (можно **без звука**) на Twitch, YouTube или в Discord, запись либо другое доказательство, заранее согласованное с судьёй.\n\n- **Запрещено смотреть спидраны** игр **без соответствующего эффекта**. Исключение: игры, которые вы уже прошли.\n\n- В момент выбора игры на сайте игроку **необходимо выбрать правильную версию**. Даже если на **торрент раздаче / вашей библиотеке** только издание, аналогичное **GOTY Edition** со **всеми включёнными дополнениями**, **игрок выбирает основную игру**, т.к. будет проходить только её. **Исключения — игры, в которых DLC вшито в сюжет и не может быть скипнуто (прим. *Deus Ex: Human Revolution*)**.\n\n- Если у вас нет **копии игры** в **Steam / Epic Games** и у вас нет доступа к **Rutracker.org**, **обращайтесь к судейству и вам скинут торрент игры**. В случае отказа, будет засчитано как \"**Дроп игры**\".\n\n---\n\n# Какую версию выбирать?\n\n- Всегда выбирается **основная игра**, даже если у вас GOTY Edition со всеми дополнениями. Исключение: **DLC вшито в сюжет** и не пропускается (пример: *Deus Ex: Human Revolution*).\n\n- Можно выбрать оригинал и играть в ремастер, если ремастер меняет **только графику**, но не геймплей.\n\n\n\n## Аукцион\n\n---\nПул состоит из игр, **предложенных спидранерами**. Заказывать можно игры, которые вы **не проходили**, а также те, что **прошли все спидранеры**.\n**Каждый кладёт поровну**, по жанравому разделению\n---\n\n# Требования к заказу\n\n- Игра на **PC** или на консоли 2000-х с удобным рабочим **эмулятором** (например, PCSX2).\n\n- Игра доступна на **рутрекерах** и не нужно ебаться с поиском лост медиа.\n\n- Есть на **HLTB** с временем Main Story и минимум **4 оценками** в этой категории.\n\n- DLC можно заказать, только если это **stand-alone** с отдельной страницей на HLTB.\n\n- Моды можно заказывать, если они **в корне меняют геймплей** и имеют страницу на HLTB с Main Story и минимум **4 оценками**.\n\n> Заказывать можно **только игру**, а **не условия прохождения**. «Пройди за этот класс» — лишь пожелание, его можно не выполнять.\n  \n---\n\n# Запрещённые категории\n\n- **VR-игры**, **MMO** и игры только с **кооперативным прохождением**.\n\n- Стратегии в стиле контурных карт и песочницы **без сюжета** и обозначенной концовки, где вы сами настраиваете мир, фракцию и условия старта.\n\n- **Визуальные новеллы**. Ими **не считаются** игры с достаточным количеством мини-игр, игры со свободным перемещением по локациям, видеоквесты и серия *Danganronpa*.\n\n- Текстовые игры и **интерактивное кино**, где почти нет геймплея, кроме выбора ответов.\n\n- **Тривии**, викторины и обучающие программы (языки, программирование и т. п.).\n\n- **Бесконечные кликеры**.\n\n- Порты мобильных игр, заточенные под **микротранзакции**.\n\n- Игры **без русского или английского интерфейса**.\n\n- Игры с **открытым порно**, а также запрещённые по возрасту или законом для спидранера. Сами по себе теги «nudity» и «sexual content» не повод для реролла. Если наготу можно отключить в настройках, реролл **по желанию**.\n\n- **Повторное прохождение** одной игры в другой версии (*The Binding of Isaac* и *Rebirth*). Исключение: геймплей существенно отличается (*Mafia* и *Mafia: Definitive Edition*).\n\n- Игры, которые вы **уже дропнули или реролльнули** в этом ивенте.\n\n  \n---\n# Реролл\n\n**Бесплатный (обязательный):** \"выпала игра, которую вы прошли до ивента (а проходили не все спидранеры).\"\n\n**По желанию (не чаще одного раза на 2 аукциона):**\n\n  \n\n- игра **длиннее 30 часов** по HLTB, хоть на минуту;\n\n- игра не помещается в **оставшееся время** ивента;\n\n- игра в **раннем доступе**.\n\n---\n\n## Прохождение игры\n\n**Игра считается пройденной, если:**\n\n- **Были показаны финальные титры.** Не всегда в играх титры можно увидеть только в конце игры. **Примеры:**\n---\n  - *NieR:Automata* — титры появляются после каждого акта. Игроку надо дойти до момента игры, когда после титров не будет продолжения игры, или если после этих титров игрока выбрасывают в открытый мир **без сюжетного продолжени**я.\n  - *Far Cry 5* — титры активируются через 5 минут после начала игры, если игрок **решает не арестовывать главного антагониста**. Такие титры причисляются к категории «**шуточные**», игрок должен дойти до **финала игры и получить нормальные титры**.\n  - **Ошибочный Bad Ending** — в некоторых играх по ходу игры можно активировать «**плохую концовку**» и досрочно закончить игру, сократив определённую часть контента. Ввиду своей неоднозначности иногда плохая концовка может быть спутана с **Game over'ом**, т.е. **с проигрышем**. Поэтому игроку необходимо **проконсультироваться с судьёй ивента**, чтобы понять, можно ли такую концовку считать прохождением игры.\n  - *The Outer Worlds* и её аналоги — когда в игре игроку предлагают досрочно закончить игру и потерять весомую часть сюжетного контента (например, пропустить целый акт в *Baldur's Gate 3*), при этом сама концовка не относится к Bad Ending'у, игрок не может использовать её как доказательство прохождения игры. Необходимо пройти игру до конца.\n---\n- **Игра была пройдена на альтернативную концовку**, при которой **была упущена лишь малая часть сюжетного контента**. Для честности прохождения в таком случае **стоит проконсультироваться с судьёй ивента**. Иначе вас ждёт **обсёр** со стороны других честных игроков.\n- **В играх без сюжета, но с уровнями**, есть несколько способов пройти игру:\n---\n  - а) Если уровни открываются один за другим, необходимо открыть все уровни и пройти финальный.\n  - б) Если все уровни открыты сразу, необходимо пройти каждый из них хотя бы на одну звезду или на минимальное требование игры.\n  - **При этом для зачёта о пройденной игре не требуется проходить бонусные и экстра-уровни. Также, если уровни разделены на сложности, стримеру необходимо проконсультироваться с судьёй, чтобы определить, какие уровни ему нужно проходить.**\n---\n- **В играх, в которых присутствует программный хайскор** (а не хайскор реальных людей) — нужно побить этот **программный хайскор**.\n- **В играх жанра Roguelike** необходимо пройти один полноценный игровой цикл. Игровой цикл заканчивается в тот момент, когда после убийства какого-то босса **игра начинает повторяться**, игрок начинает свой прогресс заново и т.д. Тем не менее, из-за специфики жанра **необходимо уточнить условия прохождения у судьи**.\n- **В стратегиях с кампаниями** необходимо пройти все кампании основной игры, даже если они **открыты сразу**. Исключением может быть только случай, когда выбор кампании влияет исключительно на то, с перспективы какой стороны игрок будет смотреть на основной сюжет игры, а сами миссии будут идентичны или очень похожи на миссии другой кампании.\n- **В играх серии LEGO**, которые сделаны по фильмам, необходимо пройти все части этих фильмов, даже если они открыты изначально.\n- **В играх, где нет очевидной сюжетной линии** (прим. *Sea Dogs: City of Abandoned Ships*), игроку разрешается выяснить с помощью интернета об основной сюжетной ветке, а именно о том, как её активировать, после чего пройти эту сюжетную ветку.\n- **В версиях игры GOTY Edition и его аналогах** необходимо пройти основную сюжетную линию **без включённых в игру DLC**.\n- **Если выпала эпизодическая игра**, нужно перейти со страницы ролла игр на сайт HLTB и выяснить, **ведёт ли переход на полную игру** или же **только на конкретный эпизод**. Если на **полную — необходимо пройти всю игру**, если на **конкретный эпизод — можно пройти только его**.\n---\n\n\n## Что запрещено во время игры\n\n\n- **Чит-коды, трейнеры, макросы** и сторонние программы, влияющие на игру (экранный прицел **не считается**).\n\n- **Моды и изменения файлов**, влияющие на геймплей.\n\n- Ограничивать **FPS ниже 30**, если этого не требует сама игра.\n\n- Читать **мануалы** **без соответствующего эффекта**.\n\n- Делать **скриншоты и фото** в играх на память.\n\n- Использовать **преимущества GOTY** и других изданий, которых не было в оригинале. Предметы из DLC, найденные по ходу игры, **использовать можно**.\n\n- **Смотреть прохождение** этой игры, в том числе у других спидранеров.\n\n- Играть в **кооперативе** или на **онлайн-серверах** **без соответствующего эффекта**.\n\n- Включать **интеграцию с Twitch**.\n\n- Откатываться на **старую версию** игры. Играть нужно на **актуальной**.\n\n- Фармить время в **AFK**: таймер идёт, только пока вы реально играете.\n\n- Использовать спидранерские **гличи и баги** **без соответствующего эффекта** или общей договорённости до начала игры. По умолчанию только **glitchless**.\n\n---\n\n## Подсказки\n\nПомочь при долгом затупе или поделиться мнением о прокачке нормально, если не каждую минуту.\n\n---\n\n**Нельзя** (ни в чате, ни голосом):\n\n- рассказывать о **багах, гличах, абузах и скипах**, о которых спидранер не знал;\n\n- копировать **пошаговые прохождения**;\n\n- **пересказывать прохождение** в стиле «мой дед был машинистом, поэтому каждый раз делал вот это и вот это»;\n\n- раскрывать **ключевые механики** и **имбалансные предметы**.\n\n---\n\n\n## Сложность\n\n- Без эффектов на сложность выбирается **средняя**, в том числе для боёв и головоломок.\n\n- Если точной средней нет, берётся ближайшая к середине **в сторону усложнения**.\n\n- Если есть эффект на сложность, выбирайте **по эффекту**.\n\n- **Выбор обязателен**, даже если игра сама предлагает лёгкий уровень.\n\n- **Менять другие настройки**, влияющие на сложность (число жизней, силу врагов), **нельзя**.\n\n## Дроп\n\nДропнуть игру можно только после **часа** активного геймплея. Штраф указан в разделе «Кроны».\n\n  \n## Игра в кости\n\n- Игра в кости нужна для получения **положительных, нейтральных или отрицательных эффектов** и событий после прохождения игры.\n\n- Спидранер **обязан совершить все броски**, которые он накопил за игру, кроме случая, когда **время ивента подошло к концу**.\n\n- Всего существует три вида костей: **обычные, заряженные и гнусные**.\n\n---\n\n# Заряженные кости\n\n- Дают **исключительно позитивный эффект**.\n\n- Бросок автоматически даётся **за прохождение игры** и всегда активируется **после обычных бросков**.\n\n- На долгих играх спидранер получает **дополнительный бросок** спустя **10 часов** игрового времени и далее **каждые следующие 10 часов** (20, 30 и т.д.).\n\n- За время **сверх прохождения по HLTB** дополнительные броски **не даются**.\n---\n# Обычные кости\n- Бросаются **после каждого прохождения** и могут дать **позитивный, нейтральный или негативный** эффект.\n\n- Все **негативные эффекты активируются автоматически** при возможности их выполнения.\n\n- Все **позитивные эффекты активируются по желанию** спидранера, кроме тех, в описании которых есть соответствующее примечание.\n\n- Эффекты с обратным свойством на одну механику (прим. сложность игры) при использовании обоих **нивелируют друг друга**.\n\n- **Позитивные эффекты не выпадают повторно**, пока находятся у спидранера, кроме эффектов на получение крон.\n\n- **Негативные эффекты не выпадают повторно** в течение хода, кроме эффектов на потерю крон.\n---\n# Гнусные кости\n- Дают **негативный эффект**, который спидранер или судья использует **на других спидранеров**.\n\n- Один спидранер не может получить суммарно больше **четырёх гнусностей за сутки**.\n\n- **1 бросок** даётся за каждые **2 пройденные игры без дропов**.\n\n## НАСРАЛьский рыцарский турнир\n\nВключается, когда вам выпала игра, которую **уже прошёл другой спидранер** в этом ивенте. Это **соревнование на время** с текущим чемпионом этой игры.\n\n- **Прошли быстрее**: получаете **30 крон**, соперник их теряет.\n\n- **Прошли медленнее**: отдаёте столько же сопернику.\n\n- Следующий спидранер соревнуется только с **действующим чемпионом**.\n\n- Реролльнутые и дропнутые игры в турнире **не участвуют**.\n---\n**Защита отстающих.** Если соперник ниже вас **на 5 мест и больше**:\n- при победе вы становитесь чемпионом, но **крон не забираете**;\n\n- при проигрыше **отдаёте кроны** ему.\n---\nЕсли же соперник выше вас **на 5 мест и больше**, то при победе вы забираете кроны, а при проигрыше **ничего не теряете**.\n**Места фиксируются** в момент, когда претендент получил игру.\n---\n\n## Судейство\n**Нарушения и возможные наказания**:\n---\n- **Неправильная сложность:** перепройти на правильной.\n- **Не все лоты добавлены в колесо:** в начале игры реролл или повторный аукцион, позже штраф крон по мере свинства.\n- **Игра завершена неправильно:** до следующего аукциона допройти, позже штраф крон по мере свинства.\n- **Нарушение правил подсказок:** предупреждение, при повторах штраф крон.\n---\n- Судья может назначить и другие наказания, вплоть до перепрохождения игры.\n- Игра пройдена **втрое быстрее HLTB** или ещё быстрее: судья проверяет, **не было ли нарушений** и **та ли страница HLTB** (игра, версия, Main Story). Если всё чисто, кроны идут **по формуле** без пересчёта.\n- Сообщить о чужом нарушении может **любой спидранер**.\n- Срок давности нарушения — **24 часа**.\n- Решение судьи **можно оспорить**, приведя аргументы. Если договориться не вышло, голосуют спидранеры, не замешанные в споре.\n", "base": "https://script.google.com/macros/s/demo/exec"};
+window.__MOCK = {"players": [{"row": 2, "id": "p1", "name": "MELHARUCOS", "kr": 1324, "game": "", "par": 0, "nav": "", "start": 0, "acc": 3600, "done": 12, "drop": 0, "total": 144000, "fx": [], "log": "ход завершён", "code": "c0", "kz": 0, "ko": 1, "kg": 1, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 3, "id": "p2", "name": "LASQA", "kr": 1314, "game": "The Witcher 3: Wild Hunt", "par": 51.5, "nav": "NENORMOVA", "start": 0, "acc": 7283, "done": 11, "drop": 1, "total": 144000, "fx": ["Гром", "Второе дыхание", "Масло против чудовищ", "Ahegao.gif", "Спидранерская дуэль", "Белый мёд"], "log": "", "code": "c1", "kz": 1, "ko": 2, "kg": 0, "streak": 1, "got": 1, "release": "2015", "active": ["Масло против чудовищ", "Ведьмачье чутьё", "Интоксикация", "Половинчатый"], "cover": "", "online": true, "tg": "https://t.me/telegram", "yt": "https://youtube.com", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png", "https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Slark_Default.png"]}, {"row": 4, "id": "p3", "name": "KARMIKKOALA", "kr": 1228, "game": "", "par": 0, "nav": "", "start": 0, "acc": 10800, "done": 10, "drop": 2, "total": 144000, "fx": [], "log": "играет в кости", "code": "c2", "kz": 2, "ko": 0, "kg": 0, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 5, "id": "p4", "name": "PRADEN", "kr": 1057, "game": "Hades II", "par": 22, "nav": "", "start": 0, "acc": 3200, "done": 9, "drop": 3, "total": 144000, "fx": ["Черешня", "Аард"], "log": "играет в кости", "code": "c3", "kz": 0, "ko": 1, "kg": 0, "streak": 3, "got": 2, "release": "", "active": ["Черешня"], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 6, "id": "p5", "name": "MADDYSON", "kr": 1026, "game": "", "par": 0, "nav": "", "start": 0, "acc": 18000, "done": 8, "drop": 0, "total": 144000, "fx": [], "log": "ход завершён", "code": "c4", "kz": 1, "ko": 2, "kg": 0, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 7, "id": "p6", "name": "DUNDUK", "kr": 1015, "game": "", "par": 0, "nav": "", "start": 0, "acc": 21600, "done": 7, "drop": 1, "total": 144000, "fx": [], "log": "Alien Shooter", "code": "c5", "kz": 2, "ko": 0, "kg": 1, "streak": 1, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 8, "id": "p7", "name": "ARROWWOODS", "kr": 934, "game": "", "par": 0, "nav": "", "start": 0, "acc": 25200, "done": 6, "drop": 2, "total": 144000, "fx": [], "log": "ход завершён", "code": "c6", "kz": 0, "ko": 1, "kg": 0, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 9, "id": "p8", "name": "CHARMU_GAMES", "kr": 920, "game": "", "par": 0, "nav": "", "start": 0, "acc": 28800, "done": 12, "drop": 3, "total": 144000, "fx": [], "log": "играет в кости", "code": "c7", "kz": 1, "ko": 2, "kg": 0, "streak": 3, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 10, "id": "p9", "name": "DAWGONOSIK", "kr": 909, "game": "", "par": 0, "nav": "", "start": 0, "acc": 32400, "done": 11, "drop": 0, "total": 144000, "fx": [], "log": "ход завершён", "code": "c8", "kz": 2, "ko": 0, "kg": 0, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": true, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 11, "id": "p10", "name": "ALINARINRIN", "kr": 890, "game": "", "par": 0, "nav": "", "start": 0, "acc": 3600, "done": 10, "drop": 1, "total": 144000, "fx": [], "log": "ход завершён", "code": "c9", "kz": 0, "ko": 1, "kg": 0, "streak": 1, "got": 2, "release": "", "active": [], "cover": "", "online": false, "tg": "", "yt": "", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 12, "id": "p11", "name": "NENORMOVA", "kr": 879, "game": "", "par": 0, "nav": "", "start": 0, "acc": 7200, "done": 9, "drop": 2, "total": 144000, "fx": [], "log": "играет в кости", "code": "c10", "kz": 1, "ko": 2, "kg": 1, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": false, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 13, "id": "p12", "name": "GLADVALAKAS", "kr": 846, "game": "", "par": 0, "nav": "", "start": 0, "acc": 10800, "done": 8, "drop": 3, "total": 144000, "fx": [], "log": "The Witness", "code": "c11", "kz": 2, "ko": 0, "kg": 0, "streak": 3, "got": 2, "release": "", "active": [], "cover": "", "online": false, "tg": "", "yt": "", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 14, "id": "p13", "name": "VIKTORZU", "kr": 805, "game": "", "par": 0, "nav": "", "start": 0, "acc": 14400, "done": 7, "drop": 0, "total": 144000, "fx": [], "log": "ход завершён", "code": "c12", "kz": 0, "ko": 1, "kg": 0, "streak": 0, "got": 2, "release": "", "active": [], "cover": "", "online": false, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}, {"row": 15, "id": "p14", "name": "OZON689GAMES3", "kr": 290, "game": "", "par": 0, "nav": "", "start": 0, "acc": 18000, "done": 6, "drop": 1, "total": 144000, "fx": [], "log": "аукцион", "code": "c13", "kz": 1, "ko": 2, "kg": 0, "streak": 1, "got": 2, "release": "", "active": [], "cover": "", "online": false, "tg": "", "yt": "", "tw": "", "kick": "", "skins": ["https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/Skins/Goatred_Default.png"]}, {"row": 16, "id": "p15", "name": "VJLINKTOPGAMER", "kr": 593, "game": "", "par": 0, "nav": "", "start": 0, "acc": 21600, "done": 12, "drop": 2, "total": 144000, "fx": [], "log": "Отстранён", "code": "c14", "kz": 2, "ko": 0, "kg": 0, "streak": 2, "got": 2, "release": "", "active": [], "cover": "", "online": false, "tg": "", "yt": "", "tw": "", "kick": "", "skins": []}], "effects": [{"name": "Заказ на чудовище", "icon": "🐲", "text": "Крон сразу +20", "details": "Срабатывает автоматически в момент выпадения: сразу начисляет +20 крон и показывает уведомление. В инвентарь не попадает.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "instant"], "tone": "pos", "bad": false, "immediate": 20}, {"name": "Гром", "icon": "⚡", "text": "Самая лёгкая сложность", "details": "Позволяет проходить текущую игру на самой лёгкой доступной сложности. Действует только на ту игру, к которой привязан активный эффект; после завершения или дропа игры сгорает.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "game"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Ведьмачье чутьё", "icon": "🐺", "text": "Любые гайды, спидраны и глитчи; штурман может смотреть стрим", "details": "Снимает обычные ограничения на разведку и источники помощи: можно пользоваться любыми гайдами, спидранами и глитчами, а штурман может смотреть стрим. Эффект действует на текущую игру.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "game"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Ahegao.gif", "icon": "🪓", "text": "Друг помогает в коопе или становится вторым штурманом", "details": "На текущую игру можно взять помощника: друг играет в кооперативе либо становится вторым штурманом рядом с основным. Помощник не получает отдельные кроны, если ведущий не решит иначе.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "game"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Аард", "icon": "🔺", "text": "Реролл выпавшей игры", "details": "Позволяет один раз перекрутить выпавшую игру из пула. Результат реролла обязателен; использовать эффект нужно до старта таймера.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "after"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Масло против чудовищ", "icon": "🧪", "text": "+15% крон за игру, объявить до ролла", "details": "Увеличивает итоговые кроны за текущую игру на 15%. Об использовании нужно объявить ведущему до броска кубиков или до начала игры, чтобы бонус не потерялся.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "auction"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Белый мёд", "icon": "🍯", "text": "Снимает негативный эффект или блокирует следующий", "details": "При применении снимает один отрицательный активный эффект с текущей игры. Если отрицательных эффектов сейчас нет, «Белый мёд» остаётся защитой и блокирует следующий полученный негативный эффект.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "game"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Второе дыхание", "icon": "🫁", "text": "Вторая попытка на лучшее время", "details": "Даёт дополнительную попытку перепройти игру на лучшее время. Время игры в любом случае будет взято со второй попытки. При активации таймер сбрасывается до 0.", "img": "", "anim": "", "category": "neutral", "marks": ["neu", "game"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Заказ на трупоеда", "icon": "🦴", "text": "Крон сразу +10", "details": "Срабатывает автоматически в момент выпадения: сразу начисляет +10 крон и показывает уведомление. В инвентарь не попадает.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "instant"], "tone": "pos", "bad": false, "immediate": 10}, {"name": "Выгодная позиция", "icon": "🏔️", "text": "+5 крон за каждое место в таблице", "details": "Пассивный бонус на текущую игру: после её завершения добавляет +5 крон за каждое место, которое игрок занимает в таблице на момент расчёта. Точный порядок начисления фиксирует ведущий.", "img": "", "anim": "", "category": "neutral", "marks": ["neu", "auto"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Пурга", "icon": "🌨️", "text": "Следующий дроп не тратит слот", "details": "Следующий дроп не считается использованным слотом и не обнуляет прогресс. Если на игроке одновременно висит «Черешня», оба эффекта сгорают при попытке использовать дроп.", "img": "", "anim": "", "category": "neutral", "marks": ["neu", "auto"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Доспех Медведя", "icon": "🐻", "text": "Блокирует следующую потерю положительного эффекта", "details": "Защищает один положительный эффект от потери или сгорания. Когда другой эффект должен забрать положительный эффект, «Доспех Медведя» тратится вместо него.", "img": "", "anim": "", "category": "neutral", "marks": ["neu", "auto"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Что-то на Старшей речи", "icon": "🔤", "text": "Wordle: 1–2 попытки +10, 3–4 +6, 5 — 0, 6 −2, не угадал −5", "details": "Спидранер играет в Wordle и за шесть попыток отгадывает слово. 1–2 попытки: +10 крон, 3–4 попытки: +6 крон, 5 попыток: 0 крон, 6 попыток: −2 кроны, не угадал: −5 крон.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "game"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Игра в соломинки", "icon": "🌾", "text": "Не достань короткую соломинку: от +2 до +20 крон", "details": "У судьи 6 соломинок, 1 из которых короткая. Цель — не достать короткую соломинку. Спидранер может совершить ещё 4 попытки не достать короткую соломинку, но с каждой попыткой количество коротких соломинок увеличивается на 1, а длинных уменьшается на 1. С каждой попыткой растёт и награда: 1: +2 кроны, 2: +4 кроны, 3: +8 крон, 4: +12 крон, 5: +20 крон. Можно пригласить дополнительного спидранера для подтверждения соломинок у судьи по демке.", "img": "", "anim": "", "category": "positive", "marks": ["pos", "game"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Коровья лепёха", "icon": "💩", "text": "−15 крон сразу", "details": "Срабатывает автоматически в момент выпадения: сразу списывает 15 крон и показывает уведомление. В инвентарь не попадает.", "img": "", "anim": "", "category": "negative", "marks": ["neg", "instant"], "tone": "neg", "bad": true, "immediate": -15}, {"name": "Черешня", "icon": "🍒", "text": "Дроп следующей игры −50 крон. Вместе с Пургой оба сгорают", "details": "Если следующая игра будет дропнута, итоговый штраф составит −50 крон. Если одновременно активна «Пурга», при попытке использовать дроп оба эффекта сгорают без штрафа.", "img": "", "anim": "", "category": "negative", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Интоксикация", "icon": "☠️", "text": "Максимальная сложность, кроме режима с одной жизнью", "details": "Текущую игру нужно проходить на максимальной доступной сложности. Исключение — режим с одной жизнью: его включать нельзя. Эффект действует на текущую игру.", "img": "", "anim": "", "category": "negative", "marks": ["neg", "game"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Зараза", "icon": "🦠", "text": "Теряешь случайный положительный эффект", "details": "При применении один случайный активный положительный эффект текущей игры сгорает. Если положительных активных эффектов нет, «Зараза» просто занимает слот до конца игры.", "img": "", "anim": "", "category": "negative", "marks": ["neg", "instant"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Фисштех", "icon": "🌿", "text": "Положительный эффект срабатывает с шансом 50% и тратится в любом случае", "details": "Пока эффект активен, каждый положительный эффект текущей игры срабатывает только с вероятностью 50%. Проверка делается при применении; эффект тратится даже при неудачном броске.", "img": "", "anim": "", "category": "neutral", "marks": ["neu", "auto"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Тематический кудесник", "icon": "🎭", "text": "Следующая игра только из случайного жанра", "details": "Следующая игра должна быть из одного случайного жанра, который объявляет ведущий. Если игрок уже выбрал игру из другого жанра, её нужно заменить.", "img": "", "anim": "", "category": "neutral", "marks": ["neu", "before"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Сундук с хламом", "icon": "🧰", "text": "Игру выбирает соперник (соло — самая длинная)", "details": "Игру выбирает соперник. Если игрок играет соло, берётся самая длинная игра из доступного пула. Выбранную игру нужно сохранить в карточке игрока.", "img": "", "anim": "", "category": "negative", "marks": ["neg", "before"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Ржавая подкова", "icon": "🧲", "text": "Норма −10%", "details": "Итоговые кроны за следующую игру уменьшаются на 10%. Сначала считается обычная награда, затем вычитается штраф.", "img": "", "anim": "", "category": "negative", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Ведьмачий налог", "icon": "💰", "text": "Цель получит на 12 крон меньше, ты получишь 6", "details": "Выбранный спидранер получает на 12 крон меньше за прохождение его текущей игры. Вы получаете 6 крон, когда он проходит эту игру.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Половинчатый", "icon": "✂️", "text": "Половина наград, кроме оценки времени", "details": "Текущая игра у выбранного спидранера даёт половину от награды, положенной за все показатели, кроме оценки времени.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Зелье с кровью допплера", "icon": "🧪", "text": "Скопируй положительный эффект цели", "details": "Скопируйте любой положительный эффект выпавшего спидранера по своему желанию.", "img": "", "anim": "", "category": "gnus", "marks": ["neu", "instant"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Северный ветер", "icon": "🌬️", "text": "Один бонус к стоимости игры не работает", "details": "У выбранного спидранера один случайный эффект на увеличение стоимости его текущей игры перестаёт работать.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Прирожденный неудачник", "icon": "🎲", "text": "Следующая мини-игра без выигрыша, проигрыш удвоен", "details": "Выбранный спидранер не может получить кроны за следующую сыгранную мини-игру, при этом потеря крон в случае негативного результата этой мини-игры удваивается.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Дырявая кружка", "icon": "🍺", "text": "Нет заряженной кости за прохождение", "details": "Выбранный спидранер не получает бросок заряженных костей за следующее прохождение игры.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Игни", "icon": "🔥", "text": "Сгорает случайный положительный эффект", "details": "Выбранный спидранер теряет случайный положительный эффект.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "instant"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Разряженные кости", "icon": "🪫", "text": "Следующий обычный бросок без положительных эффектов", "details": "Следующий обычный бросок костей у выбранного спидранера состоит исключительно из негативных и нейтральных эффектов.", "img": "", "anim": "", "category": "gnus", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Непреднамеренная гнусность", "icon": "↪️", "text": "Следующая гнусность уйдёт другому", "details": "Получив гнусность от другого игрока, спидранер отправит её на другого случайного спидранера. После этого эффект пропадает.", "img": "", "anim": "", "category": "judge", "marks": ["neu", "auto"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Лепреконский подгон", "icon": "🍀", "text": "Минусы следующего обычного броска = +4 кроны", "details": "Выбранный спидранер получает судейские кости на следующий бросок обычных костей. Все негативные пункты заменяются на +4 кроны.", "img": "", "anim": "", "category": "judge", "marks": ["pos", "auto"], "tone": "pos", "bad": false, "immediate": 0}, {"name": "Лепреконский подсер", "icon": "🥀", "text": "Плюсы следующего обычного броска = −3 кроны", "details": "Выбранный спидранер получает судейские кости на следующий бросок обычных костей. Все позитивные пункты заменяются на −3 кроны.", "img": "", "anim": "", "category": "judge", "marks": ["neg", "auto"], "tone": "neg", "bad": true, "immediate": 0}, {"name": "Спидранерская дуэль", "icon": "⚔️", "text": "Вызови соперника: победа +10, поражение −4", "details": "Выбранный спидранер может выбрать второго спидранера, чтобы вызвать его на дуэль. Выбранного спидранера нельзя вызвать больше одного раза. Победивший спидранер получает 10 крон, проигравший теряет 4 кроны.", "img": "", "anim": "", "category": "judge", "marks": ["neu", "game"], "tone": "neu", "bad": false, "immediate": 0}, {"name": "Лучший голос НАСРАНа", "icon": "🎤", "text": "Песня: +5, отказ: −5", "details": "Случайный спидранер исполняет песню. За исполнение получает 5 крон, за отказ: −5 крон.", "img": "", "anim": "", "category": "judge", "marks": ["neu", "instant"], "tone": "neu", "bad": false, "immediate": 0}], "runs": [{"when": "2026-12-24T12:00:00.000Z", "id": "p2", "game": "The Witcher 3: Wild Hunt", "secs": 7200, "par": 51.5, "kr": 168, "rate": "9,5", "note": "Шедевр, но слишком много побочек.", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2015"}, {"when": "2026-12-23T12:01:00.000Z", "id": "p2", "game": "Hades II", "secs": 18000, "par": 43.5, "kr": 146, "rate": "8,5", "note": "Играется как масло.", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2016"}, {"when": "2026-12-22T12:02:00.000Z", "id": "p2", "game": "Elden Ring", "secs": 28800, "par": 35.5, "kr": 124, "rate": "7,5", "note": "", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2017"}, {"when": "2026-12-21T12:03:00.000Z", "id": "p2", "game": "Cyberpunk 2077", "secs": 39600, "par": 27.5, "kr": 102, "rate": "6,5", "note": "Город красивый, багов много.", "cover": "", "res": "Пройдено", "fx": "Пурга", "release": "2018"}], "history": [{"when": "2026-12-20T18:12:00.000Z", "id": "p2", "player": "LASQA", "effect": "", "action": "Игра начата", "kr": 0, "game": "The Witcher 3: Wild Hunt", "target": ""}, {"when": "2026-12-20T18:12:30.000Z", "id": "p2", "player": "LASQA", "effect": "", "action": "Таймер запущен", "kr": 0, "game": "The Witcher 3: Wild Hunt", "target": ""}, {"when": "2026-12-20T18:14:00.000Z", "id": "p2", "player": "LASQA", "effect": "Пурга", "action": "выпал", "kr": 0, "game": "The Witcher 3: Wild Hunt", "target": ""}, {"when": "2026-12-21T06:12:00.000Z", "id": "p2", "player": "LASQA", "effect": "", "action": "Таймер остановлен", "kr": 0, "game": "The Witcher 3: Wild Hunt", "target": "43200"}, {"when": "2026-12-24T18:12:00.000Z", "id": "p2", "player": "LASQA", "effect": "", "action": "Игра начата", "kr": 0, "game": "Cyberpunk 2077", "target": ""}, {"when": "2026-12-24T18:14:00.000Z", "id": "p2", "player": "LASQA", "effect": "Заказ на чудовище", "action": "начислено автоматически", "kr": 20, "game": "Cyberpunk 2077", "target": ""}, {"when": "2026-12-24T19:02:00.000Z", "id": "p4", "player": "PRADEN", "effect": "Коровья лепёха", "action": "начислено автоматически", "kr": -15, "game": "", "target": ""}], "now": 0, "gnusResetAt": 1798405200000, "duels": [], "admin": true, "me": "p2", "skins": [], "art": {"bg": "", "logo": "", "on": "", "off": ""}, "config": {"pointauc": "https://pointauc.com", "poolCount": 214, "poolInfo": "Пул сезона: 214 игр, от 2 до 80 часов HLTB", "musicUrl": "", "ambientUrl": "", "clickUrl": "", "musicVolume": 0.2, "ambientVolume": 0.35, "uiVolume": 0.5}, "adminSettings": {"pool": "The Witcher 3 | 51.5\nHades II | 22", "pointauc": "https://pointauc.com", "poolInfo": "Пул сезона: 214 игр", "musicUrl": "", "ambientUrl": "", "clickUrl": "", "musicVolume": 0.2, "ambientVolume": 0.35, "uiVolume": 0.5}, "rules": "## Основное\n\n\n- **Победитель:** тот, у кого к концу ивента **больше всего крон**. При равенстве выше тот, кто **прошёл больше игр**.\n\n- **Судья:** \"Goatred\". Если судья тоже играет, то вопросы о нём самом **решаются голосованием** остальных.\n\n---\n# Один круг\n\n\n- **Прокрутка аукциона игр** на **pointauc.com**.\n\n- **Внесение игры на сайте**: в «Управлении» впишите игру и часы HLTB и нажмите **«Сохранить игру»**.\n\n- **Прохождение**: нажмите **«Старт / пауза»** и играйте. Паузу можно ставить хоть на неделю, но не дальше конца сезона.\n\n- **Прохождение/дроп**: при прохождении оценка, комментарий и **«Пройдено»**, при дропе **«Дроп»**.\n\n- **Броски накопленных костей**.\n\n- **Конец круга**.\n\n---\n\n  \n# Кроны\n\n  \n\n- За прохождение: **100 × время HLTB ÷ ваше время**, **не меньше 50** и **не больше 200**.\n\n- За дроп: **минус 50 крон**. Баланс **может уходить в минус**.\n\n\n---\n# Таймер\n\n  \n\n- В таймер идёт **всё время, пока вы сидите за игрой**: меню, настройки, катсцены, смерти и перезапуски.\n\n- Пауза только тогда, когда вы **отошли от игры**.\n\n- Не пройденная к концу сезона игра **крон не даёт и не отнимает**.\n  \n---\n# Командный режим\n\n  \n\n- Режим открывается **только по эффекту**.\n\n- Пилот играет и **гайды сам не смотрит**.\n\n- Штурман **читает гайды вслух** и **не видит экран пилота**.\n\n- Штурман получает сверху **30% от крон пилота**.\n\n- В этом режиме запреты на гайды и подсказки не действуют для того, что читает штурман.\n\n  \n\n---\n\n  \n\n## Общие правила\n\n\n- У каждого спидранера есть лимит: до **10 игр** из аукциона за ивент. Поэтому не нужно сидеть сутками: победить можно не количеством, а скоростью прохождения.\n\n- Все аукционы проводятся на **pointauc.com**.\n\n- Каждый должен иметь возможность **доказать, что действительно прошёл** игру: **стрим** (можно **без звука**) на Twitch, YouTube или в Discord, запись либо другое доказательство, заранее согласованное с судьёй.\n\n- **Запрещено смотреть спидраны** игр **без соответствующего эффекта**. Исключение: игры, которые вы уже прошли.\n\n- В момент выбора игры на сайте игроку **необходимо выбрать правильную версию**. Даже если на **торрент раздаче / вашей библиотеке** только издание, аналогичное **GOTY Edition** со **всеми включёнными дополнениями**, **игрок выбирает основную игру**, т.к. будет проходить только её. **Исключения — игры, в которых DLC вшито в сюжет и не может быть скипнуто (прим. *Deus Ex: Human Revolution*)**.\n\n- Если у вас нет **копии игры** в **Steam / Epic Games** и у вас нет доступа к **Rutracker.org**, **обращайтесь к судейству и вам скинут торрент игры**. В случае отказа, будет засчитано как \"**Дроп игры**\".\n\n---\n\n# Какую версию выбирать?\n\n- Всегда выбирается **основная игра**, даже если у вас GOTY Edition со всеми дополнениями. Исключение: **DLC вшито в сюжет** и не пропускается (пример: *Deus Ex: Human Revolution*).\n\n- Можно выбрать оригинал и играть в ремастер, если ремастер меняет **только графику**, но не геймплей.\n\n\n\n## Аукцион\n\n---\nПул состоит из игр, **предложенных спидранерами**. Заказывать можно игры, которые вы **не проходили**, а также те, что **прошли все спидранеры**.\n**Каждый кладёт поровну**, по жанравому разделению\n---\n\n# Требования к заказу\n\n- Игра на **PC** или на консоли 2000-х с удобным рабочим **эмулятором** (например, PCSX2).\n\n- Игра доступна на **рутрекерах** и не нужно ебаться с поиском лост медиа.\n\n- Есть на **HLTB** с временем Main Story и минимум **4 оценками** в этой категории.\n\n- DLC можно заказать, только если это **stand-alone** с отдельной страницей на HLTB.\n\n- Моды можно заказывать, если они **в корне меняют геймплей** и имеют страницу на HLTB с Main Story и минимум **4 оценками**.\n\n> Заказывать можно **только игру**, а **не условия прохождения**. «Пройди за этот класс» — лишь пожелание, его можно не выполнять.\n  \n---\n\n# Запрещённые категории\n\n- **VR-игры**, **MMO** и игры только с **кооперативным прохождением**.\n\n- Стратегии в стиле контурных карт и песочницы **без сюжета** и обозначенной концовки, где вы сами настраиваете мир, фракцию и условия старта.\n\n- **Визуальные новеллы**. Ими **не считаются** игры с достаточным количеством мини-игр, игры со свободным перемещением по локациям, видеоквесты и серия *Danganronpa*.\n\n- Текстовые игры и **интерактивное кино**, где почти нет геймплея, кроме выбора ответов.\n\n- **Тривии**, викторины и обучающие программы (языки, программирование и т. п.).\n\n- **Бесконечные кликеры**.\n\n- Порты мобильных игр, заточенные под **микротранзакции**.\n\n- Игры **без русского или английского интерфейса**.\n\n- Игры с **открытым порно**, а также запрещённые по возрасту или законом для спидранера. Сами по себе теги «nudity» и «sexual content» не повод для реролла. Если наготу можно отключить в настройках, реролл **по желанию**.\n\n- **Повторное прохождение** одной игры в другой версии (*The Binding of Isaac* и *Rebirth*). Исключение: геймплей существенно отличается (*Mafia* и *Mafia: Definitive Edition*).\n\n- Игры, которые вы **уже дропнули или реролльнули** в этом ивенте.\n\n  \n---\n# Реролл\n\n**Бесплатный (обязательный):** \"выпала игра, которую вы прошли до ивента (а проходили не все спидранеры).\"\n\n**По желанию (не чаще одного раза на 2 аукциона):**\n\n  \n\n- игра **длиннее 30 часов** по HLTB, хоть на минуту;\n\n- игра не помещается в **оставшееся время** ивента;\n\n- игра в **раннем доступе**.\n\n---\n\n## Прохождение игры\n\n**Игра считается пройденной, если:**\n\n- **Были показаны финальные титры.** Не всегда в играх титры можно увидеть только в конце игры. **Примеры:**\n---\n  - *NieR:Automata* — титры появляются после каждого акта. Игроку надо дойти до момента игры, когда после титров не будет продолжения игры, или если после этих титров игрока выбрасывают в открытый мир **без сюжетного продолжени**я.\n  - *Far Cry 5* — титры активируются через 5 минут после начала игры, если игрок **решает не арестовывать главного антагониста**. Такие титры причисляются к категории «**шуточные**», игрок должен дойти до **финала игры и получить нормальные титры**.\n  - **Ошибочный Bad Ending** — в некоторых играх по ходу игры можно активировать «**плохую концовку**» и досрочно закончить игру, сократив определённую часть контента. Ввиду своей неоднозначности иногда плохая концовка может быть спутана с **Game over'ом**, т.е. **с проигрышем**. Поэтому игроку необходимо **проконсультироваться с судьёй ивента**, чтобы понять, можно ли такую концовку считать прохождением игры.\n  - *The Outer Worlds* и её аналоги — когда в игре игроку предлагают досрочно закончить игру и потерять весомую часть сюжетного контента (например, пропустить целый акт в *Baldur's Gate 3*), при этом сама концовка не относится к Bad Ending'у, игрок не может использовать её как доказательство прохождения игры. Необходимо пройти игру до конца.\n---\n- **Игра была пройдена на альтернативную концовку**, при которой **была упущена лишь малая часть сюжетного контента**. Для честности прохождения в таком случае **стоит проконсультироваться с судьёй ивента**. Иначе вас ждёт **обсёр** со стороны других честных игроков.\n- **В играх без сюжета, но с уровнями**, есть несколько способов пройти игру:\n---\n  - а) Если уровни открываются один за другим, необходимо открыть все уровни и пройти финальный.\n  - б) Если все уровни открыты сразу, необходимо пройти каждый из них хотя бы на одну звезду или на минимальное требование игры.\n  - **При этом для зачёта о пройденной игре не требуется проходить бонусные и экстра-уровни. Также, если уровни разделены на сложности, стримеру необходимо проконсультироваться с судьёй, чтобы определить, какие уровни ему нужно проходить.**\n---\n- **В играх, в которых присутствует программный хайскор** (а не хайскор реальных людей) — нужно побить этот **программный хайскор**.\n- **В играх жанра Roguelike** необходимо пройти один полноценный игровой цикл. Игровой цикл заканчивается в тот момент, когда после убийства какого-то босса **игра начинает повторяться**, игрок начинает свой прогресс заново и т.д. Тем не менее, из-за специфики жанра **необходимо уточнить условия прохождения у судьи**.\n- **В стратегиях с кампаниями** необходимо пройти все кампании основной игры, даже если они **открыты сразу**. Исключением может быть только случай, когда выбор кампании влияет исключительно на то, с перспективы какой стороны игрок будет смотреть на основной сюжет игры, а сами миссии будут идентичны или очень похожи на миссии другой кампании.\n- **В играх серии LEGO**, которые сделаны по фильмам, необходимо пройти все части этих фильмов, даже если они открыты изначально.\n- **В играх, где нет очевидной сюжетной линии** (прим. *Sea Dogs: City of Abandoned Ships*), игроку разрешается выяснить с помощью интернета об основной сюжетной ветке, а именно о том, как её активировать, после чего пройти эту сюжетную ветку.\n- **В версиях игры GOTY Edition и его аналогах** необходимо пройти основную сюжетную линию **без включённых в игру DLC**.\n- **Если выпала эпизодическая игра**, нужно перейти со страницы ролла игр на сайт HLTB и выяснить, **ведёт ли переход на полную игру** или же **только на конкретный эпизод**. Если на **полную — необходимо пройти всю игру**, если на **конкретный эпизод — можно пройти только его**.\n---\n\n\n## Что запрещено во время игры\n\n\n- **Чит-коды, трейнеры, макросы** и сторонние программы, влияющие на игру (экранный прицел **не считается**).\n\n- **Моды и изменения файлов**, влияющие на геймплей.\n\n- Ограничивать **FPS ниже 30**, если этого не требует сама игра.\n\n- Читать **мануалы** **без соответствующего эффекта**.\n\n- Делать **скриншоты и фото** в играх на память.\n\n- Использовать **преимущества GOTY** и других изданий, которых не было в оригинале. Предметы из DLC, найденные по ходу игры, **использовать можно**.\n\n- **Смотреть прохождение** этой игры, в том числе у других спидранеров.\n\n- Играть в **кооперативе** или на **онлайн-серверах** **без соответствующего эффекта**.\n\n- Включать **интеграцию с Twitch**.\n\n- Откатываться на **старую версию** игры. Играть нужно на **актуальной**.\n\n- Фармить время в **AFK**: таймер идёт, только пока вы реально играете.\n\n- Использовать спидранерские **гличи и баги** **без соответствующего эффекта** или общей договорённости до начала игры. По умолчанию только **glitchless**.\n\n---\n\n## Подсказки\n\nПомочь при долгом затупе или поделиться мнением о прокачке нормально, если не каждую минуту.\n\n---\n\n**Нельзя** (ни в чате, ни голосом):\n\n- рассказывать о **багах, гличах, абузах и скипах**, о которых спидранер не знал;\n\n- копировать **пошаговые прохождения**;\n\n- **пересказывать прохождение** в стиле «мой дед был машинистом, поэтому каждый раз делал вот это и вот это»;\n\n- раскрывать **ключевые механики** и **имбалансные предметы**.\n\n---\n\n\n## Сложность\n\n- Без эффектов на сложность выбирается **средняя**, в том числе для боёв и головоломок.\n\n- Если точной средней нет, берётся ближайшая к середине **в сторону усложнения**.\n\n- Если есть эффект на сложность, выбирайте **по эффекту**.\n\n- **Выбор обязателен**, даже если игра сама предлагает лёгкий уровень.\n\n- **Менять другие настройки**, влияющие на сложность (число жизней, силу врагов), **нельзя**.\n\n## Дроп\n\nДропнуть игру можно только после **часа** активного геймплея. Штраф указан в разделе «Кроны».\n\n  \n## Игра в кости\n\n- Игра в кости нужна для получения **положительных, нейтральных или отрицательных эффектов** и событий после прохождения игры.\n\n- Спидранер **обязан совершить все броски**, которые он накопил за игру, кроме случая, когда **время ивента подошло к концу**.\n\n- Всего существует три вида костей: **обычные, заряженные и гнусные**.\n\n---\n\n# Заряженные кости\n\n- Дают **исключительно позитивный эффект**.\n\n- Бросок автоматически даётся **за прохождение игры** и всегда активируется **после обычных бросков**.\n\n- На долгих играх спидранер получает **дополнительный бросок** спустя **10 часов** игрового времени и далее **каждые следующие 10 часов** (20, 30 и т.д.).\n\n- За время **сверх прохождения по HLTB** дополнительные броски **не даются**.\n---\n# Обычные кости\n- Бросаются **после каждого прохождения** и могут дать **позитивный, нейтральный или негативный** эффект.\n\n- Все **негативные эффекты активируются автоматически** при возможности их выполнения.\n\n- Все **позитивные эффекты активируются по желанию** спидранера, кроме тех, в описании которых есть соответствующее примечание.\n\n- Эффекты с обратным свойством на одну механику (прим. сложность игры) при использовании обоих **нивелируют друг друга**.\n\n- **Позитивные эффекты не выпадают повторно**, пока находятся у спидранера, кроме эффектов на получение крон.\n\n- **Негативные эффекты не выпадают повторно** в течение хода, кроме эффектов на потерю крон.\n---\n# Гнусные кости\n- Дают **негативный эффект**, который спидранер или судья использует **на других спидранеров**.\n\n- Один спидранер не может получить суммарно больше **четырёх гнусностей за сутки**.\n\n- **1 бросок** даётся за каждые **2 пройденные игры без дропов**.\n\n## НАСРАЛьский рыцарский турнир\n\nВключается, когда вам выпала игра, которую **уже прошёл другой спидранер** в этом ивенте. Это **соревнование на время** с текущим чемпионом этой игры.\n\n- **Прошли быстрее**: получаете **30 крон**, соперник их теряет.\n\n- **Прошли медленнее**: отдаёте столько же сопернику.\n\n- Следующий спидранер соревнуется только с **действующим чемпионом**.\n\n- Реролльнутые и дропнутые игры в турнире **не участвуют**.\n---\n**Защита отстающих.** Если соперник ниже вас **на 5 мест и больше**:\n- при победе вы становитесь чемпионом, но **крон не забираете**;\n\n- при проигрыше **отдаёте кроны** ему.\n---\nЕсли же соперник выше вас **на 5 мест и больше**, то при победе вы забираете кроны, а при проигрыше **ничего не теряете**.\n**Места фиксируются** в момент, когда претендент получил игру.\n---\n\n## Судейство\n**Нарушения и возможные наказания**:\n---\n- **Неправильная сложность:** перепройти на правильной.\n- **Не все лоты добавлены в колесо:** в начале игры реролл или повторный аукцион, позже штраф крон по мере свинства.\n- **Игра завершена неправильно:** до следующего аукциона допройти, позже штраф крон по мере свинства.\n- **Нарушение правил подсказок:** предупреждение, при повторах штраф крон.\n---\n- Судья может назначить и другие наказания, вплоть до перепрохождения игры.\n- Игра пройдена **втрое быстрее HLTB** или ещё быстрее: судья проверяет, **не было ли нарушений** и **та ли страница HLTB** (игра, версия, Main Story). Если всё чисто, кроны идут **по формуле** без пересчёта.\n- Сообщить о чужом нарушении может **любой спидранер**.\n- Срок давности нарушения — **24 часа**.\n- Решение судьи **можно оспорить**, приведя аргументы. Если договориться не вышло, голосуют спидранеры, не замешанные в споре.\n", "eventPaused": false, "base": "https://script.google.com/macros/s/demo/exec"};
 (function () {
   var ST = window.__MOCK;
   function deep() { ST.now = Date.now(); return JSON.parse(JSON.stringify(ST)); }
@@ -871,7 +941,7 @@ window.__MOCK = {"players": [{"row": 2, "id": "p1", "name": "MELHARUCOS", "kr": 
           withFailureHandler: function (bad) {
             return {
               getState: function () { var o = deep(); setTimeout(function () { ok(o); }, 60); },
-              act: function (t, action, id, v) { setTimeout(function () { ok(fn(action, id, v)); }, 90); }
+              act: function (t, action, id, v) { setTimeout(function () { ok(fn(action, id, v)); }, 900); /* задержка как у настоящего сервера */ }
             };
           }
         };
@@ -884,9 +954,15 @@ window.__MOCK = {"players": [{"row": 2, "id": "p1", "name": "MELHARUCOS", "kr": 
     if (action === 'timer') { p = P(id); if (p) { if (p.start) { p.acc = Number(p.acc) + (Date.now() - Number(p.start)) / 1000; p.start = 0; } else { p.start = Date.now(); } } }
     if (action === 'finish') { p = P(id); if (p) { p.done = Number(p.done) + 1; p.kr = Number(p.kr) + 150; p.game = ''; p.start = 0; p.acc = 0; p.log = 'Пройдено, +150 крон'; } out.notice = {id: '1', kind: 'use', title: 'Забег закрыт', text: 'Игра зачтена', effect: 'Гром', kr: 150, category: 'positive'}; }
     if (action === 'drop') { p = P(id); if (p) { p.drop = Number(p.drop) + 1; p.game = ''; p.start = 0; p.acc = 0; p.log = 'Дроп'; } }
-    if (action === 'game') { p = P(id); if (p) { p.game = v.game; p.par = Number(v.par) || 0; p.nav = v.nav; p.release = v.release; p.log = ''; } }
-    if (action === 'roll') { out.notice = {id: '2', kind: 'roll', title: 'Выпал эффект', text: 'Пурга добавлен в инвентарь', effect: 'Пурга', kr: 0, category: 'passive'}; }
-    if (action === 'use') { out.notice = {id: '3', kind: 'use', title: 'Эффект использован', text: 'Заказ на чудовище: +20 крон', effect: 'Заказ на чудовище', kr: 20, category: 'positive'}; }
+    if (action === 'game') { p = P(id); if (p) { p.game = v.game; p.par = Number(v.par) || 0; p.nav = v.nav; p.release = v.release; p.cover = v.cover || ''; p.log = ''; } }
+    p = P(id);
+    function note(title, text, effect, kr) { out.notice = {id: String(Date.now()), kind: 'roll', title: title, text: text, effect: effect, kr: kr || 0}; }
+    if (p && action === 'roll') { var col = {c: 'kz', o: 'ko', g: 'kg'}[v.type]; p[col] = Math.max(0, Number(p[col]) - 1); var t = v.type === 'g' ? P(v.target) : p; t.fx.push('Гром'); note('Выпал эффект', 'Гром добавлен в инвентарь', 'Гром'); }
+    if (p && action === 'use') { var i = typeof v === 'object' ? v.idx : v; var n = p.fx.splice(i, 1)[0]; p.active.push(n); note('Эффект активирован', n, n); }
+    if (p && action === 'grant') { p.fx.push(v); note('Выдано: ' + p.name, v, v); }
+    if (p && action === 'give') { p[v.col] = Math.max(0, Number(p[v.col]) + Number(v.n)); }
+    if (p && action === 'adj') { p.kr = Number(p.kr) + Number(v); }
+    out = Object.assign(deep(), {notice: out.notice});
     return out;
   }
   window.google = {script: {run: trap(act)}};
@@ -937,26 +1013,27 @@ var TYPES = [
 ];
 var MARK_INFO = {
   pos: ['Положительный эффект'], neu: ['Нейтральный эффект'], neg: ['Отрицательный эффект'],
-  instant: ['Моментальное применение', 'mode-instant', '<path d="M18 3 7 18h8l-2 11 12-16h-8z"/>'],
-  auto: ['Автоматическое применение', 'mode-auto', '<path d="M26 12a11 11 0 0 0-20-1M6 4v7h7M6 20a11 11 0 0 0 20 1M26 28v-7h-7"/>'],
-  before: ['Использовать по желанию до вращения колеса аукциона', 'mode-manual', '<path d="M11 17V7a2 2 0 0 1 4 0v8V5a2 2 0 0 1 4 0v10V7a2 2 0 0 1 4 0v11c0 7-3 11-9 11-5 0-7-4-10-11 0-3 3-3 5 1"/>'],
-  auction: ['Можно применять во время аукциона', 'effect-when', '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v9M16 19v9M4 16h9M19 16h9M8 8l6 6M18 18l6 6M24 8l-6 6M14 18l-6 6"/>'],
-  game: ['Можно применять во время игры', 'when-game', '<path d="M9 9h14c5 0 8 15 4 16-3 0-4-5-7-5h-8c-3 0-4 5-7 5-4-1-1-16 4-16zM9 13v6M6 16h6M22 14h.1M25 17h.1"/>']
+  instant: ['Моментальное применение', 'mode-instant'],
+  auto: ['Автоматическое применение', 'mode-auto'],
+  before: ['Использовать по желанию до вращения колеса аукциона', 'mode-manual'],
+  auction: ['Можно применять во время аукциона', 'effect-when'],
+  game: ['Можно применять во время игры', 'when-game'],
+  after: ['Использовать по желанию после вращения колеса аукциона, до завершения аукциона', 'mode-manual']
 };
-MARK_INFO.after = ['Использовать по желанию после вращения колеса аукциона, до завершения аукциона', 'mode-manual', MARK_INFO.before[2]];
-/* пока файла значка нет в репозитории, рисуется запасной */
-var MODE_OK = {};
-['mode-instant', 'mode-auto', 'mode-manual', 'effect-when', 'when-game'].forEach(function (f) {
-  var im = new Image();
-  im.onload = function () { MODE_OK[f] = true; };
-  im.src = RAW + 'Textures/' + f + '.webp';
-});
 
 var SKINS = [
   {name: 'Гоатред', url: RAW + 'Textures/Skins/Goatred_Default.png'},
   {name: 'Монстрик', url: RAW + 'Textures/Skins/Monstrik_Default.png'},
   {name: 'Сларк', url: RAW + 'Textures/Skins/Slark_Default.png'}
 ];
+/* ссылки на скины прямо в коде, без таблицы: ключ — ник в нижнем регистре или id игрока.
+   Имеет приоритет над листом «Образы». Пример:
+   var SKINS_CODE = {
+     'lasqa': ['https://example.com/skin1.png', 'https://example.com/skin2.png'],
+     'p2': ['https://example.com/other.png']
+   };
+*/
+var SKINS_CODE = {};
 
 var SFX = {
   click: RAW + 'Audio/ui/UI_Menu_Button_Paper_Click.mp4',
@@ -977,7 +1054,7 @@ var SFX = {
 };
 
 var S = null;
-var view = {tab: 'players', right: 'card', sel: '', fx: '', totals: false, rule: 0, shelfOff: 0, shelfFor: ''};
+var view = {tab: 'players', right: 'card', sel: '', fx: '', totals: false, rule: 0, shelfOff: 0, shelfFor: '', profLog: false, turns: {}};
 var skinned = {};
 var clockSkew = 0;
 var busy = false;
@@ -1160,15 +1237,37 @@ function api(action, id, v) {
     google.script.run.withSuccessHandler(res).withFailureHandler(rej).act(TOKEN, action, id, v);
   });
 }
-function send(action, id, v) {
-  if (busy) return Promise.resolve();
-  busy = true;
+var BUSY_TEXT = {roll: 'Бросаем кости…', game: 'Сохраняем игру…', timer: 'Переключаем таймер…', finish: 'Засчитываем игру…', drop: 'Дропаем игру…', use: 'Активируем эффект…', grant: 'Выдаём эффект…', copy: 'Копируем эффект…', settings: 'Сохраняем настройки…'};
+var lastClick = null;
+function setBusy(on, action) {
+  busy = on;
+  var box = document.getElementById('busy');
+  if (on) box.querySelector('span').textContent = BUSY_TEXT[action] || 'Загрузка…';
+  box.className = on ? 'show' : '';
+  document.getElementById('stage').classList.toggle('waiting', on);
+  Array.prototype.forEach.call(document.querySelectorAll('.loading'), function (n) { n.classList.remove('loading'); });
+  if (on && lastClick && lastClick.isConnected && /(^| )(btn|mini|fxBtn)( |$)/.test(lastClick.className)) lastClick.classList.add('loading');
+}
+/* opt.min: не показывать ответ раньше, чем через столько мс; opt.before: вызвать перед отрисовкой; opt.quiet: без всплывашки */
+function send(action, id, v, opt) {
+  opt = opt || {};
+  if (busy) {
+    toast('Подождите', 'Предыдущее действие ещё выполняется');
+    var no = Promise.reject(new Error('Подождите, идёт загрузка'));
+    no.catch(function () {});
+    return no;
+  }
+  setBusy(true, action);
+  var from = Date.now();
   return api(action, id, v).then(function (res) {
-    busy = false;
-    apply(res);
+    return new Promise(function (ok) { setTimeout(function () { ok(res); }, Math.max(0, (opt.min || 0) - (Date.now() - from))); });
+  }).then(function (res) {
+    setBusy(false);
+    if (opt.before) opt.before(res);
+    apply(opt.quiet ? Object.assign({}, res, {notice: null}) : res);
     return res;
   }).catch(function (e) {
-    busy = false;
+    setBusy(false);
     play('err');
     toast('Ошибка', (e && e.message) || 'Не получилось');
     throw e;
@@ -1326,6 +1425,10 @@ function renderRight() {
   var p = player(view.sel);
   if (view.tab === 'effects') { el.innerHTML = '<div class="paperPad">' + fxHtml(p || {}) + '</div>'; return; }
   if (!p) { el.innerHTML = '<div class="paperPad"><div class="view"><div class="mid"><div class="overLine">Выберите игрока в списке слева</div></div></div></div>'; return; }
+  if (view.right === 'game' || view.right === 'roll') {
+    if (canAct(p)) { renderPanel(el, p); return; }
+    view.right = 'card';
+  }
   if (view.right === 'profile') { el.innerHTML = '<div class="paperPad">' + profileHtml(p) + '</div>'; return; }
   if (view.right === 'fx' && view.fx) { el.innerHTML = '<div class="paperPad">' + fxHtml(p) + '</div>'; return; }
   el.innerHTML = '<div class="paperPad">' + cardHtml(p) + '</div>';
@@ -1484,10 +1587,8 @@ function gnusTip(p) {
 function markHtml(code) {
   var m = MARK_INFO[code];
   if (!m) return '';
-  var icon;
-  if (!m[1]) icon = '<i><span class="propMark live ' + (code === 'neg' ? 'neg' : code === 'neu' ? 'pass' : 'pos') + '"><i></i></span></i>';
-  else if (MODE_OK[m[1]]) icon = '<i style="background-image:url(' + RAW + 'Textures/' + m[1] + '.webp)"></i>';
-  else icon = '<i><svg viewBox="0 0 32 32">' + m[2] + '</svg></i>';
+  var icon = m[1] ? '<i style="background-image:url(' + RAW + 'Textures/' + m[1] + '.webp)"></i>'
+    : '<i><span class="propMark live ' + (code === 'neg' ? 'neg' : code === 'neu' ? 'pass' : 'pos') + '"><i></i></span></i>';
   return '<div class="fxMark">' + icon + '<span>' + m[0] + '</span></div>';
 }
 function marksHtml(e) { return '<div class="fxSide">' + (e.marks || []).map(markHtml).join('') + '</div>'; }
@@ -1558,33 +1659,6 @@ function fxHtml(p) {
     '</div></div></div>' + shelfHtml(p);
 }
 
-function profileHtml(p) {
-  var runs = (S.runs || []).filter(function (r) { return String(r.id) === String(p.id); });
-  var time = num(p.total) + (p.start ? Math.max(0, (nowMs() - num(p.start)) / 1000) : 0);
-  var stats = '<div class="profStats">' +
-    '<span>Время в игре <b>' + hms(time) + '</b></span>' +
-    '<span>Пройдено <b>' + num(p.done) + '</b></span>' +
-    '<span>Дропы <b>' + num(p.drop) + '</b></span>' +
-    '<span>Стрик <b>' + num(p.streak) + '</b></span>' +
-    '<span>Роллы <i class="rd rd-g"></i><b>' + num(p.kz) + '</b></span>' +
-    '<span>Роллы <i class="rd rd-r"></i><b>' + num(p.ko) + '</b></span>' +
-    '<span>Роллы <i class="rd rd-b"></i><b>' + num(p.kg) + '</b></span>' +
-    '<span>Эффектов <b>' + (p.fx || []).length + '</b></span>' +
-  '</div>';
-  var list = runs.length ? runs.map(runHtml).join('') : '<div class="empty">Забегов ещё нет</div>';
-  return '<div class="view" id="profWrap">' +
-    '<div class="profHead"><div class="profId"><div class="profNav">' +
-      '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn"><span class="tt">Предыдущий участник</span></span></button>' +
-      '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn"><span class="tt">Следующий участник</span></span></button>' +
-    '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
-    '<button class="profBack" data-do="back"><span>Назад</span><i></i></button></div>' +
-    '<div class="profKrLine"><b>' + num(p.kr) + '</b> <em class="krWord">крон</em></div>' +
-    '<div class="profStatus">' + (p.game ? '<span class="stLbl">в игре:</span><b>' + esc(p.game) + '</b>' : (p.online ? 'в сети' : 'оффлайн')) + '</div>' +
-    stats +
-    '<div class="profGames"><h2>Игры этого ивента</h2><div class="sc runList">' + list + '</div></div>' +
-    '</div>';
-}
-
 function runHtml(r) {
   var kr = num(r.kr);
   var done = r.res === 'Пройдено';
@@ -1602,6 +1676,157 @@ function runHtml(r) {
     '</div>' +
     '<div class="runKr">кроны за игру<b class="' + (kr > 0 ? '' : 'zero') + '">' + (kr > 0 ? '+' : '') + kr + '</b></div>' +
   '</div>';
+}
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function stampShort(ms) {
+  var d = new Date(ms);
+  if (!isFinite(d.getTime())) return '';
+  return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function turnKey(p, t, i) {
+  return String(p.id) + ':' + String(t.startAt || '') + ':' + String(t.game || '') + ':' + i;
+}
+function isStartEvent(e) { return /^Игра начата/i.test(e.action || ''); }
+function turnLineHtml(e) {
+  var stamp = stampShort(e.at);
+  var txt = '';
+  if (isStartEvent(e)) {
+    txt = 'Игра «' + (e.game || 'без названия') + '» начата';
+  } else if (e.run) {
+    var r = e.run, kr = num(r.kr);
+    if (r.res === 'Пройдено') {
+      txt = 'Игра «' + (r.game || 'без названия') + '» пройдена';
+      var parts = [];
+      if (r.rate) parts.push('оценка ' + String(r.rate).replace('.', ',') + '/10');
+      if (kr) parts.push((kr > 0 ? '+' : '') + kr + ' крон');
+      if (num(r.secs)) parts.push('за ' + hms(r.secs));
+      if (parts.length) txt += ' · ' + parts.join(' · ');
+    } else {
+      txt = 'Игра «' + (r.game || 'без названия') + '» ' + (r.res === 'Дроп' ? 'дропнута' : 'завершена');
+    }
+  } else if (/^Таймер/i.test(e.action || '')) {
+    txt = e.action || 'Таймер';
+    if (/остановлен/i.test(txt) && num(e.target)) txt += ' · на ' + hms(num(e.target));
+  } else if (e.effect) {
+    txt = 'Эффект «' + e.effect + '» ' + (e.action || '');
+    if (num(e.kr)) txt += ' · ' + (num(e.kr) > 0 ? '+' : '') + num(e.kr) + ' крон';
+    if (e.target) txt += ' · ' + e.target;
+  } else {
+    txt = e.action || 'Событие';
+    if (e.game) txt += ' · ' + e.game;
+    if (num(e.kr)) txt += ' · ' + (num(e.kr) > 0 ? '+' : '') + num(e.kr) + ' крон';
+    if (e.target) txt += ' · ' + e.target;
+  }
+  return '<div class="turnLine"><time>' + esc(stamp) + '</time><span>' + esc(txt) + '</span></div>';
+}
+function buildTurns(p) {
+  var runs = (S.runs || []).filter(function (r) { return String(r.id) === String(p.id); });
+  var hist = (S.history || []).filter(function (h) { return String(h.id) === String(p.id); });
+  var events = [];
+  hist.forEach(function (h) {
+    var at = h.when ? new Date(h.when).getTime() : 0;
+    if (!isFinite(at) || !at) return;
+    events.push({at: at, action: h.action || '', effect: h.effect || '', game: h.game || '', kr: num(h.kr), target: h.target || ''});
+  });
+  var starts = events.filter(isStartEvent);
+  var used = {};
+  runs = runs.slice().sort(function (a, b) {
+    return new Date(a.when || 0).getTime() - new Date(b.when || 0).getTime();
+  });
+  runs.forEach(function (r) {
+    var end = r.when ? new Date(r.when).getTime() : 0;
+    if (!isFinite(end) || !end) return;
+    var g = String(r.game || '').trim().toLowerCase();
+    var startAt = 0;
+    for (var i = starts.length - 1; i >= 0; i--) {
+      var s = starts[i];
+      if (used[i]) continue;
+      if (s.at > end) continue;
+      if (String(s.game || '').trim().toLowerCase() !== g) continue;
+      startAt = s.at; used[i] = true; break;
+    }
+    if (!startAt) {
+      startAt = end - Math.max(0, num(r.secs)) * 1000 - (num(r.secs) ? 0 : 60000);
+      events.push({at: startAt, action: 'Игра начата', game: r.game || '', synthetic: true});
+    }
+    events.push({at: end, run: r, action: r.res === 'Пройдено' ? 'Игра пройдена' : 'Игра дропнута', game: r.game || ''});
+  });
+  events.sort(function (a, b) {
+    return (a.at - b.at) || ((isStartEvent(a) ? 0 : 1) - (isStartEvent(b) ? 0 : 1));
+  });
+  if (p.game) {
+    var g = String(p.game || '').trim().toLowerCase();
+    var has = starts.some(function (s) { return String(s.game || '').trim().toLowerCase() === g; });
+    if (!has) {
+      var atNow = p.start ? num(p.start) : nowMs() - Math.max(0, num(p.acc)) * 1000;
+      events.push({at: atNow, action: 'Игра начата', game: p.game, synthetic: true});
+      starts.push(events[events.length - 1]);
+    }
+  }
+  var turns = [];
+  events.forEach(function (e) {
+    if (isStartEvent(e)) {
+      turns.push({startAt: e.at, game: e.game || '', lines: []});
+      return;
+    }
+    if (!turns.length) turns.push({startAt: e.at, game: e.game || '', lines: []});
+    turns[turns.length - 1].lines.push(e);
+  });
+  turns.forEach(function (t, i) {
+    t.no = i + 1;
+    t.closed = i < turns.length - 1;
+    t.key = turnKey(p, t, i);
+    t.label = 'Ход ' + t.no + (t.closed ? ' завершён' : ' идёт');
+  });
+  return turns;
+}
+function turnsHtml(p) {
+  var turns = buildTurns(p);
+  if (!turns.length) return '<div class="empty">Ходов ещё нет</div>';
+  return turns.slice().reverse().map(function (t) {
+    var open = !!view.turns[t.key];
+    var lines = t.lines.slice().reverse();
+    return '<div class="turn' + (open ? ' open' : '') + '">' +
+      '<button class="turnHead" data-do="turn" data-key="' + esc(t.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="turnGame">' + esc(t.label) + '</span>' +
+        '<span class="turnTime">' + esc(stampShort(t.startAt)) + '</span>' +
+        '<span class="turnArrow"></span>' +
+      '</button>' +
+      '<div class="turnBody">' + lines.map(turnLineHtml).join('') + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function profileHtml(p) {
+  var runs = (S.runs || []).filter(function (r) { return String(r.id) === String(p.id); });
+  var time = num(p.total) + (p.start ? Math.max(0, (nowMs() - num(p.start)) / 1000) : 0);
+  var stats = '<div class="profStats">' +
+    '<span>Время в игре <b>' + hms(time) + '</b></span>' +
+    '<span>Пройдено <b>' + num(p.done) + '</b></span>' +
+    '<span>Дропы <b>' + num(p.drop) + '</b></span>' +
+    '<span>Стрик <b>' + num(p.streak) + '</b></span>' +
+    '<span>Роллы <i class="rd rd-g"></i><b>' + num(p.kz) + '</b></span>' +
+    '<span>Роллы <i class="rd rd-r"></i><b>' + num(p.ko) + '</b></span>' +
+    '<span>Роллы <i class="rd rd-b"></i><b>' + num(p.kg) + '</b></span>' +
+    '<span>Эффектов <b>' + (p.fx || []).length + '</b></span>' +
+  '</div>';
+  var list = runs.length ? runs.map(runHtml).join('') : '<div class="empty">Забегов ещё нет</div>';
+  var log = turnsHtml(p);
+  return '<div class="view" id="profWrap">' +
+    '<div class="profHead"><div class="profId"><div class="profNav">' +
+      '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn"><span class="tt">Предыдущий участник</span></span></button>' +
+      '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn"><span class="tt">Следующий участник</span></span></button>' +
+    '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
+    '<button class="profBack" data-do="back"><span>Назад</span><i></i></button></div>' +
+    '<div class="profKrLine"><b>' + num(p.kr) + '</b> <em class="krWord">крон</em></div>' +
+    '<div class="profStatus">' + (p.game ? '<span class="stLbl">в игре:</span><b>' + esc(p.game) + '</b>' : (p.online ? 'в сети' : 'оффлайн')) + '</div>' +
+    stats +
+    '<div class="profGames"><div class="profTabs">' +
+      '<button class="profTab' + (view.profLog ? '' : ' on') + '" data-do="profTab" data-mode="games">Игры</button>' +
+      '<button class="profTab' + (view.profLog ? ' on' : '') + '" data-do="profTab" data-mode="log">Все</button>' +
+    '</div><div class="sc runList">' + (view.profLog ? log : list) + '</div></div>' +
+    '</div>';
 }
 
 function renderLetter() {
@@ -1731,6 +1956,13 @@ function renderTotals(force) {
 }
 
 function skinsOf(p) {
+  var code = null;
+  if (p) code = SKINS_CODE[String(p.name || '').trim().toLowerCase()] || SKINS_CODE[String(p.name || '').trim()] || SKINS_CODE[p.id] || null;
+  if (code) {
+    var list = Array.isArray(code) ? code : [code];
+    list = list.filter(function (u) { return typeof u === 'string' && u.trim(); });
+    if (list.length) return list.map(function (u) { return {name: String(u).split('/').pop().replace(/\.[a-z0-9]+$/i, ''), url: u}; });
+  }
   var own = (p && p.skins && p.skins.length) ? p.skins : null;
   if (own) return own.map(function (u, i) { return {name: (own[i] || '').split('/').pop().replace(/\.[a-z0-9]+$/i, ''), url: u}; });
   if (S && S.skins && S.skins.length) return S.skins.filter(function (k) { return k.url; });
@@ -1852,22 +2084,87 @@ function closeModal() {
   scrim.innerHTML = '';
 }
 
-function openGame(p) {
+function panelHead(title, p) {
+  return '<div class="pnlHead"><h1>' + title + '</h1><span>' + esc(p.name) + '</span><button class="cross" data-do="pnlClose" aria-label="Закрыть"></button></div><div class="pnlRule"></div>';
+}
+function gameFormHtml(p) {
   var opts = S.players.filter(function (x) { return x.id !== p.id; })
     .map(function (x) { return '<option value="' + esc(x.name) + '"' + (x.name === p.nav ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
-    '<h2>' + (p.game ? 'Сменить игру' : 'Выбрать игру') + '</h2>' +
-    '<div class="cols">' +
-    '<div><label>Игра</label><input id="gName" value="' + esc(p.game) + '" placeholder="Название игры" autocomplete="off"></div>' +
-    '<div><label>HLTB, часов</label><input id="gPar" value="' + (num(p.par) || '') + '" placeholder="12.5" inputmode="decimal"></div>' +
-    '<div><label>Штурман</label><select id="gNav"><option value="">— нет —</option>' + opts + '</select></div>' +
-    '<div><label>Релиз</label><input id="gRel" value="' + esc(p.release || '') + '" placeholder="2024"></div>' +
-    '</div>' +
-    '<div style="color:#6a5a44;font-size:calc(13*var(--k));margin-top:calc(4*var(--k))">Пул: ' + num(S.config.poolCount) + ' игр' +
-    (S.config.pointauc ? ' · колесо <a href="' + esc(S.config.pointauc) + '" target="_blank" style="color:#5b4527">pointauc</a>' : '') + '</div>' +
-    '<div class="msgErr" id="mErr"></div>' +
-    '<div class="foot"><button class="mini" data-do="mclose">Отмена</button>' +
-    '<button class="btn dark" data-do="gsave" data-id="' + esc(p.id) + '"><span>Сохранить</span></button></div>');
+  var cover = p.cover || '';
+  return '<div class="pnl" id="gameWrap" data-pid="' + esc(p.id) + '">' +
+    panelHead(p.game ? 'Сменить игру' : 'Выбрать игру', p) +
+    '<div class="gForm">' +
+    '<div class="gPrev' + (cover ? ' has" style="background-image:url(' + esc(cover) + ')' : '') + '" id="gPrev">Здесь будет обложка</div>' +
+    '<div class="gFields">' +
+    '<div class="wide"><label for="gName">Игра</label><div class="gRow"><input id="gName" value="' + esc(p.game) + '" placeholder="Название игры" autocomplete="off">' +
+    '<button class="btn" data-do="hltb"><span>Найти на HLTB</span></button></div>' +
+    '<div class="gHint">Введите название и нажмите Enter: откроется поиск HowLongToBeat.</div></div>' +
+    '<div class="wide"><label for="gCover">Ссылка на обложку</label><input id="gCover" value="' + esc(cover) + '" placeholder="https://…" autocomplete="off"></div>' +
+    '<div><label for="gPar">HLTB, часов</label><input id="gPar" value="' + (num(p.par) || '') + '" placeholder="12.5" inputmode="decimal"></div>' +
+    '<div><label for="gRel">Релиз</label><input id="gRel" value="' + esc(p.release || '') + '" placeholder="2024"></div>' +
+    '<div class="wide"><label for="gNav">Штурман</label><select id="gNav"><option value="">— нет —</option>' + opts + '</select></div>' +
+    '</div></div>' +
+    '<div class="gHint">Пул: ' + num(S.config.poolCount) + ' игр' +
+    (S.config.pointauc ? ' · <a href="' + esc(S.config.pointauc) + '" target="_blank" rel="noopener">колесо pointauc</a>' : '') + '</div>' +
+    '<div class="msgErr" id="gErr"></div>' +
+    '<div class="pnlFoot"><button class="btn" data-do="pnlClose"><span>Отмена</span></button><button class="btn" data-do="gsave"><span>Сохранить</span></button></div>' +
+    '</div>';
+}
+function openHltb() {
+  var box = document.getElementById('gName');
+  var name = box ? box.value.trim() : '';
+  if (!name) { document.getElementById('gErr').textContent = 'Введите название игры'; if (box) box.focus(); return; }
+  document.getElementById('gErr').textContent = '';
+  window.open('https://howlongtobeat.com/?q=' + encodeURIComponent(name), '_blank', 'noopener');
+}
+
+var DICE_INFO = [['c', 'kz', 'Жёлтый', 'только хорошее', 'cubeGold'], ['o', 'ko', 'Белый', 'что угодно', 'cubeWhite'], ['g', 'kg', 'Гнусный', 'гадость сопернику', 'cubeGnus']];
+function diceInfo(type) { return DICE_INFO.filter(function (d) { return d[0] === type; })[0]; }
+function rollHtml(p) {
+  var r = view.roll, rolling = r.phase === 'rolling';
+  var d = diceInfo(r.type), left = d ? num(p[d[1]]) : 0;
+  var dice = DICE_INFO.map(function (x) {
+    var n = num(p[x[1]]);
+    return '<button class="rDie' + (r.type === x[0] ? ' on' : '') + '" data-do="rPick" data-type="' + x[0] + '"' + (n && !rolling ? '' : ' disabled') + '>' +
+      '<img src="' + TEX[x[4]] + '" alt=""><b>' + x[2] + '</b><i>' + x[3] + ' · ' + n + '</i><em></em></button>';
+  }).join('');
+  var target = '';
+  if (r.type === 'g' && r.phase === 'pick') {
+    var opts = S.players.filter(function (x) { return x.id !== p.id; }).map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (num(x.got) >= 4 ? ' disabled' : '') + (r.target === x.id ? ' selected' : '') + '>' + esc(x.name) + ' (' + num(x.got) + '/4)</option>';
+    }).join('');
+    target = '<div class="rTarget"><label for="rTarget">Кому гадость</label><select id="rTarget"><option value="">— выберите —</option>' + opts + '</select></div>';
+  }
+  var stage;
+  if (rolling) stage = '<div class="rStage col"><img class="tumble" src="' + TEX[d[4]] + '" alt=""><span>Кости катятся…</span></div>';
+  else if (r.phase === 'done') {
+    var e = fxMeta(r.res.effect), art = artOf(e);
+    stage = '<div class="rStage"><span class="rArt" style="' + (art ? 'background-image:url(' + art + ')' : 'font-size:calc(120*var(--k))') + '">' + (art ? '' : esc(e.icon)) + '</span>' +
+      '<div class="rRes"><span class="fxType ' + catOf(e) + '">' + typeOf(e) + '</span><h2>' + esc(e.name) + '</h2><p><b>' + esc(r.res.title) + '.</b> ' + esc(r.res.text) + '</p>' +
+      (p.doppler ? '<button class="btn" data-do="dopOpen"><span>Скопировать эффект</span></button>' : '') + '</div></div>';
+  } else stage = '<div class="rStage col"><span>' + (d ? 'Всё готово, бросайте' : (num(p.kz) + num(p.ko) + num(p.kg) ? 'Выберите кубик' : 'Бросков пока нет: они выдаются за пройденные игры')) + '</span></div>';
+  var can = !!d && left > 0 && !rolling;
+  return '<div class="pnl" id="rollWrap" data-pid="' + esc(p.id) + '">' + panelHead('Бросок кубиков', p) +
+    '<div class="rDice">' + dice + '</div>' + target + stage +
+    '<div class="msgErr">' + esc(r.err) + '</div>' +
+    '<div class="pnlFoot"><button class="btn" data-do="pnlClose"><span>' + (r.phase === 'done' ? 'Готово' : 'Назад') + '</span></button>' +
+    '<button class="btn" data-do="rRoll"' + (can ? '' : ' disabled') + '><span>' + (r.phase === 'done' ? 'Бросить ещё' : 'Бросить') + '</span></button></div></div>';
+}
+function renderPanel(el, p) {
+  var roll = view.right === 'roll';
+  var old = el.querySelector(roll ? '#rollWrap' : '#gameWrap');
+  var same = old && old.getAttribute('data-pid') === String(p.id);
+  /* форму игры не перерисовываем, чтобы обновление из таблицы не стирало набранное */
+  if (same && !roll) return;
+  var html = roll ? rollHtml(p) : gameFormHtml(p);
+  if (same && old._sig === html) return;
+  el.innerHTML = '<div class="paperPad">' + html + '</div>';
+  var node = el.querySelector('.pnl');
+  node._sig = html;
+  if (view.pnlIn) node.classList.add('in');
+  if (roll && view.roll.fresh) node.classList.add('reveal');
+  view.pnlIn = false;
+  if (view.roll) view.roll.fresh = false;
 }
 
 function openFinish(p) {
@@ -1899,24 +2196,6 @@ function openDoppler(p) {
     '<div class="foot" style="flex-wrap:wrap;justify-content:center">' + p.doppler.options.map(function (n) {
       return '<button class="btn" data-do="dopPick" data-name="' + esc(n) + '"><span>' + esc(n) + '</span></button>';
     }).join('') + '</div>');
-}
-
-function openRoll(p) {
-  var can = {c: num(p.kz), o: num(p.ko), g: num(p.kg)};
-  var tgt = S.players.filter(function (x) { return x.id !== p.id; })
-    .map(function (x) { return '<option value="' + esc(x.id) + '"' + (num(x.got) >= 4 ? ' disabled' : '') + '>' + esc(x.name) + ' (' + num(x.got) + '/4)</option>'; }).join('');
-  window._rollType = '';
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
-    '<h2>Бросок</h2>' +
-    '<div class="dicePick" id="dPick">' +
-    '<button data-do="rPick" data-type="c"' + (can.c ? '' : ' disabled') + '><img src="' + TEX.cubeGold + '" alt=""><b>Жёлтый</b><i>только хорошее · ' + can.c + '</i></button>' +
-    '<button data-do="rPick" data-type="o"' + (can.o ? '' : ' disabled') + '><img src="' + TEX.cubeWhite + '" alt=""><b>Белый</b><i>что угодно · ' + can.o + '</i></button>' +
-    '<button data-do="rPick" data-type="g"' + (can.g ? '' : ' disabled') + '><img src="' + TEX.cubeGnus + '" alt=""><b>Гнусный</b><i>гадость · ' + can.g + '</i></button>' +
-    '</div>' +
-    '<div id="rTargetWrap" style="display:none"><label>Кому гадость</label><select id="rTarget">' + (tgt || '<option value="">нет соперников</option>') + '</select></div>' +
-    '<div class="msgErr" id="mErr"></div>' +
-    '<div class="foot"><button class="mini" data-do="mclose">Отмена</button>' +
-    '<button class="btn dark" data-do="rRoll" data-id="' + esc(p.id) + '" disabled><span>Бросить</span></button></div>');
 }
 
 function openSound() {
@@ -2002,10 +2281,16 @@ function doAction(node) {
 
     case 'pick':
       view.sel = id;
-      if (view.right === 'fx' && view.tab === 'players') view.right = 'card';
+      if ((view.right === 'fx' || view.right === 'game' || view.right === 'roll') && view.tab === 'players') view.right = 'card';
       play('row'); render(); return;
 
     case 'profile': view.right = 'profile'; play('rhomb'); render(); return;
+    case 'profTab': view.profLog = node.getAttribute('data-mode') === 'log'; play('tab'); render(); return;
+    case 'turn': {
+      var k = node.getAttribute('data-key');
+      if (view.turns[k]) delete view.turns[k]; else view.turns[k] = 1;
+      play('row'); render(); return;
+    }
     case 'profPick': {
       var pl = S.players || [];
       if (!pl.length) return;
@@ -2057,18 +2342,28 @@ function doAction(node) {
     case 'dopPick': if (p) send('copy', p.id, node.getAttribute('data-name')).then(function () { closeModal(); }).catch(function () {}); return;
     case 'grant': if (p) send('grant', p.id, node.getAttribute('data-name')).catch(function () {}); return;
 
-    case 'game': if (p) { play('click'); openGame(p); } return;
+    case 'game': if (p) { view.right = 'game'; view.pnlIn = true; play('click'); render(); } return;
+    case 'pnlClose': view.right = 'card'; play('back'); render(); return;
+    case 'hltb': openHltb(); return;
 
     case 'gsave': {
+      var gErr = document.getElementById('gErr');
       var gname = document.getElementById('gName').value.trim();
-      if (!gname) { document.getElementById('mErr').textContent = 'Введите название игры'; return; }
-      send('game', id, {
+      var cover = document.getElementById('gCover').value.trim();
+      if (!gname) { gErr.textContent = 'Введите название игры'; return; }
+      if (cover && !/^https?:\/\/\S+$/i.test(cover)) { gErr.textContent = 'Ссылка на обложку должна начинаться с http:// или https://'; return; }
+      gErr.textContent = '';
+      send('game', p.id, {
         game: gname,
-        par: document.getElementById('gPar').value,
+        cover: cover,
+        par: document.getElementById('gPar').value.replace(',', '.'),
         nav: document.getElementById('gNav').value,
         release: document.getElementById('gRel').value
-      }).then(function () { closeModal(); play('start'); }).catch(function (e) {
-        var box = document.getElementById('mErr');
+      }).then(function () {
+        if (view.right === 'game') view.right = 'card';
+        play('start'); render();
+      }).catch(function (e) {
+        var box = document.getElementById('gErr');
         if (box) box.textContent = (e && e.message) || 'Не сохранилось';
       });
       return;
@@ -2095,33 +2390,34 @@ function doAction(node) {
 
     case 'roll': {
       var who = p || me();
-      if (who) { play('click'); openRoll(who); }
+      if (!who) return;
+      view.sel = who.id;
+      view.right = 'roll'; view.pnlIn = true;
+      view.roll = {type: '', target: '', phase: 'pick', res: null, err: ''};
+      play('click'); render();
       return;
     }
 
-    case 'rPick': {
-      var type = node.getAttribute('data-type');
-      window._rollType = type;
-      Array.prototype.forEach.call(document.querySelectorAll('#dPick button'), function (b) { b.classList.toggle('on', b === node); });
-      document.getElementById('rTargetWrap').style.display = type === 'g' ? '' : 'none';
-      var rb = document.querySelector('[data-do="rRoll"]');
-      if (rb) rb.disabled = false;
-      play('click');
-      return;
-    }
+    case 'rPick':
+      view.roll.type = node.getAttribute('data-type');
+      view.roll.phase = 'pick'; view.roll.err = '';
+      play('click'); render(); return;
 
     case 'rRoll': {
-      if (!window._rollType) return;
-      var tsel = document.getElementById('rTarget');
-      send('roll', id, {type: window._rollType, target: window._rollType === 'g' && tsel ? tsel.value : id})
-        .then(function () {
-          closeModal();
-          var me_ = player(id);
-          if (me_ && me_.doppler) openDoppler(me_);
-        }).catch(function (e) {
-          var box = document.getElementById('mErr');
-          if (box) box.textContent = (e && e.message) || 'Не получилось';
-        });
+      var r = view.roll;
+      if (!p || !r.type || busy) return;
+      if (r.phase === 'done' && r.type === 'g') { r.phase = 'pick'; r.target = ''; render(); return; }
+      if (r.type === 'g' && !r.target) { r.err = 'Выберите, кому отправить гадость'; render(); return; }
+      var body = {type: r.type, target: r.type === 'g' ? r.target : p.id};
+      r.phase = 'rolling'; r.err = '';
+      play('click'); render();
+      send('roll', p.id, body, {min: 1100, quiet: true, before: function (res) {
+        r.phase = 'done'; r.res = res.notice || {title: '', text: '', effect: ''}; r.fresh = true;
+        /* игрок успел уйти с панели: показываем обычную всплывашку */
+        if (view.right !== 'roll' || view.roll !== r) { if (res.notice) showNotice(res.notice); } else play('itemOn');
+      }}).catch(function (e) {
+        r.phase = 'pick'; r.err = (e && e.message) || 'Не получилось'; render();
+      });
       return;
     }
 
@@ -2218,7 +2514,7 @@ function doAction(node) {
 document.addEventListener('pointerdown', resumeAudio, true);
 document.getElementById('stage').addEventListener('click', function (e) {
   var node = e.target.closest ? e.target.closest('[data-do]') : null;
-  if (node) { e.preventDefault(); doAction(node); }
+  if (node) { e.preventDefault(); lastClick = node; doAction(node); }
 });
 document.getElementById('stage').addEventListener('input', function (e) {
   var t = e.target;
@@ -2234,9 +2530,22 @@ document.getElementById('stage').addEventListener('change', function (e) {
   var t = e.target;
   if (t && t.getAttribute('data-do') === 'snd') play('click');
 });
+document.getElementById('stage').addEventListener('input', function (e) {
+  if (e.target.id !== 'gCover') return;
+  var url = e.target.value.trim(), box = document.getElementById('gPrev');
+  var ok = /^https?:\/\/[^\s"'()]+$/i.test(url);
+  box.classList.toggle('has', ok);
+  box.style.backgroundImage = ok ? 'url("' + url + '")' : '';
+});
+document.getElementById('stage').addEventListener('change', function (e) {
+  if (e.target.id === 'rTarget' && view.roll) { view.roll.target = e.target.value; view.roll.err = ''; }
+});
 document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.id === 'gName') { e.preventDefault(); openHltb(); return; }
   if (e.key !== 'Escape') return;
-  if (view.totals) { view.totals = false; renderTotals(); } else closeModal();
+  if (view.totals) { view.totals = false; renderTotals(); return; }
+  if (!document.getElementById('scrim').className && (view.right === 'game' || view.right === 'roll')) { view.right = 'card'; render(); return; }
+  closeModal();
 });
 
 function resize() {

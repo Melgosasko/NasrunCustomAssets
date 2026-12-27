@@ -3,6 +3,7 @@ import time, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent
 WATCH = [
     ROOT / 'Code' / 'Player.html',
+    ROOT / 'Code' / 'Code.gs',
     ROOT / 'RULES.md',
     ROOT / 'mock.py',
 ]
