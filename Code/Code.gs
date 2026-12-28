@@ -1,5 +1,5 @@
 const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick,roll,rr'.split(',');
-const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз','серия','заряженные','гнусный бонус','дельта крон','базово','модификаторы'];
+const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз','серия','заряженные','гнусный бонус','дельта крон','базово','модификаторы','ссылка'];
 const HISTORY = ['когда','id','игрок','эффект','действие','кроны','игра','цель'];
 const ACTIVE = ['id','игрок','эффект','когда','игра','от'];
 const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны','действие'];
@@ -165,7 +165,7 @@ function rowsObj_(s) {
 
 const games_ = () => tab_('Игры', GAME_HEAD);
 const GAME_COLS = [['name', 'название'], ['main_hours', 'часов hltb'], ['image_url', 'обложка (https)'], ['s'], ['difficulty', 'сложность'],
-  ['passed', 'доля прошедших'], ['tags', 'теги'], ['в пуле'], ['genres', 'жанры']];
+  ['passed', 'доля прошедших'], ['tags', 'теги'], ['в пуле'], ['genres', 'жанры'], ['source_download']];
 function gameCols_(data) {
   const head = (data[0] || []).map(h => String(h).trim().toLowerCase());
   return GAME_COLS.map(names => head.findIndex(h => names.indexOf(h) >= 0));
@@ -460,7 +460,7 @@ function gameMeta_(row, c) {
   const diff = DIFF[String(row[4] || '').trim().toLowerCase()] || 1;
   const passed = dec_(row[5], 0.31);
   const G = within_(genre * diff * (1 + c.K_PASSED * (0.31 - within_(passed, 0.15, 0.5))), c.G_MIN, c.G_MAX);
-  return {name: String(row[0]), hltb: hltb, S: S, cost: S + c.A, G: G, tags: uniq, cover: url_(row[2]),
+  return {name: String(row[0]), hltb: hltb, S: S, cost: S + c.A, G: G, tags: uniq, cover: url_(row[2]), download: url_(row[9]),
     on: String(row[7] || '').trim().toLowerCase() !== 'нет'};
 }
 function crowns_(m, hours, c) {
@@ -470,7 +470,7 @@ function crowns_(m, hours, c) {
 const penalty_ = (m, c) => Math.ceil(c.R * m.cost * m.G * c.DROP_PENALTY - 1e-9);
 const pool_ = c => gameRows_().map(r => gameMeta_(r, c)).filter(g => g.S > 0);
 const rolls_ = () => rows_(tab_('Роллы', ROLLS)).map(r => ({id: String(r[0]), pid: String(r[1]), game: String(r[2]), status: String(r[4]),
-  S: dec_(r[5], 0), cost: dec_(r[6], 0), G: dec_(r[7], 1)}));
+  S: dec_(r[5], 0), cost: dec_(r[6], 0), G: dec_(r[7], 1), link: url_(r[8])}));
 function setRoll_(rollId, patch) {
   const s = tab_('Роллы', ROLLS), data = s.getDataRange().getValues();
   const cols = {status: 5, link: 9, T: 10, kr: 11};
@@ -528,6 +528,7 @@ function getState(token) {
     (skinMap[n] = skinMap[n] || []).push(u);
   });
   const c = params_(), rolls = rolls_(), pool2 = pool_(c);
+  const hidden = {};
   const players = read_().map(p => {
     if (w.admin && !p.code) { p.code = Utilities.getUuid().slice(0, 8); save_(p); }
     p.fx = split_(p.fx);
@@ -553,6 +554,16 @@ function getState(token) {
     p.spent = wal.spent; p.left = wal.left; p.rerolls = num_(p.rr, 0);
     p.poolLeft = candidates_(pool2, wal, c).length;
     p.meta = p.game ? metaOf_(p, rolls, pool2, c) : null;
+    const listed = p.game && pool2.find(g => g.name === p.game);
+    p.download = listed ? listed.download : '';
+    // пока игрок не принял игру с колеса, остальные её не видят
+    const pend = String(PropertiesService.getScriptProperties().getProperty('pend_' + p.id) || '').split('|');
+    p.pending = !!p.game && pend[0] === String(p.roll);
+    if (p.pending && w.id !== p.id && !(w.admin && pend[1] === 'admin')) {
+      hidden[p.id] = p.game;
+      p.game = p.cover = p.download = ''; p.meta = null; p.par = 0; p.pending = false;
+      p.log = 'крутит колесо';
+    }
     return p;
   }).sort((a, b) => num_(b.kr) - num_(a.kr) || a.spent - b.spent);
   const runs = rows_(tab_('Забеги', RUNS)).map(r => ({
@@ -573,7 +584,9 @@ function getState(token) {
     gnusBonus: r[15] === undefined || r[15] === '' ? 0 : num_(r[15], 0),
     delta: r[16] === undefined || r[16] === '' ? '' : num_(r[16], 0),
     base: r[17] === undefined || r[17] === '' ? '' : num_(r[17], 0),
-    mods: split_(r[18]).map(x => ({kr: num_(x.split('~')[0], 0), name: x.split('~').slice(1).join('~')}))
+    mods: split_(r[18]).map(x => ({kr: num_(x.split('~')[0], 0), name: x.split('~').slice(1).join('~')})),
+    // у старых забегов ссылка есть только в листе «Роллы»
+    link: url_(r[19]) || (rolls.find(x => x.pid === String(r[1]) && x.game === String(r[3]) && x.link) || {}).link || ''
   })).reverse();
   const history = rowsObj_(tab_('История эффектов', HISTORY)).map(r => ({
     when: iso_(r['когда']),
@@ -584,7 +597,7 @@ function getState(token) {
     kr: num_(r['кроны'], 0),
     game: String(r['игра'] || ''),
     target: String(r['цель'] || '')
-  })).reverse().slice(0, 3000);
+  })).filter(h => !hidden[h.id] || h.game !== hidden[h.id]).reverse().slice(0, 3000);
   return {
     players: players,
     params: c,
@@ -697,6 +710,15 @@ function act(token, action, id, v) {
       if (!p) throw new Error('Выберите игрока');
       const fx = split_(p.fx);
       let notice = null;
+      // любое следующее действие по игроку означает, что игра принята
+      if (action !== 'spin' && action !== 'reroll') PropertiesService.getScriptProperties().deleteProperty('pend_' + p.id);
+      if (action === 'links') {
+        ['tg', 'yt', 'tw', 'kick'].forEach(k => {
+          const raw = String(v[k] || '').trim(), link = url_(raw);
+          if (raw && !link) throw new Error('Ссылка должна начинаться с https:// и не содержать пробелов');
+          p[k] = link;
+        });
+      }
       const num = k => num_(p[k], 0);
       const c = params_();
       // начало игры: списывает бюджет записью в «Роллы» и переносит эффекты
@@ -743,6 +765,7 @@ function act(token, action, id, v) {
           p.roll = '';
         }
         startRoll(g);
+        PropertiesService.getScriptProperties().setProperty('pend_' + p.id, p.roll + '|' + (w.id === p.id ? 'self' : 'admin'));
         return {id: Date.now() + '_spin', kind: 'spin', title: 'Колесо', text: g.name, game: g.name};
       };
       const allEffects = effects_();
@@ -873,13 +896,13 @@ function act(token, action, id, v) {
         const runInfo = Object.assign({
           when: new Date(), id: p.id, name: p.name, game: text_(p.game), secs: Math.round(secs_(p)), par: num('par'), kr: kr,
           rate: rate_(v.rate), note: text_(v.note, 300), cover: gm ? url_(gm[2]) : '', res: res, fx: applied.join(';'),
-          release: text_(p.release, 32), streak: num('streak'), charged: 0, gnusBonus: 0, delta: 0, base: 0, mods: ''
+          release: text_(p.release, 32), streak: num('streak'), charged: 0, gnusBonus: 0, delta: 0, base: 0, mods: '', link: url_(v.link)
         }, extra || {});
         tab_('Забеги', RUNS).appendRow([
           runInfo.when, runInfo.id, runInfo.name, runInfo.game, runInfo.secs, runInfo.par, runInfo.kr,
           runInfo.rate, runInfo.note, runInfo.cover, runInfo.res, runInfo.fx, runInfo.release,
           runInfo.streak, runInfo.charged, runInfo.gnusBonus, runInfo.delta,
-          runInfo.base, runInfo.mods
+          runInfo.base, runInfo.mods, runInfo.link
         ]);
         p.total = num('total') + secs_(p);
         p.log = res + ' ' + text_(p.game) + (kr ? ', +' + kr + ' крон' : '');

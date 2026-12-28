@@ -45,6 +45,9 @@ img{display:block;border:0}
 #bgv{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;background:#101820}
 #logo{position:absolute;left:calc(var(--bx) + 108*var(--k));top:calc(var(--by) + 936*var(--k));width:calc(420*var(--k));z-index:4;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 calc(2*var(--k)) calc(4*var(--k)) #0008)}
 #bgv.dead{display:none}
+/* сила цветокоррекции: --cc (0..1), яркость оранжевого: --cc-sat (0..1) */
+#boardFx{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:calc(1223*var(--k));z-index:35;pointer-events:none;overflow:hidden;--cc:.5;--cc-sat:.3;-webkit-mask:var(--board) 0 0/100% 100% no-repeat;mask:var(--board) 0 0/100% 100% no-repeat}
+#boardFx img{position:absolute;left:calc(-87*var(--k));top:calc(-16*var(--k));width:calc(1827*var(--k));height:calc(1032*var(--k));max-width:none;opacity:var(--cc);filter:saturate(var(--cc-sat))}
 #board{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,#0000 40%,#00000066 100%)}
 
@@ -112,23 +115,7 @@ img{display:block;border:0}
 #left{left:calc(var(--bx) + 110*var(--k));top:calc(var(--by) + 173*var(--k));width:calc(418*var(--k));height:calc(714*var(--k));padding:calc(12*var(--k)) calc(12*var(--k)) calc(14*var(--k)) calc(22*var(--k))}
 #right{left:calc(var(--bx) + 633*var(--k));top:calc(var(--by) + 165*var(--k));width:calc(939*var(--k));height:calc(721*var(--k));padding:calc(12*var(--k)) calc(18*var(--k)) calc(10*var(--k)) calc(16*var(--k))}
 
-.sc{overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:#8a745099 #0000}
-.sc::-webkit-scrollbar{width:calc(14*var(--k))}
-.sc::-webkit-scrollbar-track{
-  background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/effect-card-frame.webp') center/100% 100% no-repeat;
-  background-color:transparent;
-  border-radius:calc(6*var(--k));
-}
-.sc::-webkit-scrollbar-thumb{
-  background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/scroll-thumb.webp') center/100% 100% no-repeat;
-  background-color:transparent;
-  border:0;
-  border-radius:calc(6*var(--k));
-}
-.sc::-webkit-scrollbar-thumb:hover{
-  filter:brightness(1.15);
-}
-.sc::-webkit-scrollbar-corner{background:transparent}
+.sc{overflow-y:auto;overflow-x:hidden;min-height:0;}
 
 /* ── список участников ── */
 #listWrap{display:flex;flex-direction:column;height:100%;min-height:0}
@@ -408,9 +395,15 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .profId{display:flex;align-items:flex-start;gap:calc(25*var(--k));min-width:0}
 .profNav{display:flex;align-items:center;gap:calc(10*var(--k));padding-top:calc(10*var(--k));flex:none}
 .profNav .dia{width:calc(28*var(--k));height:calc(28*var(--k))}
-.profBack{flex:none;display:inline-flex;align-items:center;gap:calc(8*var(--k));height:calc(32*var(--k));padding:0 calc(14*var(--k));margin-right:calc(8*var(--k));color:#fbf6ea;background:#3b2f21;border-radius:calc(3*var(--k));font:600 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1*var(--k));text-transform:uppercase}
-.profBack:before{content:"";width:calc(8*var(--k));height:calc(8*var(--k));border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
-.profBack:hover{background:#000}
+.profHead .profId{flex:1;min-width:0}
+.profBack{flex:none;align-self:flex-start;position:relative;z-index:12;display:inline-flex;align-items:center;gap:calc(10*var(--k));margin:calc(14*var(--k)) calc(30*var(--k)) 0 auto;padding:calc(6*var(--k)) 0;color:var(--ink);font:500 calc(18*var(--k))/1 var(--f-d);letter-spacing:calc(1.5*var(--k));text-transform:uppercase}
+.profBack svg{width:calc(34*var(--k));height:calc(14*var(--k));fill:none;stroke:currentColor;stroke-width:1.6;transition:translate .2s}
+.profBack:hover svg{translate:calc(-4*var(--k)) 0}
+.profLinks{display:flex;align-items:center;gap:calc(14*var(--k));flex:none}
+#linksForm{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--k)) calc(14*var(--k));margin:calc(8*var(--k)) 0;flex:none;font:500 calc(14*var(--k))/1.4 var(--f-d)}
+#linksForm input{display:block;width:100%}
+#linksForm .msgErr{grid-column:1/-1}
+.runVideo{color:#6a4a1e;font:700 calc(15*var(--k))/1.3 var(--f-t);text-decoration:underline}
 .fxTitle{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(2*var(--k)) #00000080);padding-right:.1em}
 .fxName{font-weight:inherit}
 .leftRow:not(.on) .fxName{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text}
@@ -486,17 +479,6 @@ button.turnHead:hover{background:#2b23180a}
   color:#000000;
   background:linear-gradient(180deg,#0000 0%,#00000008 100%);
 }
-.md::-webkit-scrollbar{width:calc(14*var(--k))}
-.md::-webkit-scrollbar-track{
-  background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/effect-card-frame.webp') center/100% 100% no-repeat;
-}
-.md::-webkit-scrollbar-thumb{
-  background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/scroll-thumb.webp') center/100% 100% no-repeat;
-  border:0;
-  border-radius:calc(6*var(--k));
-}
-.md::-webkit-scrollbar-thumb:hover{filter:brightness(1.15)}
-.md::-webkit-scrollbar-corner{background:transparent}
 
 .md h1{
   font:700 calc(60*var(--k))/1 var(--f-d);
@@ -923,7 +905,7 @@ button.turnHead:hover{background:#2b23180a}
 .totHead h2{font:600 calc(38*var(--k))/1 var(--f-d);letter-spacing:calc(.6*var(--k));text-transform:uppercase;margin:calc(5*var(--k)) 0 0;color:#241b10}
 .totSub{font:400 calc(13.5*var(--k))/1.2 var(--f-t);color:var(--ink2);margin-top:calc(5*var(--k))}
 .totHead .cross{margin-top:calc(2*var(--k))}
-.totScroll{flex:1;min-height:0;overflow-y:auto;padding:calc(2*var(--k)) calc(10*var(--k)) calc(12*var(--k)) calc(8*var(--k));scrollbar-color:#8a745099 #0000}
+.totScroll{flex:1;min-height:0;overflow-y:auto;padding:calc(2*var(--k)) calc(10*var(--k)) calc(12*var(--k)) calc(8*var(--k));}
 .totPodium{display:flex;align-items:flex-end;justify-content:center;gap:calc(14*var(--k));margin:calc(2*var(--k)) 0 calc(12*var(--k))}
 .pod{position:relative;display:flex;align-items:center;gap:calc(10*var(--k));width:calc(440*var(--k));height:calc(186*var(--k));padding:calc(8*var(--k)) calc(16*var(--k)) calc(8*var(--k)) calc(8*var(--k));flex:none;
   background:linear-gradient(#e8d8b5,#d3bd92);box-shadow:inset 0 0 0 calc(2*var(--k)) #7a6440aa;clip-path:polygon(calc(12*var(--k)) 0,100% 0,100% calc(100% - 12*var(--k)),calc(100% - 12*var(--k)) 100%,0 100%,0 calc(12*var(--k)))}
@@ -1035,14 +1017,23 @@ button.turnHead:hover{background:#2b23180a}
     transform:translateX(var(--sway)) rotate(calc(var(--tilt) + var(--spin))) scaleX(1)
   }
 }
+
+#dbgBg{display:none;position:fixed;right:12px;bottom:12px;z-index:99;padding:8px 14px;background:#111a1fdd;color:#f8f2e4;border:1px solid #f8f2e455;font:500 14px/1 var(--f-d);letter-spacing:1px;text-transform:uppercase}
+.sc,.md,.totScroll{scrollbar-width:none!important;padding-right:calc(26*var(--k))!important}
+.sc::-webkit-scrollbar,.md::-webkit-scrollbar,.totScroll::-webkit-scrollbar{display:none!important}
+.sbar{position:absolute;z-index:30;width:calc(20*var(--k));background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/scroll-line-X.webp') center/100% 100% no-repeat;cursor:pointer;touch-action:none}
+.sbar i{position:absolute;left:0;top:0;width:100%;height:calc(71*var(--k));background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/scroll-thumb.webp') center/contain no-repeat;cursor:grab}
+.sbar i:active{cursor:grabbing}
 </style>
 </head>
 <body>
 <video id="bgv" autoplay muted loop playsinline></video>
 <div id="shade"></div>
 <div id="boot"><img src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/logo-solo.webp" alt="NASRUN 2027"></div>
+<button id="dbgBg" type="button" onclick="cycleBg()">Фон: авто</button>
 <div id="stage">
   <img id="board" src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/board-place.webp" alt="">
+  <div id="boardFx" style="display:none"><img alt=""></div>
   <img id="logo" src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/logo-nasrun-2027.webp" alt="NASRUN 2027">
 
   <nav id="nav"></nav>
@@ -1303,12 +1294,25 @@ function syncAudio(force) {
   }
   volumes();
 }
+var bgForce = '';
+var BG_STEPS = [['', 'авто'], ['morning', 'утро'], ['day', 'день'], ['evening', 'вечер'], ['night', 'ночь']];
+function cycleBg() {
+  var i = BG_STEPS.map(function (s) { return s[0]; }).indexOf(bgForce);
+  var next = BG_STEPS[(i + 1) % BG_STEPS.length];
+  bgForce = next[0];
+  syncBg(true);
+  document.getElementById('dbgBg').textContent = 'Фон: ' + next[1];
+}
 function syncBg(force) {
-  var want = night_() ? 'night' : 'day';
+  var want = bgForce || period_();
   var v = document.getElementById('bgv');
   if (!v) return;
   if (!force && bgState === want) return;
   bgState = want;
+  var fx = document.getElementById('boardFx');
+  fx.style.display = want === 'day' ? 'none' : '';
+  fx.style.setProperty('--board', 'url(' + RAW + 'Textures/board-place.webp)');
+  if (want !== 'day') fx.firstChild.src = RAW + 'Background/color-fx-board-' + want + '.svg';
   v.onerror = function () { v.classList.add('dead'); };
   v.src = RAW + 'Background/Background_' + want + '.webm';
   var pr = v.play();
@@ -1399,20 +1403,20 @@ function render() {
   renderLetter();
   renderChar();
   renderTotals();
+  document.getElementById('dbgBg').style.display = S.admin ? 'block' : 'none';
   animateChange();
 }
 
-// правила проявляются строка за строкой
+// правила проявляются сверху вниз, строка за строкой, одной мягкой маской
 function revealLines() {
-  var delay = 0;
-  Array.prototype.forEach.call(document.querySelectorAll('#right .md > :not(ul):not(ol), #right .md li'), function (el) {
-    var lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
-    var lines = Math.max(1, Math.round(el.offsetHeight / lh));
-    if (delay > 2400) return; // ниже видимой части не тянем
-    el.animate([{clipPath: 'inset(-5% -5% 105% -5%)', opacity: 0}, {opacity: 1, offset: .1}, {clipPath: 'inset(-5% -5% -10% -5%)', opacity: 1}],
-      {duration: lines * 110, delay: delay, easing: 'steps(' + lines * 4 + ', end)', fill: 'backwards'});
-    delay += lines * 90;
-  });
+  var el = document.querySelector('#right .md');
+  if (!el || !el.animate) return;
+  el.style.webkitMaskImage = el.style.maskImage = 'linear-gradient(#000 40%,#0000 50%)';
+  el.style.webkitMaskSize = el.style.maskSize = '100% 260%';
+  el.style.webkitMaskRepeat = el.style.maskRepeat = 'no-repeat';
+  var anim = el.animate([{maskPosition: '0 100%', webkitMaskPosition: '0 100%'}, {maskPosition: '0 0', webkitMaskPosition: '0 0'}], {duration: 1100, easing: 'linear'});
+  el.style.webkitMaskPosition = el.style.maskPosition = '0 0';
+  anim.onfinish = function () { el.style.webkitMaskImage = el.style.maskImage = ''; };
 }
 
 // статистика как гонка: места открываются с последнего к первому, полосы и кроны набегают
@@ -1626,7 +1630,8 @@ function renderRight() {
   if (view.tab === 'rules') {
     var docs = ruleDocs(), ri = Number(view.rule);
     if (!(ri >= 0 && ri < docs.length)) ri = 0;
-    el.innerHTML = '<div class="paperPad"><div class="md">' + mdHtml(docs[ri] ? docs[ri].md : '') + '</div></div>';
+    var doc = '<div class="paperPad"><div class="md">' + mdHtml(docs[ri] ? docs[ri].md : '') + '</div></div>';
+    if (!el.querySelector('.md') || el.mdCache !== doc) { el.innerHTML = doc; el.mdCache = doc; }
     return;
   }
   if (view.tab === 'catalog') {
@@ -1645,6 +1650,8 @@ function renderRight() {
     if (canAct(p)) { renderPanel(el, p); return; }
     view.right = 'card';
   }
+  var form = el.querySelector('#linksForm');
+  if (view.right === 'profile' && form && view.linksEdit === p.id && form.getAttribute('data-pid') === String(p.id)) return; // не стираем ввод
   if (view.right === 'profile') { el.innerHTML = '<div class="paperPad">' + profileHtml(p) + '</div>'; return; }
   if (view.right === 'fx' && view.fx) { el.innerHTML = '<div class="paperPad">' + fxHtml(p) + '</div>'; return; }
   el.innerHTML = '<div class="paperPad">' + cardHtml(p) + '</div>';
@@ -1759,11 +1766,16 @@ var SOCIALS = [
 ];
 function socialsHtml(p) {
   return '<div class="socials">' + SOCIALS.map(function (x) {
-    var url = String(p[x[0]] || ''), ok = /^https?:\/\//i.test(url);
-    var tag = ok ? 'a' : 'span';
-    return '<' + tag + ' class="soc tip ' + x[0] + '"' + (ok ? ' href="' + esc(url) + '" target="_blank" rel="noopener"' : '') + '>' +
-      '<svg viewBox="0 0 24 24">' + x[2] + '</svg><span class="tipB dn"><span class="tt">' + x[1] + (ok ? '' : ': нет ссылки') + '</span></span></' + tag + '>';
+    var url = String(p[x[0]] || '');
+    if (!/^https?:\/\//i.test(url)) return '';
+    return '<a class="soc tip ' + x[0] + '" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + x[1] + '">' +
+      '<svg viewBox="0 0 24 24">' + x[2] + '</svg><span class="tipB dn"><span class="tt">' + x[1] + '</span></span></a>';
   }).join('') + '</div>';
+}
+function linksHtml(p) {
+  return '<div id="linksForm" data-pid="' + esc(p.id) + '">' + SOCIALS.map(function (x) {
+    return '<label>' + x[1] + '<input data-link="' + x[0] + '" value="' + esc(p[x[0]] || '') + '" placeholder="https://…" autocomplete="off"></label>';
+  }).join('') + '<div class="msgErr" id="linksErr"></div><button class="btn dark" data-do="linksSave"><span>Сохранить ссылки</span></button></div>';
 }
 var HELM = '<svg viewBox="0 0 32 32" fill="#241b10"><path d="M16 2C8 2 4 8 4 15v13l7 2v-9l-3-2v-5l8 2 8-2v5l-3 2v9l7-2V15C28 8 24 2 16 2z"/></svg>';
 function crownsHtml(p) {
@@ -1786,6 +1798,7 @@ function gameHtml(p, own, dop) {
       '<button class="btn dark" data-do="timer"><span>' + (p.start ? 'Пауза' : 'Старт') + '</span></button>' +
       '<button class="btn dark" data-do="finish"><span>Пройдено</span></button>' +
       '<button class="btn dark" data-do="drop"><span>Дроп</span></button>' +
+      (p.download ? '<a class="btn dark" target="_blank" rel="noopener" href="' + esc(p.download) + '"><span>Скачать</span></a>' : '') +
       (S.admin ? '<button class="btn" data-do="game"><span>Сменить игру</span></button>' : '') + dop + '</div>' : '') +
     '<div class="pcProfile"><div class="wolfRow"><span class="dia3"><b></b><b></b><b></b></span>' +
     '<button class="wolfBtn" data-do="profile"><i></i><span>Игрок</span></button>' +
@@ -1813,7 +1826,7 @@ var DUEL_GAMES = [['Гвинт', 'https://gwent-classic-multiplayer.pages.dev'],
 
 function cardHtml(p) {
   var own = canAct(p), s = secsOf(p), kr = reward(p);
-  var tools = '';
+  var tools = socialsHtml(p);
 
   var mid;
   var dop = own && p.doppler ? '<button class="btn" data-do="dopOpen"><span>Скопировать эффект</span></button>' : '';
@@ -1918,6 +1931,7 @@ function runHtml(r) {
       '</div>' +
       (done ? winnerHtml(r.game) : '') +
       (r.release ? '<div class="runRel">Релиз: <b>' + esc(r.release) + '</b></div>' : '') +
+      (r.link ? '<a class="runVideo" target="_blank" rel="noopener" href="' + esc(r.link) + '">Видео прохождения</a>' : '<div class="runRel">Видео не приложено</div>') +
       (r.note ? '<div class="runNote">' + esc(r.note) + '</div>' : '') +
     '</div>' +
     runKrHtml(r) +
@@ -2171,11 +2185,13 @@ function profileHtml(p) {
   var log = turnsHtml(p);
   return '<div class="view" id="profWrap">' +
     '<div class="profHead"><div class="profId"><div class="profNav">' +
-      '<button class="profBack" data-do="back">Назад</button>' +
       '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn"><span class="tt">Предыдущий участник</span></span></button>' +
       '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn"><span class="tt">Следующий участник</span></span></button>' +
     '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
+    '<button class="profBack" data-do="back"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M33 7H2M8 1 2 7l6 6"/></svg>Назад</button>' +
     '</div>' +
+    '<div class="profLinks">' + socialsHtml(p) + (canAct(p) ? '<button class="mini" data-do="linksEdit">' + (view.linksEdit === p.id ? 'Закрыть' : 'Изменить ссылки') + '</button>' : '') + '</div>' +
+    (view.linksEdit === p.id && canAct(p) ? linksHtml(p) : '') +
     '<div class="profKrLine"><b>' + num(p.kr) + '</b> <em class="krWord">крон</em></div>' +
     '<div class="profStatus">' + (p.game ? '<span class="stLbl">в игре:</span><b>' + esc(p.game) + '</b>' : (p.online ? 'в сети' : 'оффлайн')) + '</div>' +
     stats +
@@ -2517,7 +2533,7 @@ function coverDiv(cls, url, name) {
 }
 function wheelHtml(p) {
   var w = view.wheel, body, foot;
-  var close = '<button class="btn" data-do="pnlClose"><span>' + (p.game ? 'В игру' : 'Назад') + '</span></button>';
+  var close = '<button class="btn" data-do="pnlClose"><span>' + (p.game ? (p.pending || w.fresh ? 'Принять' : 'В игру') : 'Назад') + '</span></button>';
   if (w.phase === 'spin') {
     var strip = (w.strip || []).map(function (g) { return '<div class="reelItem">' + coverDiv('reelArt', g.cover, g.name) + '<b>' + esc(g.name) + '</b></div>'; }).join('');
     body = '<div class="reel"><div class="reelStrip' + (w.stop ? ' go' : '') + '" style="--n:' + ((w.strip || []).length - 3) + '">' + strip + '</div><i></i></div>';
@@ -2558,7 +2574,7 @@ function finishHtml(p, drop) {
     (drop ? '<div class="fPrev bad"><b>−' + fine + '</b><span>штраф. Потраченный бюджет не возвращается. Нужно не меньше ' + S.params.DROP_MIN_TIME + ' ч в игре.</span></div>'
           : '<div class="fPrev" id="fPrev">' + finishPreview(p, Math.round(secs)) + '</div>') +
     '<div class="fCols"><div><label>Время по таймеру</label><div class="fTime" id="fTime">' + hms(secs) + '</div></div>' +
-    '<div><label for="fLink">Ссылка на запись (необязательно)</label><input id="fLink" placeholder="https://…" autocomplete="off"></div></div>' +
+    '<div><label for="fLink">Ссылка на видео прохождения (необязательно)</label><input id="fLink" placeholder="https://…" autocomplete="off"></div></div>' +
     (drop ? '' : '<div><label>Оценка</label><div class="rateRow">' + marks + '</div></div>' +
       '<div><label for="fNote">Комментарий</label><input id="fNote" maxlength="300" placeholder="Пара слов об игре"></div>') +
     '<div class="msgErr" id="fErr"></div>' +
@@ -2759,7 +2775,7 @@ function doAction(node) {
     case 'grant': if (p) send('grant', p.id, node.getAttribute('data-name')).catch(function () {}); return;
 
     case 'game': if (p) { view.right = 'game'; view.pnlIn = true; play('click'); render(); } return;
-    case 'pnlClose': view.right = view.tab === 'players' ? 'card' : (view.tab === 'effects' ? 'fx' : view.tab); play('back'); render(); return;
+    case 'pnlClose': if (view.right === 'wheel' && p && p.game && (p.pending || view.wheel.fresh)) send('accept', p.id, null).catch(function () {}); view.right = view.tab === 'players' ? 'card' : (view.tab === 'effects' ? 'fx' : view.tab); play('back'); render(); return;
     case 'hltb': openHltb(); return;
 
     case 'gsave': {
@@ -2801,6 +2817,16 @@ function doAction(node) {
         w.stop = true; render(); play('tab');
         setTimeout(function () { w.phase = 'idle'; w.fresh = true; play('itemOn'); if (view.right === 'wheel') render(); }, 2600);
       }).catch(function (e) { w.phase = 'idle'; w.err = (e && e.message) || 'Не получилось'; render(); });
+      return;
+    }
+
+    case 'linksEdit':
+      view.linksEdit = view.linksEdit === p.id ? '' : p.id; play('click'); render(); return;
+    case 'linksSave': {
+      var links = {};
+      Array.prototype.forEach.call(document.querySelectorAll('#linksForm input'), function (i) { links[i.getAttribute('data-link')] = i.value.trim(); });
+      send('links', p.id, links, {quiet: true}).then(function () { view.linksEdit = ''; play('coin'); render(); })
+        .catch(function (e) { var box = document.getElementById('linksErr'); if (box) box.textContent = (e && e.message) || 'Не сохранилось'; });
       return;
     }
 
@@ -3096,6 +3122,54 @@ function start() {
 function refresh() {
   return load().then(apply).catch(function () {});
 }
+
+// дорожки лежат отдельным слоем на сцене: перерисовка панелей их не трогает
+var bars = [];
+function syncBars() {
+  var stage = document.getElementById('stage');
+  var box = stage.getBoundingClientRect(), scale = box.width / stage.offsetWidth || 1;
+  var modalOpen = !!document.getElementById('scrim').className;
+  var list = Array.prototype.slice.call(stage.querySelectorAll('.sc,.md,.totScroll'));
+  while (bars.length < list.length) bars.push(makeBar(stage));
+  bars.forEach(function (bar, i) {
+    var sc = list[i];
+    bar.sc = sc;
+    var show = sc && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight > 2 && (!modalOpen || sc.closest('#scrim'));
+    bar.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    var r = sc.getBoundingClientRect();
+    bar.style.left = ((r.right - box.left) / scale - bar.offsetWidth) + 'px';
+    bar.style.top = ((r.top - box.top) / scale) + 'px';
+    bar.style.height = (r.height / scale) + 'px';
+    bar.style.zIndex = sc.closest('#scrim') ? 85 : sc.closest('#totals') ? 75 : 30;
+    var travel = bar.offsetHeight - bar.firstChild.offsetHeight;
+    bar.firstChild.style.translate = '0 ' + (travel * sc.scrollTop / (sc.scrollHeight - sc.clientHeight)) + 'px';
+  });
+  requestAnimationFrame(syncBars);
+}
+function makeBar(stage) {
+  var bar = document.createElement('div'), grab = null;
+  bar.className = 'sbar';
+  bar.appendChild(document.createElement('i'));
+  function move(e) {
+    var sc = bar.sc, t = bar.getBoundingClientRect(), th = bar.firstChild.getBoundingClientRect().height;
+    if (sc && t.height > th) sc.scrollTop = (e.clientY - t.top - grab) / (t.height - th) * (sc.scrollHeight - sc.clientHeight);
+  }
+  bar.addEventListener('pointerdown', function (e) {
+    var th = bar.firstChild.getBoundingClientRect();
+    grab = e.target === bar.firstChild ? e.clientY - th.top : th.height / 2;
+    bar.setPointerCapture(e.pointerId);
+    move(e);
+    e.preventDefault();
+  });
+  bar.addEventListener('pointermove', function (e) { if (grab !== null) move(e); });
+  bar.addEventListener('pointerup', function () { grab = null; });
+  bar.addEventListener('pointercancel', function () { grab = null; });
+  bar.addEventListener('wheel', function (e) { if (bar.sc) bar.sc.scrollTop += e.deltaY; }, {passive: true});
+  stage.appendChild(bar);
+  return bar;
+}
+requestAnimationFrame(syncBars);
 
 start();
 </script>
