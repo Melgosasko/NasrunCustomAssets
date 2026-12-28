@@ -657,7 +657,7 @@ function saveSettings_(v) {
 function act(token, action, id, v) {
   const w = who_(token);
   if (!w) throw new Error('Нет доступа');
-  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant', 'game'];
+  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant', 'game', 'bulk'];
   if (adminOnly.indexOf(action) >= 0 && !w.admin) throw new Error('Это действие только для админа');
   if (!adminOnly.includes(action) && !w.admin && String(id) !== String(w.id)) throw new Error('Это не ваш игрок');
   if (v === undefined || v === null || v === '') v = {}; // 0 — это первый предмет инвентаря
@@ -673,6 +673,23 @@ function act(token, action, id, v) {
       const active = activeRows_();
       const rest = active.filter(a => a.id !== String(id));
       if (rest.length !== active.length) writeActive_(rest);
+    } else if (action === 'bulk') {
+      // выдача кубиков сразу многим игрокам одним запросом
+      const list = read_(), NAMES = {kz: 'заряженные', ko: 'обычные', kg: 'гнусные'};
+      (v.items || []).forEach(it => {
+        const p = list.find(x => x.id === it.id);
+        if (!p) return;
+        const log = [];
+        Object.keys(NAMES).forEach(k => {
+          const was = num_(p[k], 0), now = Math.max(0, was + num_(it[k], 0));
+          if (now === was) return;
+          p[k] = now;
+          log.push(NAMES[k] + ': ' + (now > was ? '+' : '') + (now - was));
+        });
+        if (!log.length) return;
+        save_(p);
+        logEvent_(p.id, p.name, 'Судья изменил броски', '', log.join(', '), 0);
+      });
     } else if (action === 'settings') {
       saveSettings_(v);
     } else {

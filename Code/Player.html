@@ -408,9 +408,12 @@ a.soc.tg{background:#2e9fd4}a.soc.yt{background:#c4302b}a.soc.tw{background:#7b4
 .profId{display:flex;align-items:flex-start;gap:calc(25*var(--k));min-width:0}
 .profNav{display:flex;align-items:center;gap:calc(10*var(--k));padding-top:calc(10*var(--k));flex:none}
 .profNav .dia{width:calc(28*var(--k));height:calc(28*var(--k))}
-.profBack{display:inline-flex;align-items:center;gap:calc(8*var(--k));color:#4a3c2a;font:500 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1.8*var(--k));text-transform:uppercase;padding-top:calc(4*var(--k))}
-.profBack:hover{color:#000}
-.profBack i{width:calc(32*var(--k));height:calc(11*var(--k));background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/effects-arrow.webp') center/contain no-repeat;transform:scaleX(-1);filter:invert(1) brightness(.25)}
+.profBack{flex:none;display:inline-flex;align-items:center;gap:calc(8*var(--k));height:calc(32*var(--k));padding:0 calc(14*var(--k));margin-right:calc(8*var(--k));color:#fbf6ea;background:#3b2f21;border-radius:calc(3*var(--k));font:600 calc(14*var(--k))/1 var(--f-d);letter-spacing:calc(1*var(--k));text-transform:uppercase}
+.profBack:before{content:"";width:calc(8*var(--k));height:calc(8*var(--k));border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.profBack:hover{background:#000}
+.fxTitle{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(2*var(--k)) #00000080);padding-right:.1em}
+.fxName{font-weight:inherit}
+.leftRow:not(.on) .fxName{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text}
 .profKrLine{display:flex;align-items:baseline;gap:calc(10*var(--k));color:#4d3f2d}
 .profKrLine b{
   font-family:'Bright Circle','Crons',serif;
@@ -520,9 +523,9 @@ button.turnHead:hover{background:#2b23180a}
 }
 
 .md p{margin:0 0 calc(11*var(--k))}
-.md p{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(2*var(--k)) #00000080);padding-right:.1em;margin-right:-.1em}
+.md p{color:#0000;background:linear-gradient(#fff3 20%,#2a2a2a33 80%),#000;-webkit-background-clip:text;background-clip:text;padding-right:.1em;margin-right:-.1em}
 .md p b,.md p strong,.md p i,.md p em,.md p a,.md p code{color:inherit}
-.fxTitle,.fxText,.fxText p{text-shadow:none;filter:none}
+.fxText,.fxText p{text-shadow:none;filter:none}
 .md b,.md strong{color:#1a140d;font-weight:700}
 .md i,.md em{color:#4a3b2a}
 .md a{color:#6a4a1e;text-decoration:underline}
@@ -875,7 +878,27 @@ button.turnHead:hover{background:#2b23180a}
 .dicePick button.on:before{background:#2b231820;box-shadow:inset 0 0 0 calc(2*var(--k)) #6b5a3a}
 .adminSec{border-top:calc(1*var(--k)) solid #3b2f2240;margin:calc(12*var(--k)) 0 0;padding-top:calc(9*var(--k))}
 .adminSec>h3{font:500 calc(16*var(--k))/1 var(--f-d);letter-spacing:calc(1.3*var(--k));text-transform:uppercase;margin:0 0 calc(9*var(--k));color:#3b2f21}
-.plRow{display:grid;grid-template-columns:1fr calc(72*var(--k)) calc(70*var(--k)) calc(112*var(--k)) calc(32*var(--k));gap:calc(7*var(--k));align-items:center;padding:calc(4*var(--k)) 0;border-bottom:calc(1*var(--k)) solid #2b231812;font:400 calc(14*var(--k))/1.2 var(--f-t)}
+.plRow{display:grid;grid-template-columns:1fr calc(80*var(--k)) repeat(3,calc(132*var(--k))) calc(32*var(--k));gap:calc(8*var(--k));align-items:center;padding:calc(4*var(--k)) 0;border-bottom:calc(1*var(--k)) solid #2b231812;font:500 calc(14*var(--k))/1.2 var(--f-d)}
+.step{display:flex;align-items:center;justify-content:space-between}
+.step .mini{width:calc(36*var(--k));height:calc(32*var(--k));font-size:calc(20*var(--k));background:#0000000f}
+.step .mini:hover{background:#0002}
+.step output em{font-style:normal;color:#2f6b25;margin-left:calc(5*var(--k));font-weight:700}
+.diceBar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:calc(10*var(--k));padding:calc(8*var(--k)) 0;background:#e6d9bd}
+.diceBar i{flex:1}
+.catHead{display:flex;align-items:center;gap:calc(14*var(--k));flex:none;margin-bottom:calc(14*var(--k))}
+.catHead input#catQ{flex:1;min-width:0;height:calc(46*var(--k));padding:0 calc(22*var(--k));border:0;border-radius:0;outline:0;box-shadow:none;background:url('https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/search-bar.webp') center/100% 100% no-repeat;color:#f8f2e4;font:500 calc(18*var(--k))/1 var(--f-d);letter-spacing:calc(1*var(--k));text-transform:uppercase}
+.catHead input#catQ::placeholder{color:#f8f2e499}
+.catHead input#catQ:focus-visible{filter:brightness(1.25)}
+#catN{font:500 calc(16*var(--k))/1 var(--f-d);letter-spacing:calc(1.5*var(--k));text-transform:uppercase;color:var(--ink2)}
+#catGrid{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;gap:calc(20*var(--k)) calc(14*var(--k));padding:calc(2*var(--k)) calc(10*var(--k)) calc(12*var(--k)) calc(2*var(--k))}
+#catGrid>.empty{grid-column:1/-1}
+.catCard{display:flex;flex-direction:column;gap:calc(4*var(--k));min-width:0}
+.catPic{aspect-ratio:100/142;background:#2b231833;overflow:hidden;border:calc(3*var(--k)) solid #2b2318;border-radius:calc(5*var(--k));box-shadow:0 calc(3*var(--k)) calc(7*var(--k)) #0005}
+.catPic img{width:100%;height:100%;object-fit:cover;display:block}
+.catCard>b{font:700 calc(18*var(--k))/1.1 var(--f-d);letter-spacing:calc(.3*var(--k));text-transform:uppercase;color:#1f1810;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.catMeta{font:500 calc(14.5*var(--k))/1.2 var(--f-t);color:#5d4c36}
+.catKr{font-family:var(--f-cr);font-size:calc(14*var(--k));color:#7a6a52;text-transform:uppercase}
+.catKr b{font-weight:400;font-size:calc(30*var(--k));line-height:1;color:#241b10}
 .plLink{grid-column:1/-1;width:100%;height:calc(24*var(--k));margin:calc(1*var(--k)) 0 calc(4*var(--k));padding:0 calc(7*var(--k));font:400 calc(11.5*var(--k))/1 ui-monospace,monospace;color:#4a3c2a;background:#fff5;border:calc(1*var(--k)) solid #8b744877;cursor:copy}
 .plRow b{font:500 calc(15*var(--k))/1.1 var(--f-d);letter-spacing:calc(.4*var(--k));text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
 .plRow input{padding:calc(4*var(--k)) calc(6*var(--k));font-size:calc(13*var(--k))}
@@ -953,8 +976,9 @@ button.turnHead:hover{background:#2b23180a}
 #toast .tkr{font:400 calc(22*var(--k))/1 var(--f-c);color:#2c6b3a;flex:none}
 #toast .tkr.neg{color:var(--neg)}
 
-#boot{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#111a1f;color:#cfc8ba;
+#boot{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#111a1f;color:#cfc8ba;
   font:500 calc(20*var(--k))/1 var(--f-d);letter-spacing:calc(3*var(--k));text-transform:uppercase;text-align:center;transition:opacity .4s;padding:40px}
+#boot img{width:min(900px,80vw);height:auto}
 #boot.hide{opacity:0;pointer-events:none}
 
 /* ── снег ── */
@@ -1016,6 +1040,7 @@ button.turnHead:hover{background:#2b23180a}
 <body>
 <video id="bgv" autoplay muted loop playsinline></video>
 <div id="shade"></div>
+<div id="boot"><img src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/logo-solo.webp" alt="NASRUN 2027"></div>
 <div id="stage">
   <img id="board" src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/board-place.webp" alt="">
   <img id="logo" src="https://raw.githubusercontent.com/Melgosasko/NasrunCustomAssets/main/Textures/logo-nasrun-2027.webp" alt="NASRUN 2027">
@@ -1038,7 +1063,6 @@ button.turnHead:hover{background:#2b23180a}
   <div id="scrim"></div>
   <div id="toast"></div>
   <div id="busy" role="status" aria-live="polite"><i></i><span></span></div>
-  <div id="boot">NASRUN 2027</div>
 </div>
 <div class="snowfall" id="snow" aria-hidden="true"></div>
 <!--mock-->
@@ -1375,6 +1399,79 @@ function render() {
   renderLetter();
   renderChar();
   renderTotals();
+  animateChange();
+}
+
+// правила проявляются строка за строкой
+function revealLines() {
+  var delay = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('#right .md > :not(ul):not(ol), #right .md li'), function (el) {
+    var lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
+    var lines = Math.max(1, Math.round(el.offsetHeight / lh));
+    if (delay > 2400) return; // ниже видимой части не тянем
+    el.animate([{clipPath: 'inset(-5% -5% 105% -5%)', opacity: 0}, {opacity: 1, offset: .1}, {clipPath: 'inset(-5% -5% -10% -5%)', opacity: 1}],
+      {duration: lines * 110, delay: delay, easing: 'steps(' + lines * 4 + ', end)', fill: 'backwards'});
+    delay += lines * 90;
+  });
+}
+
+// статистика как гонка: места открываются с последнего к первому, полосы и кроны набегают
+function raceStats() {
+  function count(el, ms, delay) {
+    var end = Number(el.textContent), from = performance.now() + delay;
+    if (!isFinite(end)) return;
+    el.textContent = 0;
+    (function step(t) {
+      var k = Math.max(0, Math.min(1, (t - from) / ms));
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1 && el.isConnected) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#right .statBox b'), function (b) { count(b, 900, 0); });
+  var rows = document.querySelectorAll('#right .statTable tbody tr');
+  Array.prototype.forEach.call(rows, function (tr, i) {
+    var delay = (rows.length - 1 - i) * 70;
+    var opt = {duration: 300, delay: delay, fill: 'backwards', easing: 'ease-out'};
+    tr.animate([{opacity: 0}, {opacity: 1}], opt);
+    var bar = tr.querySelector('.bar span');
+    if (bar) bar.animate([{width: '0%'}, {width: bar.style.width}], {duration: 900, delay: delay, fill: 'backwards', easing: 'cubic-bezier(.3,.7,.2,1)'});
+    var kr = tr.querySelectorAll('td.n')[1];
+    if (kr) count(kr, 900, delay);
+  });
+}
+
+var shown = null;
+function animateChange() {
+  var now = {tab: view.tab, page: view.right === 'profile' ? 'profile' : '', sel: view.sel, rule: view.rule, log: !!view.profLog};
+  var was = shown;
+  shown = now;
+  if (!was || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  // translate на блоке с полкой уводит её (position:absolute) с места, поэтому двигаем всё, кроме неё
+  function go(sel, x, y, ms) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+      if (!el.animate) return;
+      var move = (x || y) && el.id !== 'shelf' && !el.querySelector('#shelf');
+      var from = {opacity: 0}, to = {opacity: 1};
+      if (move) { from.translate = x + 'px ' + y + 'px'; to.translate = '0px 0px'; }
+      el.animate([from, to], {duration: ms || 280, easing: 'cubic-bezier(.2,.8,.3,1)'});
+    });
+  }
+  var side = '#right > .paperPad > *';
+  var toRules = now.tab === 'rules' && (was.tab !== now.tab || was.rule !== now.rule);
+  var toStats = now.tab === 'stats' && was.tab !== now.tab;
+  if (was.tab !== now.tab || was.page !== now.page) {
+    go('#left > *', -18, 0);
+    if (toRules) revealLines();
+    else if (toStats) raceStats();
+    else go(side, 0, 14);
+    if (now.page) go('#charImg', -40, 0, 420);
+  } else if (was.sel !== now.sel && now.tab === 'players') {
+    var ids = S.players.map(function (p) { return p.id; });
+    var dir = ids.indexOf(now.sel) > ids.indexOf(was.sel) ? 1 : -1;
+    go(side, 0, 26 * dir, 320);
+    if (now.page) { go('#charImg', 40 * dir, 0, 420); go('#cRank', 0, 12 * dir); }
+  } else if (toRules) revealLines();
+  else if (was.log !== now.log) go('#profWrap .runList', 0, 12);
 }
 
 var leftScroll = 0;
@@ -1400,7 +1497,7 @@ function renderRightKeepScroll() {
 }
 
 function renderNav() {
-  var tabs = [['players', 'Участники'], ['rules', 'Правила'], ['effects', 'Эффекты'], ['stats', 'Статистика']];
+  var tabs = [['players', 'Участники'], ['rules', 'Правила'], ['effects', 'Эффекты'], ['catalog', 'Каталог'], ['stats', 'Статистика']];
   var h = '<div class="side l">';
   if (S.admin) h += '<button class="dia tip" data-do="admin" aria-label="Админ"><i>A</i><span class="tipB"><span class="tt">Админ-панель</span></span></button>';
   h += '<button class="dia tip" data-do="help" aria-label="Правила"><i>?</i><span class="tipB"><span class="tt">Как играть</span></span></button>';
@@ -1426,10 +1523,18 @@ function renderLeft() {
       if (!list.length) h += '<div class="gEmpty">Пока пусто</div>';
       list.forEach(function (e) {
         h += '<button class="leftRow' + (view.fx === e.name ? ' on' : '') + '" data-do="fx" data-name="' + esc(e.name) + '"><span><i class="lm ' + catOf(e) + '"></i>' +
-          esc(e.name) + (e.immediate ? '<em>' + (e.immediate > 0 ? '+' : '') + e.immediate + '</em>' : '') + '</span></button>';
+          '<b class="fxName">' + esc(e.name) + '</b>' + (e.immediate ? '<em>' + (e.immediate > 0 ? '+' : '') + e.immediate + '</em>' : '') + '</span></button>';
       });
     });
     el.innerHTML = h + '</div></div>';
+    return;
+  }
+  if (view.tab === 'catalog') {
+    var sh = '<div id="fxListWrap"><div class="sc">';
+    CAT_SORTS.forEach(function (s) {
+      sh += '<button class="leftRow' + ((view.catSort || 'name') === s[0] ? ' on' : '') + '" data-do="catSort" data-k="' + s[0] + '"><span>' + s[1] + '</span></button>';
+    });
+    el.innerHTML = sh + '</div></div>';
     return;
   }
   if (view.tab === 'rules') {
@@ -1442,6 +1547,25 @@ function renderLeft() {
     return;
   }
   el.innerHTML = '<div id="listWrap"><div class="sc" id="listRows">' + listHtml() + '</div></div>';
+}
+
+var CAT_SORTS = [['name', 'По названию'], ['short', 'Сначала короткие'], ['long', 'Сначала длинные'], ['reward', 'По награде']];
+function catFill() {
+  var q = String(view.catQ || '').trim().toLowerCase(), by = view.catSort || 'name';
+  var list = (S.games || []).filter(function (g) { return String(g.name).toLowerCase().indexOf(q) >= 0; });
+  list.sort(function (a, b) {
+    var d = by === 'short' ? num(a.S) - num(b.S) : by === 'long' ? num(b.S) - num(a.S) : by === 'reward' ? num(b.reward) - num(a.reward) : 0;
+    return d || String(a.name).localeCompare(String(b.name), 'ru');
+  });
+  var html = list.map(function (g) {
+    return '<div class="catCard"><div class="catPic">' + (g.cover ? '<img loading="lazy" alt="" src="' + esc(g.cover) + '">' : '') + '</div>' +
+      '<b title="' + esc(g.name) + '">' + esc(g.name) + '</b>' +
+      '<div class="catMeta">HLTB - ' + hours(num(g.S)) + '</div>' +
+      '<div class="catKr"><b>' + num(g.reward) + '</b> крон</div></div>';
+  }).join('') || '<div class="empty">' + (q ? 'Ничего не найдено, измените запрос' : 'В каталоге пока нет игр') + '</div>';
+  var box = document.getElementById('catGrid');
+  if (box.catHtml !== html) { box.innerHTML = html; box.catHtml = html; }
+  document.getElementById('catN').textContent = 'Игр: ' + list.length;
 }
 
 function ruleDocs() {
@@ -1503,6 +1627,14 @@ function renderRight() {
     var docs = ruleDocs(), ri = Number(view.rule);
     if (!(ri >= 0 && ri < docs.length)) ri = 0;
     el.innerHTML = '<div class="paperPad"><div class="md">' + mdHtml(docs[ri] ? docs[ri].md : '') + '</div></div>';
+    return;
+  }
+  if (view.tab === 'catalog') {
+    // поле поиска не пересоздаём, чтобы не терять фокус при обновлении
+    if (!el.querySelector('#catWrap')) {
+      el.innerHTML = '<div class="paperPad" id="catWrap"><div class="catHead"><input id="catQ" placeholder="Поиск по названию" value="' + esc(view.catQ || '') + '"><span id="catN"></span></div><div class="sc" id="catGrid"></div></div>';
+    }
+    catFill();
     return;
   }
   if (view.tab === 'stats') { el.innerHTML = '<div class="paperPad">' + statsHtml() + '</div>'; return; }
@@ -2039,10 +2171,11 @@ function profileHtml(p) {
   var log = turnsHtml(p);
   return '<div class="view" id="profWrap">' +
     '<div class="profHead"><div class="profId"><div class="profNav">' +
+      '<button class="profBack" data-do="back">Назад</button>' +
       '<button class="arrowDia left tip" data-do="profPick" data-d="-1" aria-label="Предыдущий участник"><i></i><span class="tipB dn"><span class="tt">Предыдущий участник</span></span></button>' +
       '<button class="arrowDia tip" data-do="profPick" data-d="1" aria-label="Следующий участник"><i></i><span class="tipB dn"><span class="tt">Следующий участник</span></span></button>' +
     '</div><h1 class="pname">' + esc(p.name) + '</h1>' + diceHtml(p) + '</div>' +
-    '<button class="profBack" data-do="back"><span>Назад</span><i></i></button></div>' +
+    '</div>' +
     '<div class="profKrLine"><b>' + num(p.kr) + '</b> <em class="krWord">крон</em></div>' +
     '<div class="profStatus">' + (p.game ? '<span class="stLbl">в игре:</span><b>' + esc(p.game) + '</b>' : (p.online ? 'в сети' : 'оффлайн')) + '</div>' +
     stats +
@@ -2449,21 +2582,56 @@ function openSide(mode) { view.right = mode; view.redraw = true; view.pnlIn = tr
 function openSound() { openSide('sound'); }
 function openAdmin() { openSide('admin'); }
 
+var DIE_COLS = [['kz', 'жёлтый'], ['ko', 'белый'], ['kg', 'гнусный']];
+function admCell(x, col) {
+  var d = ((view.adm || {})[x.id] || {})[col] || 0;
+  return num(x[col]) + (d ? '<em>' + (d > 0 ? '+' : '') + d + '</em>' : '');
+}
+function admSendText() {
+  var n = 0;
+  Object.keys(view.adm || {}).forEach(function (id) {
+    DIE_COLS.forEach(function (d) { n += Math.abs(view.adm[id][d[0]] || 0); });
+  });
+  return n ? 'Выдать изменения (' + n + ')' : 'Выдать';
+}
+function admPlan(x, col, n) {
+  var row = view.adm[x.id] = view.adm[x.id] || {};
+  row[col] = Math.max(-num(x[col]), (row[col] || 0) + n);
+}
+function admRefresh() {
+  S.players.forEach(function (x) {
+    DIE_COLS.forEach(function (d) {
+      var c = document.querySelector('[data-cell="' + x.id + ':' + d[0] + '"]');
+      if (c) c.innerHTML = admCell(x, d[0]);
+    });
+    var kr = document.querySelector('[data-kr="' + x.id + '"]');
+    if (kr) kr.textContent = num(x.kr) + ' кр';
+  });
+  var t = document.getElementById('admSendTxt');
+  if (t) t.textContent = admSendText();
+}
+
 function adminHtml() {
   var c = S.adminSettings || {};
+  view.adm = view.adm || {};
   var pl = S.players.map(function (x) {
     var link = x.code ? BOOT_BASE + '?key=' + encodeURIComponent(x.code) : '';
     return '<div class="plRow"><b>' + esc(x.name) + '</b>' +
-      '<span style="font-family:var(--f-d);font-weight:500">' + num(x.kr) + ' кр</span>' +
-      '<span style="font-size:calc(12*var(--k));color:#6a5a44">' + num(x.kz) + '/' + num(x.ko) + '/' + num(x.kg) + '</span>' +
-      '<span style="display:flex;gap:calc(3*var(--k))">' +
-      '<button class="mini" data-do="admGive" data-id="' + esc(x.id) + '" data-col="kz">+ж</button>' +
-      '<button class="mini" data-do="admGive" data-id="' + esc(x.id) + '" data-col="ko">+б</button>' +
-      '<button class="mini" data-do="admGive" data-id="' + esc(x.id) + '" data-col="kg">+г</button></span>' +
+      '<span data-kr="' + esc(x.id) + '">' + num(x.kr) + ' кр</span>' +
+      DIE_COLS.map(function (d) {
+        return '<span class="step"><button class="mini" data-do="admStep" data-id="' + esc(x.id) + '" data-col="' + d[0] + '" data-n="-1" aria-label="Убрать">−</button>' +
+          '<output data-cell="' + esc(x.id) + ':' + d[0] + '">' + admCell(x, d[0]) + '</output>' +
+          '<button class="mini" data-do="admStep" data-id="' + esc(x.id) + '" data-col="' + d[0] + '" data-n="1" aria-label="Добавить">+</button></span>';
+      }).join('') +
       '<button class="mini danger" data-do="admDel" data-id="' + esc(x.id) + '">×</button>' +
       (link ? '<input class="plLink" readonly value="' + esc(link) + '" data-do="admCopy" data-id="' + esc(x.id) + '" title="Ссылка игрока" aria-label="Ссылка игрока">' : '') +
       '</div>';
   }).join('');
+  var dice = '<div class="diceBar"><span>Всем по +1:</span>' +
+    DIE_COLS.map(function (d) { return '<button class="mini" data-do="admAll" data-col="' + d[0] + '">' + d[1] + '</button>'; }).join('') +
+    '<i></i><button class="mini" data-do="admReset">Сбросить</button>' +
+    '<button class="btn dark" data-do="admSend"><span id="admSendTxt">' + admSendText() + '</span></button></div>' +
+    '<div class="plRow plHead"><span>Игрок (Shift: по 5)</span><span>Кроны</span><span>Жёлтые</span><span>Белые</span><span>Гнусные</span></div>';
   return '<div class="pnl" id="admWrap">' + sideHead('Админ') + '<div class="scroll">' +
     '<div class="mrow"><input id="aName" placeholder="Имя нового игрока" style="flex:1"><button class="mini" data-do="admAdd">Добавить</button></div>' +
     '<div class="mrow"><input id="aAdj" placeholder="Кроны ±" style="flex:1" inputmode="numeric">' +
@@ -2471,7 +2639,7 @@ function adminHtml() {
       return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>';
     }).join('') + '</select>' +
     '<button class="mini" data-do="admAdj">Начислить</button></div>' +
-    '<div class="adminSec"><h3>Игроки</h3>' + pl + '</div>' +
+    '<div class="adminSec"><h3>Игроки и кубики</h3>' + dice + pl + '</div>' +
     '<div class="adminSec"><h3>Настройки</h3>' +
     '<label style="display:flex;align-items:center;gap:calc(8*var(--k));margin-bottom:calc(10*var(--k))"><input type="checkbox" id="sPause" style="width:auto"' + (c.paused ? ' checked' : '') + '> Ивент на паузе — новые игры не принимаются, доступны итоги</label>' +
     '<label>Пул игр (Название | HLTB)</label><textarea id="sPool" style="min-height:calc(80*var(--k))">' + esc(c.pool || '') + '</textarea>' +
@@ -2491,6 +2659,8 @@ function adminHtml() {
 }
 
 /* ── действия ── */
+var lastShift = false;
+document.addEventListener('click', function (e) { lastShift = e.shiftKey; }, true);
 function doAction(node) {
   var a = node.getAttribute('data-do');
   if ((a === 'tab' || a === 'pick') && (view.right === 'sound' || view.right === 'admin')) view.right = 'card';
@@ -2509,6 +2679,13 @@ function doAction(node) {
       }
       if (view.tab === 'rules') view.rule = 0;
       closeModal(); play('tab'); render(); return;
+
+    case 'catSort': {
+      view.catSort = node.getAttribute('data-k'); play('row'); render();
+      var grid = document.getElementById('catGrid');
+      if (grid) grid.scrollTop = 0;
+      return;
+    }
 
     case 'rule': {
       view.rule = Number(node.getAttribute('data-i')) || 0;
@@ -2582,7 +2759,7 @@ function doAction(node) {
     case 'grant': if (p) send('grant', p.id, node.getAttribute('data-name')).catch(function () {}); return;
 
     case 'game': if (p) { view.right = 'game'; view.pnlIn = true; play('click'); render(); } return;
-    case 'pnlClose': view.right = 'card'; play('back'); render(); return;
+    case 'pnlClose': view.right = view.tab === 'players' ? 'card' : (view.tab === 'effects' ? 'fx' : view.tab); play('back'); render(); return;
     case 'hltb': openHltb(); return;
 
     case 'gsave': {
@@ -2741,9 +2918,23 @@ function doAction(node) {
       return;
     }
 
-    case 'admGive':
-      send('give', id, {col: node.getAttribute('data-col'), n: 1}).then(function () { play('coin'); }).catch(function () {});
+    case 'admStep':
+    case 'admAll': {
+      var col = node.getAttribute('data-col');
+      var step = (Number(node.getAttribute('data-n')) || 1) * (lastShift ? 5 : 1);
+      S.players.forEach(function (x) { if (a === 'admAll' || String(x.id) === String(id)) admPlan(x, col, step); });
+      play('row'); admRefresh(); return;
+    }
+    case 'admReset': view.adm = {}; play('back'); admRefresh(); return;
+    case 'admSend': {
+      var items = Object.keys(view.adm || {}).map(function (pid) { return Object.assign({id: pid}, view.adm[pid]); })
+        .filter(function (it) { return it.kz || it.ko || it.kg; });
+      if (!items.length) return;
+      send('bulk', '', {items: items}).then(function () {
+        view.adm = {}; admRefresh(); play('coin'); toast('Кубики', 'Изменения выданы');
+      }).catch(function () {});
       return;
+    }
 
     case 'admAdj': {
       var val = document.getElementById('aAdj').value;
@@ -2791,6 +2982,11 @@ document.getElementById('stage').addEventListener('input', function (e) {
 document.getElementById('stage').addEventListener('change', function (e) {
   var t = e.target;
   if (t && t.getAttribute('data-do') === 'snd') play('click');
+});
+document.getElementById('stage').addEventListener('input', function (e) {
+  if (e.target.id !== 'catQ') return;
+  view.catQ = e.target.value;
+  catFill();
 });
 document.getElementById('stage').addEventListener('input', function (e) {
   if (e.target.id !== 'gCover') return;
