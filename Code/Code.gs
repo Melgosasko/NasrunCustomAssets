@@ -1,9 +1,9 @@
-const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick'.split(',');
+const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick,roll,rr'.split(',');
 const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз','серия','заряженные','гнусный бонус','дельта крон','базово','модификаторы'];
 const HISTORY = ['когда','id','игрок','эффект','действие','кроны','игра','цель'];
 const ACTIVE = ['id','игрок','эффект','когда','игра','от'];
 const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны','действие'];
-const GAME_HEAD = ['название','часов HLTB','обложка (https)'];
+const GAME_HEAD = ['название','часов HLTB','обложка (https)','S','сложность','доля прошедших','теги','в пуле'];
 const RULES_TEXT = ``;
 // ссылки на скины прямо в коде, без листа «Образы»: ключ — ник в нижнем регистре или id игрока
 const SKINS_CODE = {};
@@ -164,13 +164,30 @@ function rowsObj_(s) {
 }
 
 const games_ = () => tab_('Игры', GAME_HEAD);
-const game_ = n => rows_(games_()).find(r => String(r[0]).toLowerCase() === String(n).toLowerCase());
+const GAME_COLS = [['name', 'название'], ['main_hours', 'часов hltb'], ['image_url', 'обложка (https)'], ['s'], ['difficulty', 'сложность'],
+  ['passed', 'доля прошедших'], ['tags', 'теги'], ['в пуле'], ['genres', 'жанры']];
+function gameCols_(data) {
+  const head = (data[0] || []).map(h => String(h).trim().toLowerCase());
+  return GAME_COLS.map(names => head.findIndex(h => names.indexOf(h) >= 0));
+}
+// строки в едином порядке: название, HLTB, обложка, S, сложность, доля прошедших, теги, в пуле, жанры
+function gameRows_() {
+  const data = games_().getDataRange().getValues(), cols = gameCols_(data);
+  return data.slice(1).map(r => cols.map(i => i < 0 || r[i] === undefined ? '' : r[i])).filter(r => r[0] !== '');
+}
+function addGame_(name, hltb, cover) {
+  const s = games_(), data = s.getDataRange().getValues(), cols = gameCols_(data);
+  const row = data[0].map(() => '');
+  [name, hltb, cover].forEach((v, i) => { if (cols[i] >= 0) row[cols[i]] = v; });
+  s.appendRow(row);
+}
+const game_ = n => gameRows_().find(r => String(r[0]).toLowerCase() === String(n).toLowerCase());
 
 function saveCover_(name, cover) {
   const s = games_();
-  const data = s.getDataRange().getValues();
+  const data = s.getDataRange().getValues(), cols = gameCols_(data);
   for (let i = 1; i < data.length; i++) {
-    if (String(data[i][0]).toLowerCase() === String(name).toLowerCase()) { s.getRange(i + 1, 3).setValue(cover); return; }
+    if (cols[2] >= 0 && String(data[i][cols[0]]).toLowerCase() === String(name).toLowerCase()) { s.getRange(i + 1, cols[2] + 1).setValue(cover); return; }
   }
 }
 
@@ -417,6 +434,85 @@ function secs_text_(t) {
   return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => (n < 10 ? '0' : '') + n).join(':');
 }
 
+// ═══ формула и колесо ═══
+// Параметры меняются в листе «Картинки»: строка «параметр R», значение рядом
+const PARAMS = {R: 10, A: 0.5, BUDGET: 60, MAX_S: 25, K_SPEED: 0.35, M_MIN: 0.5, M_MAX: 1.6, S_FROM_HLTB: 0.34,
+  K_PASSED: 0.6, G_MIN: 0.85, G_MAX: 1.35, DROP_MIN_TIME: 1, DROP_PENALTY: 0.5};
+const ROLLS = ['id','игрок','игра','когда','статус','S','cost','G','ссылка','T','кроны'];
+const GENRE_UP = ['platform', 'puzzle', 'side', 'point-and-click', 'strategy', 'tactical', 'turn-based'];
+const DIFF = {easy: 0.92, normal: 1, tough: 1.08, brutal: 1.18};
+const dec_ = (v, d) => { const n = parseFloat(String(v === undefined || v === null ? '' : v).replace(',', '.')); return isFinite(n) ? n : d; };
+const within_ = (x, a, b) => Math.min(b, Math.max(a, x));
+function params_() {
+  const s = settings_(), out = {};
+  Object.keys(PARAMS).forEach(k => { out[k] = dec_(s['параметр ' + k], PARAMS[k]); });
+  return out;
+}
+function gameMeta_(row, c) {
+  const hltb = dec_(row[1], 0);
+  const S = dec_(row[3], 0) || c.S_FROM_HLTB * hltb;
+  const list = v => String(v || '').split(/[;,]/).map(t => t.trim().toLowerCase()).filter(Boolean);
+  const genres = list(row[8]).filter((t, i, a) => a.indexOf(t) === i);
+  const uniq = list(row[6]).concat(genres).filter((t, i, a) => a.indexOf(t) === i);
+  const exact = genres.length ? genres : uniq;
+  const genre = uniq.some(t => GENRE_UP.indexOf(t) >= 0) ? 1.12
+    : (exact.length === 2 && exact.indexOf('action') >= 0 && exact.indexOf('adventure') >= 0 ? 0.96 : 1);
+  const diff = DIFF[String(row[4] || '').trim().toLowerCase()] || 1;
+  const passed = dec_(row[5], 0.31);
+  const G = within_(genre * diff * (1 + c.K_PASSED * (0.31 - within_(passed, 0.15, 0.5))), c.G_MIN, c.G_MAX);
+  return {name: String(row[0]), hltb: hltb, S: S, cost: S + c.A, G: G, tags: uniq, cover: url_(row[2]),
+    on: String(row[7] || '').trim().toLowerCase() !== 'нет'};
+}
+function crowns_(m, hours, c) {
+  const M = hours > 0 ? within_(1 + c.K_SPEED * Math.log(m.S / hours) / Math.LN2, c.M_MIN, c.M_MAX) : c.M_MAX;
+  return Math.floor(c.R * m.cost * m.G * M + 0.5 + 1e-9);
+}
+const penalty_ = (m, c) => Math.ceil(c.R * m.cost * m.G * c.DROP_PENALTY - 1e-9);
+const pool_ = c => gameRows_().map(r => gameMeta_(r, c)).filter(g => g.S > 0);
+const rolls_ = () => rows_(tab_('Роллы', ROLLS)).map(r => ({id: String(r[0]), pid: String(r[1]), game: String(r[2]), status: String(r[4]),
+  S: dec_(r[5], 0), cost: dec_(r[6], 0), G: dec_(r[7], 1)}));
+function setRoll_(rollId, patch) {
+  const s = tab_('Роллы', ROLLS), data = s.getDataRange().getValues();
+  const cols = {status: 5, link: 9, T: 10, kr: 11};
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) !== String(rollId)) continue;
+    Object.keys(patch).forEach(k => s.getRange(i + 1, cols[k]).setValue(patch[k]));
+    return;
+  }
+}
+function wallet_(p, rolls, c) {
+  const mine = rolls.filter(r => r.pid === String(p.id));
+  const spent = mine.reduce((a, r) => a + (r.status === 'cancelled' || r.status === 'rerolled' ? 0 : r.cost), 0);
+  const used = mine.filter(r => r.status === 'rerolled').length;
+  return {spent: spent, left: Math.max(0, c.BUDGET - spent), seen: mine.map(r => r.game.toLowerCase()),
+    rerolls: Math.max(0, Math.floor(num_(p.done, 0) / 2) - used)};
+}
+const candidates_ = (pool, w, c) => pool.filter(g => g.on && g.S <= c.MAX_S && g.cost <= w.left + 1e-9 && w.seen.indexOf(g.name.toLowerCase()) < 0);
+// параметры идущей игры; для игр, начатых до колеса, считаются по пулу или HLTB
+function metaOf_(p, rolls, pool, c) {
+  const r = rolls.find(x => x.id === String(p.roll) && x.status === 'active' && x.game === String(p.game));
+  if (r) return r;
+  const g = pool.find(x => x.name.toLowerCase() === String(p.game).toLowerCase()) || gameMeta_([p.game, p.par], c);
+  return g.S > 0 ? {id: '', S: g.S, cost: g.cost, G: g.G} : null;
+}
+// одна и та же формула модификаторов для итога забега
+function applyMods_(base, f) {
+  const parts = [];
+  const step = (next, name) => { if (next !== k) parts.push((next - k) + '~' + name); k = next; };
+  let k = base;
+  if (f.oil) step(k + Math.round((Math.round(base * 1.15) - base) * (f.half ? 0.5 : 1)), f.half ? 'Масло (половина: «Половинчатый»)' : 'Масло против чудовищ');
+  if (f.rusty) step(Math.round(k * 0.9), 'Ржавая подкова');
+  for (let i = 0; i < f.tax; i++) step(Math.max(0, k - 12), 'Ведьмачий налог');
+  return {k: k, parts: parts};
+}
+// время из формы: «чч:мм:сс» или часы числом
+function parseT_(v) {
+  const s = String(v || '').trim();
+  if (!s) return 0;
+  if (s.indexOf(':') < 0) return Math.round(dec_(s, 0) * 3600);
+  return s.split(':').reduce((a, x) => a * 60 + dec_(x, 0), 0);
+}
+
 function getState(token) {
   const w = who_(token) || {};
   const effects = effects_();
@@ -431,6 +527,7 @@ function getState(token) {
     if (!n || !u) return;
     (skinMap[n] = skinMap[n] || []).push(u);
   });
+  const c = params_(), rolls = rolls_(), pool2 = pool_(c);
   const players = read_().map(p => {
     if (w.admin && !p.code) { p.code = Utilities.getUuid().slice(0, 8); save_(p); }
     p.fx = split_(p.fx);
@@ -452,8 +549,12 @@ function getState(token) {
     if (w.id === p.id) cache.put('seen' + p.id, '1', 90);
     p.online = !!cache.get('seen' + p.id);
     if (!w.admin) delete p.code;
+    const wal = wallet_(p, rolls, c);
+    p.spent = wal.spent; p.left = wal.left; p.rerolls = num_(p.rr, 0);
+    p.poolLeft = candidates_(pool2, wal, c).length;
+    p.meta = p.game ? metaOf_(p, rolls, pool2, c) : null;
     return p;
-  }).sort((a, b) => num_(b.kr) - num_(a.kr));
+  }).sort((a, b) => num_(b.kr) - num_(a.kr) || a.spent - b.spent);
   const runs = rows_(tab_('Забеги', RUNS)).map(r => ({
     when: iso_(r[0]),
     id: r[1],
@@ -486,6 +587,8 @@ function getState(token) {
   })).reverse().slice(0, 3000);
   return {
     players: players,
+    params: c,
+    games: pool2.filter(g => g.on && g.S <= c.MAX_S).map(g => ({name: g.name, S: g.S, cost: g.cost, cover: g.cover, reward: crowns_(g, g.S, c)})),
     effects: effects,
     runs: runs,
     history: history,
@@ -554,7 +657,7 @@ function saveSettings_(v) {
 function act(token, action, id, v) {
   const w = who_(token);
   if (!w) throw new Error('Нет доступа');
-  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant'];
+  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant', 'game'];
   if (adminOnly.indexOf(action) >= 0 && !w.admin) throw new Error('Это действие только для админа');
   if (!adminOnly.includes(action) && !w.admin && String(id) !== String(w.id)) throw new Error('Это не ваш игрок');
   if (v === undefined || v === null || v === '') v = {}; // 0 — это первый предмет инвентаря
@@ -578,6 +681,53 @@ function act(token, action, id, v) {
       const fx = split_(p.fx);
       let notice = null;
       const num = k => num_(p[k], 0);
+      const c = params_();
+      // начало игры: списывает бюджет записью в «Роллы» и переносит эффекты
+      const startRoll = g => {
+        const oldGame = String(p.game || '');
+        if (p.roll && oldGame) setRoll_(p.roll, {status: 'cancelled'});
+        p.game = g.name; p.par = Math.round((g.hltb || g.S) * 100) / 100; p.nav = ''; p.release = '';
+        p.acc = 0; p.start = 0;
+        p.roll = 'r' + Utilities.getUuid().slice(0, 8);
+        tab_('Роллы', ROLLS).appendRow([p.roll, p.id, p.game, new Date(), 'active', g.S, g.cost, g.G, '', '', '']);
+        const keep = [];
+        activeRows_().forEach(a => {
+          if (a.id !== String(p.id)) { keep.push(a); return; }
+          if (a.game === '' || effectByName(a.effect).category === 'gnus' || KEEP_FINISH.indexOf(a.effect) >= 0) { a.game = p.game; keep.push(a); }
+        });
+        writeActive_(keep);
+        p.log = 'играет: ' + p.game;
+        logEvent_(p.id, p.name, 'Игра начата', p.game, '', 0);
+      };
+      const spin = (reroll) => {
+        if (String(settings_()['ивент на паузе'] || '0') === '1') throw new Error('Ивент на паузе, новые игры не выдаются');
+        const rolls = rolls_(), all = pool_(c), wal = wallet_(p, rolls, c);
+        let free = false;
+        if (reroll) {
+          if (!p.game || !p.roll) throw new Error('Реролл доступен только для игры с колеса');
+          if (num('acc') || num('start')) throw new Error('Игра уже начата: реролл недоступен, только дроп');
+          free = !num('rr') && has(p, 'Аард');
+          if (!free && !num('rr')) throw new Error('Реролл даётся один раз после прохождения игры');
+          const cur = rolls.find(r => r.id === String(p.roll));
+          if (cur) wal.left += cur.cost;
+        }
+        let set = candidates_(all, wal, c);
+        const wizard = mine_(activeRows_(), p).some(a => a.effect === 'Тематический кудесник');
+        if (wizard) {
+          const tags = set.reduce((a, g) => a.concat(g.tags), []);
+          if (tags.length) { const tag = rand_(tags); set = set.filter(g => g.tags.indexOf(tag) >= 0); }
+        }
+        if (!set.length) throw new Error(reroll ? 'Заменить не на что: в пуле нет подходящих игр' : 'Участие завершено: в пуле не осталось игр по вашему бюджету');
+        const g = rand_(set);
+        if (reroll) {
+          setRoll_(p.roll, {status: free ? 'cancelled' : 'rerolled'});
+          if (free) takeAway(p, 'Аард'); else p.rr = 0;
+          logEvent_(p.id, p.name, 'Реролл игры «' + p.game + '»' + (free ? ' (Аард)' : ''), '', '', 0);
+          p.roll = '';
+        }
+        startRoll(g);
+        return {id: Date.now() + '_spin', kind: 'spin', title: 'Колесо', text: g.name, game: g.name};
+      };
       const allEffects = effects_();
       const effectByName = n => allEffects.find(e => e.name === n) || {name: n, category: 'positive', tone: 'pos', marks: ['pos'], immediate: 0};
       const touched = [];
@@ -719,32 +869,32 @@ function act(token, action, id, v) {
         p.game = p.nav = ''; p.par = p.acc = p.start = 0; p.release = '';
       };
 
+      if (action === 'spin') {
+        // повторный запрос возвращает ту же игру
+        notice = p.game ? {id: Date.now() + '_spin', kind: 'spin', title: 'Колесо', text: p.game, game: p.game} : spin(false);
+      }
+      if (action === 'reroll') notice = spin(true);
+
       if (action === 'game') {
-        if (String(settings_()['ивент на паузе'] || '0') === '1') throw new Error('Ивент на паузе — новые игры не принимаются');
-        const oldGame = String(p.game || '');
-        p.game = text_(v.game, 120);
-        p.nav = text_(v.nav, 60);
-        p.par = num_(v.par, 0);
-        p.release = text_(v.release, 32);
+        const name = text_(v.game, 120);
+        if (!name) throw new Error('Введите название игры');
         const rawCover = String(v.cover || '').trim().replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27');
         const cover = url_(rawCover);
         if (rawCover && !cover) throw new Error('Ссылка на обложку должна начинаться с http:// или https://');
-        const gm = p.game && game_(p.game);
-        if (!p.par && gm) p.par = num_(gm[1], 0);
-        if (p.game && !gm && (p.par || cover)) games_().appendRow([p.game, p.par || '', cover]);
-        else if (gm && cover) saveCover_(p.game, cover);
-        if (oldGame !== p.game) {
-          const keep = [];
-          activeRows_().forEach(a => {
-            if (a.id !== String(p.id)) { keep.push(a); return; }
-            // гнусности и отложенные эффекты переезжают на новую игру, остальное сгорает
-            const stays = a.game === '' || effectByName(a.effect).category === 'gnus' || KEEP_FINISH.indexOf(a.effect) >= 0;
-            if (stays) { a.game = p.game; keep.push(a); }
-            else if (oldGame) logEffect_(p.id, p.name, a.effect, 'закончился', 0, oldGame, '');
-          });
-          writeActive_(keep);
-          if (p.game) logEvent_(p.id, p.name, 'Игра начата', p.game, '', 0);
+        const hltb = dec_(v.par, 0);
+        let row = game_(name);
+        if (!row) {
+          if (!hltb) throw new Error('Игры нет в пуле: укажите часы HLTB');
+          addGame_(name, hltb, cover);
+          row = [name, hltb, cover];
+        } else if (cover) saveCover_(name, cover);
+        const nav = text_(v.nav, 60);
+        if (String(p.game || '').toLowerCase() !== name.toLowerCase()) {
+          const g = gameMeta_(row, c);
+          if (!g.S) throw new Error('У игры нет ни S, ни HLTB');
+          startRoll(g);
         }
+        p.nav = nav; p.release = text_(v.release, 32);
       }
 
       if (action === 'timer') {
@@ -759,33 +909,35 @@ function act(token, action, id, v) {
       }
 
       if (action === 'finish') {
+        if (!p.game) throw new Error('Нет игры');
         const s = secs_(p);
-        if (!s || !p.par) throw new Error('Нужны HLTB и время на таймере');
-        const base = Math.round(Math.min(200, Math.max(50, 100 * num_(p.par) * 3600 / s)));
+        if (!(s > 0)) throw new Error('Запустите таймер: время берётся из него');
+        const link = url_(v.link);
+        if (v.link && !link) throw new Error('Ссылка должна начинаться с http:// или https://');
+        const meta = metaOf_(p, rolls_(), pool_(c), c);
+        if (!meta) throw new Error('Для этой игры нет S и HLTB');
+        const base = crowns_(meta, s / 3600, c);
         const rows = mine_(activeRows_(), p);
         const names = rows.map(a => a.effect);
         const on = n => names.indexOf(n) >= 0;
         const mods = [];
-        const parts = [];   // числовые модификаторы для карточки забега
-        const part = (n, name) => { if (n) parts.push(n + '~' + name); };
         let boosters = BOOSTERS.filter(on);
         if (on('Северный ветер') && boosters.length) {
           const off = rand_(boosters);
           boosters = boosters.filter(n => n !== off);
           mods.push('Северный ветер: не действует ' + off);
         }
-        let bonus = 0;
-        if (boosters.indexOf('Масло против чудовищ') >= 0) { bonus = Math.round(base * 1.15) - base; mods.push('Масло: +15%'); part(bonus, 'Масло против чудовищ'); }
-        if (on('Половинчатый') && bonus) { part(Math.round(bonus / 2) - bonus, 'Половинчатый'); bonus = Math.round(bonus / 2); mods.push('Половинчатый: половина бонусов'); }
-        let k = base + bonus;
-        if (on('Ржавая подкова')) { part(Math.round(k * 0.9) - k, 'Ржавая подкова'); k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
+        const res = applyMods_(base, {oil: boosters.indexOf('Масло против чудовищ') >= 0, half: on('Половинчатый'), rusty: on('Ржавая подкова'),
+          tax: names.filter(n => n === 'Ведьмачий налог').length});
+        const k = res.k, parts = res.parts;
+        const part = (n, name) => { if (n) parts.push(n + '~' + name); };
+        parts.forEach(x => mods.push(x.split('~')[1] + ': ' + x.split('~')[0]));
         rows.filter(a => a.effect === 'Ведьмачий налог').forEach(a => {
-          part(Math.max(0, k - 12) - k, 'Ведьмачий налог');
-          k = Math.max(0, k - 12);
-          mods.push('Ведьмачий налог: −12');
           const from = list.find(x => String(x.id) === a.from);
           if (from && from !== p) { from.kr = num_(from.kr, 0) + 6; touch(from); }
         });
+        // T из формы идёт в забег, рекорды и общее время
+        p.acc = s; p.start = 0;
         const nav = list.find(x => x.name === p.nav && x.id !== p.id);
         if (nav) { nav.kr = num_(nav.kr, 0) + Math.round(k * 0.3); touch(nav); }
         p.kr = num('kr') + k; p.done = num('done') + 1; p.streak = num('streak') + 1;
@@ -797,18 +949,31 @@ function act(token, action, id, v) {
         const duel = speedDuel_(p, list, Math.round(s), touch);
         if (duel) { p.kr = num('kr') + duel.kr; part(duel.kr, duel.label); mods.push(duel.label + ': ' + (duel.kr > 0 ? '+' : '−') + Math.abs(duel.kr)); }
         const total = k + (duel ? duel.kr : 0);
+        if (p.roll) setRoll_(p.roll, {status: 'review', link: link, T: s / 3600, kr: total});
+        p.roll = ''; p.rr = 1;
         end('Пройдено', total, {rate: rate_(v.rate), note: text_(v.note, 300), charged: charged, gnusBonus: gnusBonus, delta: total - base, base: base, mods: parts.join(';')});
-        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + total + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: total};
+        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + total + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: total, base: base, mods: parts, secs: s};
       }
 
       if (action === 'drop') {
         if (!p.game) throw new Error('Нет игры');
+        const s = secs_(p);
+        if (s < c.DROP_MIN_TIME * 3600 - 1) throw new Error('Дроп доступен после ' + c.DROP_MIN_TIME + ' ч в игре');
+        const link = url_(v.link);
+        if (v.link && !link) throw new Error('Ссылка должна начинаться с http:// или https://');
+        const meta = metaOf_(p, rolls_(), pool_(c), c);
+        const fine = meta ? penalty_(meta, c) : 0;
+        p.acc = s; p.start = 0;
         const names = mine_(activeRows_(), p).map(a => a.effect);
         const purga = names.indexOf('Пурга') >= 0, cherry = names.indexOf('Черешня') >= 0;
         if (!(purga && !cherry)) { p.drop = num('drop') + 1; p.streak = 0; }
         p.ko = num('ko') + 1;
-        if (cherry && !purga) p.kr = num('kr') - 50;
-        end('Дроп', 0, {charged: 0, gnusBonus: 0, delta: cherry && !purga ? -50 : 0, mods: cherry && !purga ? '-50~Черешня' : ''});
+        const extra = cherry && !purga ? 50 : 0;
+        p.kr = num('kr') - fine - extra;
+        if (p.roll) setRoll_(p.roll, {status: 'dropped', link: link, T: s / 3600, kr: -fine - extra});
+        p.roll = ''; p.rr = 0;
+        end('Дроп', -fine - extra, {charged: 0, gnusBonus: 0, base: -fine, delta: -extra, mods: extra ? '-50~Черешня' : ''});
+        notice = {id: Date.now() + '_drop', kind: 'drop', title: 'Дроп', text: 'Штраф −' + (fine + extra) + ' крон', kr: -fine - extra};
         if (cherry && !purga) p.log += ', Черешня: −50 крон';
         if (purga && !cherry) p.log += ', Пурга: слот не потрачен';
       }

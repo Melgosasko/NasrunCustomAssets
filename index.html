@@ -802,6 +802,41 @@ button.turnHead:hover{background:#2b23180a}
 .modTip>span{display:table}
 .modTip>i{display:block;height:1px;margin:calc(11*var(--k)) 0;background:#fff3}
 
+/* ── колесо и панели результата ── */
+.reel{position:relative;flex:1;min-height:0;display:flex;align-items:center;overflow:hidden}
+.reelStrip{display:flex;transform:translateX(calc(33.333% * 0))}
+.reelStrip{width:100%;flex:none;animation:reelRun .5s linear infinite}
+.reelStrip.go{animation:reelStop 2.5s cubic-bezier(.12,.75,.15,1) both}
+.reelItem{flex:0 0 33.333%;display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--k));text-align:center;font:700 calc(19*var(--k))/1.2 var(--f-d);color:#241b10}
+.reelArt,.wRes .pcCover{display:flex;align-items:center;justify-content:center;background:#2b2318 center/cover no-repeat;color:#e4d4b2;font:700 calc(60*var(--k))/1 var(--f-d)}
+.reelArt{width:calc(170*var(--k));height:calc(242*var(--k));border:calc(3*var(--k)) solid #2b2318}
+.reel>i{position:absolute;left:33.333%;width:33.333%;top:calc(6*var(--k));bottom:calc(6*var(--k));border:calc(3*var(--k)) solid #8f2434;pointer-events:none}
+@keyframes reelRun{to{transform:translateX(-200%)}}
+@keyframes reelStop{to{transform:translateX(calc(var(--n) * -33.333%))}}
+.wIdle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:500 calc(21*var(--k))/1.4 var(--f-d);color:var(--ink2)}
+.wIdle b{font:400 calc(96*var(--k))/1 var(--f-cr);color:#241b10}
+.wRes{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(26*var(--k));animation:popIn .5s both}
+.wRes h2{margin:0 0 calc(12*var(--k));font:700 calc(34*var(--k))/1.1 var(--f-d);text-transform:uppercase}
+.pnlGame{font:700 calc(24*var(--k))/1.1 var(--f-d);text-transform:uppercase;color:var(--ink2);flex:none}
+.fPrev{display:flex;align-items:baseline;gap:calc(16*var(--k));flex:none;font:500 calc(19*var(--k))/1.3 var(--f-d);color:var(--ink2)}
+.fPrev b{font:400 calc(62*var(--k))/1 var(--f-cr);color:#2c6b3a}
+.fPrev.bad b{color:#8f2434}
+.fPrev.big{flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:popIn .55s both}
+.fPrev.big b{font-size:calc(130*var(--k))}
+.fCols{display:grid;grid-template-columns:1fr 1.6fr;gap:calc(18*var(--k));flex:none}
+.rateRow{display:flex;gap:calc(8*var(--k))}
+.rateB{flex:1;height:calc(42*var(--k));border:calc(1.5*var(--k)) solid #6d5b41;background:#fff6;font:700 calc(19*var(--k))/1 var(--f-d);color:#241b10;transition:background .12s,color .12s,transform .12s}
+.rateB:hover{transform:translateY(calc(-2*var(--k)))}
+.rateB.on{background:#3d362d;color:#fbf6ea}
+
+/* ── крупный результат колеса, админка и звук на доске ── */
+.wStats{display:flex;flex-direction:column;gap:calc(14*var(--k))}
+.wStats>div{display:flex;align-items:baseline;justify-content:space-between;gap:calc(28*var(--k));min-width:calc(340*var(--k));border-bottom:calc(1.5*var(--k)) solid #2b231844;padding-bottom:calc(6*var(--k))}
+.wStats span{font:700 calc(24*var(--k))/1.2 var(--f-d);text-transform:uppercase;color:#4a3d2b}
+.wStats b{font:700 calc(36*var(--k))/1.1 var(--f-d);color:#1d150b;white-space:nowrap}
+.fTime{height:calc(48*var(--k));display:flex;align-items:center;font:700 calc(30*var(--k))/1 var(--f-d);color:#241b10;font-variant-numeric:tabular-nums}
+#admWrap>.scroll{flex:1;min-height:0;max-height:none;overflow-y:auto}
+
 /* ── письмо итогов ── */
 #letter{position:absolute;left:calc(var(--bx) + 1486*var(--k));top:calc(var(--by) + 300*var(--k));width:calc(168*var(--k));z-index:25;padding:0;transform:rotate(-1.2deg);transition:transform .2s}
 #letter:hover{transform:rotate(-.2deg) translateY(calc(-3*var(--k)))}
@@ -1053,12 +1088,12 @@ button.turnHead:hover{background:#2b23180a}
   var Logger = {log: function () {}}, DriveApp = {}, HtmlService = {}, ScriptApp = {};
 
   var server = (function () {
-const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick'.split(',');
+const HEAD = 'id,name,kr,game,par,nav,start,acc,done,drop,total,fx,log,code,kz,ko,kg,streak,got,release,gotDay,tg,yt,tw,kick,roll,rr'.split(',');
 const RUNS = ['когда','id','игрок','игра','секунды','HLTB','кроны','оценка','комментарий','обложка','итог','эффекты','релиз','серия','заряженные','гнусный бонус','дельта крон','базово','модификаторы'];
 const HISTORY = ['когда','id','игрок','эффект','действие','кроны','игра','цель'];
 const ACTIVE = ['id','игрок','эффект','когда','игра','от'];
 const EFFECT_HEAD = ['название','значок','описание','картинка или webm','webm в окне','раздел','подробно','кроны','действие'];
-const GAME_HEAD = ['название','часов HLTB','обложка (https)'];
+const GAME_HEAD = ['название','часов HLTB','обложка (https)','S','сложность','доля прошедших','теги','в пуле'];
 const RULES_TEXT = ``;
 // ссылки на скины прямо в коде, без листа «Образы»: ключ — ник в нижнем регистре или id игрока
 const SKINS_CODE = {};
@@ -1219,13 +1254,30 @@ function rowsObj_(s) {
 }
 
 const games_ = () => tab_('Игры', GAME_HEAD);
-const game_ = n => rows_(games_()).find(r => String(r[0]).toLowerCase() === String(n).toLowerCase());
+const GAME_COLS = [['name', 'название'], ['main_hours', 'часов hltb'], ['image_url', 'обложка (https)'], ['s'], ['difficulty', 'сложность'],
+  ['passed', 'доля прошедших'], ['tags', 'теги'], ['в пуле'], ['genres', 'жанры']];
+function gameCols_(data) {
+  const head = (data[0] || []).map(h => String(h).trim().toLowerCase());
+  return GAME_COLS.map(names => head.findIndex(h => names.indexOf(h) >= 0));
+}
+// строки в едином порядке: название, HLTB, обложка, S, сложность, доля прошедших, теги, в пуле, жанры
+function gameRows_() {
+  const data = games_().getDataRange().getValues(), cols = gameCols_(data);
+  return data.slice(1).map(r => cols.map(i => i < 0 || r[i] === undefined ? '' : r[i])).filter(r => r[0] !== '');
+}
+function addGame_(name, hltb, cover) {
+  const s = games_(), data = s.getDataRange().getValues(), cols = gameCols_(data);
+  const row = data[0].map(() => '');
+  [name, hltb, cover].forEach((v, i) => { if (cols[i] >= 0) row[cols[i]] = v; });
+  s.appendRow(row);
+}
+const game_ = n => gameRows_().find(r => String(r[0]).toLowerCase() === String(n).toLowerCase());
 
 function saveCover_(name, cover) {
   const s = games_();
-  const data = s.getDataRange().getValues();
+  const data = s.getDataRange().getValues(), cols = gameCols_(data);
   for (let i = 1; i < data.length; i++) {
-    if (String(data[i][0]).toLowerCase() === String(name).toLowerCase()) { s.getRange(i + 1, 3).setValue(cover); return; }
+    if (cols[2] >= 0 && String(data[i][cols[0]]).toLowerCase() === String(name).toLowerCase()) { s.getRange(i + 1, cols[2] + 1).setValue(cover); return; }
   }
 }
 
@@ -1472,6 +1524,85 @@ function secs_text_(t) {
   return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => (n < 10 ? '0' : '') + n).join(':');
 }
 
+// ═══ формула и колесо ═══
+// Параметры меняются в листе «Картинки»: строка «параметр R», значение рядом
+const PARAMS = {R: 10, A: 0.5, BUDGET: 60, MAX_S: 25, K_SPEED: 0.35, M_MIN: 0.5, M_MAX: 1.6, S_FROM_HLTB: 0.34,
+  K_PASSED: 0.6, G_MIN: 0.85, G_MAX: 1.35, DROP_MIN_TIME: 1, DROP_PENALTY: 0.5};
+const ROLLS = ['id','игрок','игра','когда','статус','S','cost','G','ссылка','T','кроны'];
+const GENRE_UP = ['platform', 'puzzle', 'side', 'point-and-click', 'strategy', 'tactical', 'turn-based'];
+const DIFF = {easy: 0.92, normal: 1, tough: 1.08, brutal: 1.18};
+const dec_ = (v, d) => { const n = parseFloat(String(v === undefined || v === null ? '' : v).replace(',', '.')); return isFinite(n) ? n : d; };
+const within_ = (x, a, b) => Math.min(b, Math.max(a, x));
+function params_() {
+  const s = settings_(), out = {};
+  Object.keys(PARAMS).forEach(k => { out[k] = dec_(s['параметр ' + k], PARAMS[k]); });
+  return out;
+}
+function gameMeta_(row, c) {
+  const hltb = dec_(row[1], 0);
+  const S = dec_(row[3], 0) || c.S_FROM_HLTB * hltb;
+  const list = v => String(v || '').split(/[;,]/).map(t => t.trim().toLowerCase()).filter(Boolean);
+  const genres = list(row[8]).filter((t, i, a) => a.indexOf(t) === i);
+  const uniq = list(row[6]).concat(genres).filter((t, i, a) => a.indexOf(t) === i);
+  const exact = genres.length ? genres : uniq;
+  const genre = uniq.some(t => GENRE_UP.indexOf(t) >= 0) ? 1.12
+    : (exact.length === 2 && exact.indexOf('action') >= 0 && exact.indexOf('adventure') >= 0 ? 0.96 : 1);
+  const diff = DIFF[String(row[4] || '').trim().toLowerCase()] || 1;
+  const passed = dec_(row[5], 0.31);
+  const G = within_(genre * diff * (1 + c.K_PASSED * (0.31 - within_(passed, 0.15, 0.5))), c.G_MIN, c.G_MAX);
+  return {name: String(row[0]), hltb: hltb, S: S, cost: S + c.A, G: G, tags: uniq, cover: url_(row[2]),
+    on: String(row[7] || '').trim().toLowerCase() !== 'нет'};
+}
+function crowns_(m, hours, c) {
+  const M = hours > 0 ? within_(1 + c.K_SPEED * Math.log(m.S / hours) / Math.LN2, c.M_MIN, c.M_MAX) : c.M_MAX;
+  return Math.floor(c.R * m.cost * m.G * M + 0.5 + 1e-9);
+}
+const penalty_ = (m, c) => Math.ceil(c.R * m.cost * m.G * c.DROP_PENALTY - 1e-9);
+const pool_ = c => gameRows_().map(r => gameMeta_(r, c)).filter(g => g.S > 0);
+const rolls_ = () => rows_(tab_('Роллы', ROLLS)).map(r => ({id: String(r[0]), pid: String(r[1]), game: String(r[2]), status: String(r[4]),
+  S: dec_(r[5], 0), cost: dec_(r[6], 0), G: dec_(r[7], 1)}));
+function setRoll_(rollId, patch) {
+  const s = tab_('Роллы', ROLLS), data = s.getDataRange().getValues();
+  const cols = {status: 5, link: 9, T: 10, kr: 11};
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) !== String(rollId)) continue;
+    Object.keys(patch).forEach(k => s.getRange(i + 1, cols[k]).setValue(patch[k]));
+    return;
+  }
+}
+function wallet_(p, rolls, c) {
+  const mine = rolls.filter(r => r.pid === String(p.id));
+  const spent = mine.reduce((a, r) => a + (r.status === 'cancelled' || r.status === 'rerolled' ? 0 : r.cost), 0);
+  const used = mine.filter(r => r.status === 'rerolled').length;
+  return {spent: spent, left: Math.max(0, c.BUDGET - spent), seen: mine.map(r => r.game.toLowerCase()),
+    rerolls: Math.max(0, Math.floor(num_(p.done, 0) / 2) - used)};
+}
+const candidates_ = (pool, w, c) => pool.filter(g => g.on && g.S <= c.MAX_S && g.cost <= w.left + 1e-9 && w.seen.indexOf(g.name.toLowerCase()) < 0);
+// параметры идущей игры; для игр, начатых до колеса, считаются по пулу или HLTB
+function metaOf_(p, rolls, pool, c) {
+  const r = rolls.find(x => x.id === String(p.roll) && x.status === 'active' && x.game === String(p.game));
+  if (r) return r;
+  const g = pool.find(x => x.name.toLowerCase() === String(p.game).toLowerCase()) || gameMeta_([p.game, p.par], c);
+  return g.S > 0 ? {id: '', S: g.S, cost: g.cost, G: g.G} : null;
+}
+// одна и та же формула модификаторов для итога забега
+function applyMods_(base, f) {
+  const parts = [];
+  const step = (next, name) => { if (next !== k) parts.push((next - k) + '~' + name); k = next; };
+  let k = base;
+  if (f.oil) step(k + Math.round((Math.round(base * 1.15) - base) * (f.half ? 0.5 : 1)), f.half ? 'Масло (половина: «Половинчатый»)' : 'Масло против чудовищ');
+  if (f.rusty) step(Math.round(k * 0.9), 'Ржавая подкова');
+  for (let i = 0; i < f.tax; i++) step(Math.max(0, k - 12), 'Ведьмачий налог');
+  return {k: k, parts: parts};
+}
+// время из формы: «чч:мм:сс» или часы числом
+function parseT_(v) {
+  const s = String(v || '').trim();
+  if (!s) return 0;
+  if (s.indexOf(':') < 0) return Math.round(dec_(s, 0) * 3600);
+  return s.split(':').reduce((a, x) => a * 60 + dec_(x, 0), 0);
+}
+
 function getState(token) {
   const w = who_(token) || {};
   const effects = effects_();
@@ -1486,6 +1617,7 @@ function getState(token) {
     if (!n || !u) return;
     (skinMap[n] = skinMap[n] || []).push(u);
   });
+  const c = params_(), rolls = rolls_(), pool2 = pool_(c);
   const players = read_().map(p => {
     if (w.admin && !p.code) { p.code = Utilities.getUuid().slice(0, 8); save_(p); }
     p.fx = split_(p.fx);
@@ -1507,8 +1639,12 @@ function getState(token) {
     if (w.id === p.id) cache.put('seen' + p.id, '1', 90);
     p.online = !!cache.get('seen' + p.id);
     if (!w.admin) delete p.code;
+    const wal = wallet_(p, rolls, c);
+    p.spent = wal.spent; p.left = wal.left; p.rerolls = num_(p.rr, 0);
+    p.poolLeft = candidates_(pool2, wal, c).length;
+    p.meta = p.game ? metaOf_(p, rolls, pool2, c) : null;
     return p;
-  }).sort((a, b) => num_(b.kr) - num_(a.kr));
+  }).sort((a, b) => num_(b.kr) - num_(a.kr) || a.spent - b.spent);
   const runs = rows_(tab_('Забеги', RUNS)).map(r => ({
     when: iso_(r[0]),
     id: r[1],
@@ -1541,6 +1677,8 @@ function getState(token) {
   })).reverse().slice(0, 3000);
   return {
     players: players,
+    params: c,
+    games: pool2.filter(g => g.on && g.S <= c.MAX_S).map(g => ({name: g.name, S: g.S, cost: g.cost, cover: g.cover, reward: crowns_(g, g.S, c)})),
     effects: effects,
     runs: runs,
     history: history,
@@ -1609,7 +1747,7 @@ function saveSettings_(v) {
 function act(token, action, id, v) {
   const w = who_(token);
   if (!w) throw new Error('Нет доступа');
-  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant'];
+  const adminOnly = ['add', 'del', 'adj', 'give', 'settings', 'grant', 'game'];
   if (adminOnly.indexOf(action) >= 0 && !w.admin) throw new Error('Это действие только для админа');
   if (!adminOnly.includes(action) && !w.admin && String(id) !== String(w.id)) throw new Error('Это не ваш игрок');
   if (v === undefined || v === null || v === '') v = {}; // 0 — это первый предмет инвентаря
@@ -1633,6 +1771,53 @@ function act(token, action, id, v) {
       const fx = split_(p.fx);
       let notice = null;
       const num = k => num_(p[k], 0);
+      const c = params_();
+      // начало игры: списывает бюджет записью в «Роллы» и переносит эффекты
+      const startRoll = g => {
+        const oldGame = String(p.game || '');
+        if (p.roll && oldGame) setRoll_(p.roll, {status: 'cancelled'});
+        p.game = g.name; p.par = Math.round((g.hltb || g.S) * 100) / 100; p.nav = ''; p.release = '';
+        p.acc = 0; p.start = 0;
+        p.roll = 'r' + Utilities.getUuid().slice(0, 8);
+        tab_('Роллы', ROLLS).appendRow([p.roll, p.id, p.game, new Date(), 'active', g.S, g.cost, g.G, '', '', '']);
+        const keep = [];
+        activeRows_().forEach(a => {
+          if (a.id !== String(p.id)) { keep.push(a); return; }
+          if (a.game === '' || effectByName(a.effect).category === 'gnus' || KEEP_FINISH.indexOf(a.effect) >= 0) { a.game = p.game; keep.push(a); }
+        });
+        writeActive_(keep);
+        p.log = 'играет: ' + p.game;
+        logEvent_(p.id, p.name, 'Игра начата', p.game, '', 0);
+      };
+      const spin = (reroll) => {
+        if (String(settings_()['ивент на паузе'] || '0') === '1') throw new Error('Ивент на паузе, новые игры не выдаются');
+        const rolls = rolls_(), all = pool_(c), wal = wallet_(p, rolls, c);
+        let free = false;
+        if (reroll) {
+          if (!p.game || !p.roll) throw new Error('Реролл доступен только для игры с колеса');
+          if (num('acc') || num('start')) throw new Error('Игра уже начата: реролл недоступен, только дроп');
+          free = !num('rr') && has(p, 'Аард');
+          if (!free && !num('rr')) throw new Error('Реролл даётся один раз после прохождения игры');
+          const cur = rolls.find(r => r.id === String(p.roll));
+          if (cur) wal.left += cur.cost;
+        }
+        let set = candidates_(all, wal, c);
+        const wizard = mine_(activeRows_(), p).some(a => a.effect === 'Тематический кудесник');
+        if (wizard) {
+          const tags = set.reduce((a, g) => a.concat(g.tags), []);
+          if (tags.length) { const tag = rand_(tags); set = set.filter(g => g.tags.indexOf(tag) >= 0); }
+        }
+        if (!set.length) throw new Error(reroll ? 'Заменить не на что: в пуле нет подходящих игр' : 'Участие завершено: в пуле не осталось игр по вашему бюджету');
+        const g = rand_(set);
+        if (reroll) {
+          setRoll_(p.roll, {status: free ? 'cancelled' : 'rerolled'});
+          if (free) takeAway(p, 'Аард'); else p.rr = 0;
+          logEvent_(p.id, p.name, 'Реролл игры «' + p.game + '»' + (free ? ' (Аард)' : ''), '', '', 0);
+          p.roll = '';
+        }
+        startRoll(g);
+        return {id: Date.now() + '_spin', kind: 'spin', title: 'Колесо', text: g.name, game: g.name};
+      };
       const allEffects = effects_();
       const effectByName = n => allEffects.find(e => e.name === n) || {name: n, category: 'positive', tone: 'pos', marks: ['pos'], immediate: 0};
       const touched = [];
@@ -1774,32 +1959,32 @@ function act(token, action, id, v) {
         p.game = p.nav = ''; p.par = p.acc = p.start = 0; p.release = '';
       };
 
+      if (action === 'spin') {
+        // повторный запрос возвращает ту же игру
+        notice = p.game ? {id: Date.now() + '_spin', kind: 'spin', title: 'Колесо', text: p.game, game: p.game} : spin(false);
+      }
+      if (action === 'reroll') notice = spin(true);
+
       if (action === 'game') {
-        if (String(settings_()['ивент на паузе'] || '0') === '1') throw new Error('Ивент на паузе — новые игры не принимаются');
-        const oldGame = String(p.game || '');
-        p.game = text_(v.game, 120);
-        p.nav = text_(v.nav, 60);
-        p.par = num_(v.par, 0);
-        p.release = text_(v.release, 32);
+        const name = text_(v.game, 120);
+        if (!name) throw new Error('Введите название игры');
         const rawCover = String(v.cover || '').trim().replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27');
         const cover = url_(rawCover);
         if (rawCover && !cover) throw new Error('Ссылка на обложку должна начинаться с http:// или https://');
-        const gm = p.game && game_(p.game);
-        if (!p.par && gm) p.par = num_(gm[1], 0);
-        if (p.game && !gm && (p.par || cover)) games_().appendRow([p.game, p.par || '', cover]);
-        else if (gm && cover) saveCover_(p.game, cover);
-        if (oldGame !== p.game) {
-          const keep = [];
-          activeRows_().forEach(a => {
-            if (a.id !== String(p.id)) { keep.push(a); return; }
-            // гнусности и отложенные эффекты переезжают на новую игру, остальное сгорает
-            const stays = a.game === '' || effectByName(a.effect).category === 'gnus' || KEEP_FINISH.indexOf(a.effect) >= 0;
-            if (stays) { a.game = p.game; keep.push(a); }
-            else if (oldGame) logEffect_(p.id, p.name, a.effect, 'закончился', 0, oldGame, '');
-          });
-          writeActive_(keep);
-          if (p.game) logEvent_(p.id, p.name, 'Игра начата', p.game, '', 0);
+        const hltb = dec_(v.par, 0);
+        let row = game_(name);
+        if (!row) {
+          if (!hltb) throw new Error('Игры нет в пуле: укажите часы HLTB');
+          addGame_(name, hltb, cover);
+          row = [name, hltb, cover];
+        } else if (cover) saveCover_(name, cover);
+        const nav = text_(v.nav, 60);
+        if (String(p.game || '').toLowerCase() !== name.toLowerCase()) {
+          const g = gameMeta_(row, c);
+          if (!g.S) throw new Error('У игры нет ни S, ни HLTB');
+          startRoll(g);
         }
+        p.nav = nav; p.release = text_(v.release, 32);
       }
 
       if (action === 'timer') {
@@ -1814,33 +1999,35 @@ function act(token, action, id, v) {
       }
 
       if (action === 'finish') {
+        if (!p.game) throw new Error('Нет игры');
         const s = secs_(p);
-        if (!s || !p.par) throw new Error('Нужны HLTB и время на таймере');
-        const base = Math.round(Math.min(200, Math.max(50, 100 * num_(p.par) * 3600 / s)));
+        if (!(s > 0)) throw new Error('Запустите таймер: время берётся из него');
+        const link = url_(v.link);
+        if (v.link && !link) throw new Error('Ссылка должна начинаться с http:// или https://');
+        const meta = metaOf_(p, rolls_(), pool_(c), c);
+        if (!meta) throw new Error('Для этой игры нет S и HLTB');
+        const base = crowns_(meta, s / 3600, c);
         const rows = mine_(activeRows_(), p);
         const names = rows.map(a => a.effect);
         const on = n => names.indexOf(n) >= 0;
         const mods = [];
-        const parts = [];   // числовые модификаторы для карточки забега
-        const part = (n, name) => { if (n) parts.push(n + '~' + name); };
         let boosters = BOOSTERS.filter(on);
         if (on('Северный ветер') && boosters.length) {
           const off = rand_(boosters);
           boosters = boosters.filter(n => n !== off);
           mods.push('Северный ветер: не действует ' + off);
         }
-        let bonus = 0;
-        if (boosters.indexOf('Масло против чудовищ') >= 0) { bonus = Math.round(base * 1.15) - base; mods.push('Масло: +15%'); part(bonus, 'Масло против чудовищ'); }
-        if (on('Половинчатый') && bonus) { part(Math.round(bonus / 2) - bonus, 'Половинчатый'); bonus = Math.round(bonus / 2); mods.push('Половинчатый: половина бонусов'); }
-        let k = base + bonus;
-        if (on('Ржавая подкова')) { part(Math.round(k * 0.9) - k, 'Ржавая подкова'); k = Math.round(k * 0.9); mods.push('Ржавая подкова: −10%'); }
+        const res = applyMods_(base, {oil: boosters.indexOf('Масло против чудовищ') >= 0, half: on('Половинчатый'), rusty: on('Ржавая подкова'),
+          tax: names.filter(n => n === 'Ведьмачий налог').length});
+        const k = res.k, parts = res.parts;
+        const part = (n, name) => { if (n) parts.push(n + '~' + name); };
+        parts.forEach(x => mods.push(x.split('~')[1] + ': ' + x.split('~')[0]));
         rows.filter(a => a.effect === 'Ведьмачий налог').forEach(a => {
-          part(Math.max(0, k - 12) - k, 'Ведьмачий налог');
-          k = Math.max(0, k - 12);
-          mods.push('Ведьмачий налог: −12');
           const from = list.find(x => String(x.id) === a.from);
           if (from && from !== p) { from.kr = num_(from.kr, 0) + 6; touch(from); }
         });
+        // T из формы идёт в забег, рекорды и общее время
+        p.acc = s; p.start = 0;
         const nav = list.find(x => x.name === p.nav && x.id !== p.id);
         if (nav) { nav.kr = num_(nav.kr, 0) + Math.round(k * 0.3); touch(nav); }
         p.kr = num('kr') + k; p.done = num('done') + 1; p.streak = num('streak') + 1;
@@ -1852,18 +2039,31 @@ function act(token, action, id, v) {
         const duel = speedDuel_(p, list, Math.round(s), touch);
         if (duel) { p.kr = num('kr') + duel.kr; part(duel.kr, duel.label); mods.push(duel.label + ': ' + (duel.kr > 0 ? '+' : '−') + Math.abs(duel.kr)); }
         const total = k + (duel ? duel.kr : 0);
+        if (p.roll) setRoll_(p.roll, {status: 'review', link: link, T: s / 3600, kr: total});
+        p.roll = ''; p.rr = 1;
         end('Пройдено', total, {rate: rate_(v.rate), note: text_(v.note, 300), charged: charged, gnusBonus: gnusBonus, delta: total - base, base: base, mods: parts.join(';')});
-        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + total + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: total};
+        notice = {id: Date.now() + '_fin', kind: 'finish', title: 'Игра пройдена', text: '+' + total + ' крон' + (mods.length ? ' (' + mods.join(', ') + ')' : ''), kr: total, base: base, mods: parts, secs: s};
       }
 
       if (action === 'drop') {
         if (!p.game) throw new Error('Нет игры');
+        const s = secs_(p);
+        if (s < c.DROP_MIN_TIME * 3600 - 1) throw new Error('Дроп доступен после ' + c.DROP_MIN_TIME + ' ч в игре');
+        const link = url_(v.link);
+        if (v.link && !link) throw new Error('Ссылка должна начинаться с http:// или https://');
+        const meta = metaOf_(p, rolls_(), pool_(c), c);
+        const fine = meta ? penalty_(meta, c) : 0;
+        p.acc = s; p.start = 0;
         const names = mine_(activeRows_(), p).map(a => a.effect);
         const purga = names.indexOf('Пурга') >= 0, cherry = names.indexOf('Черешня') >= 0;
         if (!(purga && !cherry)) { p.drop = num('drop') + 1; p.streak = 0; }
         p.ko = num('ko') + 1;
-        if (cherry && !purga) p.kr = num('kr') - 50;
-        end('Дроп', 0, {charged: 0, gnusBonus: 0, delta: cherry && !purga ? -50 : 0, mods: cherry && !purga ? '-50~Черешня' : ''});
+        const extra = cherry && !purga ? 50 : 0;
+        p.kr = num('kr') - fine - extra;
+        if (p.roll) setRoll_(p.roll, {status: 'dropped', link: link, T: s / 3600, kr: -fine - extra});
+        p.roll = ''; p.rr = 0;
+        end('Дроп', -fine - extra, {charged: 0, gnusBonus: 0, base: -fine, delta: -extra, mods: extra ? '-50~Черешня' : ''});
+        notice = {id: Date.now() + '_drop', kind: 'drop', title: 'Дроп', text: 'Штраф −' + (fine + extra) + ' крон', kr: -fine - extra};
         if (cherry && !purga) p.log += ', Черешня: −50 крон';
         if (purga && !cherry) p.log += ', Пурга: слот не потрачен';
       }
@@ -2044,6 +2244,9 @@ function act(token, action, id, v) {
     server.fn.getState('admin');              /* создаёт листы */
     var games = sheets['Игры'];
     function add(name, row) { if (sheets[name]) sheets[name].appendRow(row); }
+    [['Portal', 3, .75, 'Easy', .5, 'puzzle'], ['The Witcher 3', 52, 20, 'Normal', .35, 'Action, Adventure'], ['Hollow Knight', 27, 8, 'Tough', .4, 'platform, side'],
+     ['Celeste', 8, 3, 'Tough', .42, 'platform'], ['Hades II', 30, 10, 'Normal', .3, 'action'], ['Disco Elysium', 23, 9, 'Normal', .45, 'rpg'], ['Inside', 4, 1.4, 'Easy', .6, 'puzzle, side']]
+      .forEach(function (g) { add('Игры', [g[0], g[1], '', g[2], g[3], g[4], g[5], '']); });
     SEED.players.forEach(function (p) {
       add('Игроки', server.HEAD.map(function (h) {
         var v = p[h];
@@ -2219,13 +2422,14 @@ function statLine(p) {
   if (p.game) return 'играет: ' + p.game;
   return p.log || (p.online ? 'в сети' : 'оффлайн');
 }
-function reward(p) {
-  var s = secsOf(p);
-  if (!s || !num(p.par)) return 0;
-  return Math.round(Math.min(200, Math.max(50, 100 * num(p.par) * 3600 / s)));
+function crownsAt(m, hours) {
+  var c = S.params;
+  var M = hours > 0 ? Math.min(c.M_MAX, Math.max(c.M_MIN, 1 + c.K_SPEED * Math.log(m.S / hours) / Math.LN2)) : c.M_MAX;
+  return Math.floor(c.R * m.cost * m.G * M + 0.5 + 1e-9);
 }
-function rewardFull(p) {
-  var base = reward(p), a = p.active || [];
+function reward(p, secs) { return p.meta ? crownsAt(p.meta, (secs === undefined ? secsOf(p) : secs) / 3600) : 0; }
+function rewardFull(p, secs) {
+  var base = reward(p, secs), a = p.active || [];
   function on(n) { return a.indexOf(n) >= 0; }
   if (!base) return {base: 0, mods: 0, total: 0};
   var oil = on('Масло против чудовищ') && !(on('Северный ветер') && !on('Выгодная позиция'));
@@ -2357,7 +2561,7 @@ function api(action, id, v) {
     google.script.run.withSuccessHandler(res).withFailureHandler(rej).act(TOKEN, action, id, v);
   });
 }
-var BUSY_TEXT = {roll: 'Бросаем кости…', game: 'Сохраняем игру…', timer: 'Переключаем таймер…', finish: 'Засчитываем игру…', drop: 'Дропаем игру…', use: 'Активируем эффект…', grant: 'Выдаём эффект…', copy: 'Копируем эффект…', settings: 'Сохраняем настройки…'};
+var BUSY_TEXT = {spin: 'Крутим колесо…', reroll: 'Меняем игру…', roll: 'Бросаем кости…', game: 'Сохраняем игру…', timer: 'Переключаем таймер…', finish: 'Засчитываем игру…', drop: 'Дропаем игру…', use: 'Активируем эффект…', grant: 'Выдаём эффект…', copy: 'Копируем эффект…', settings: 'Сохраняем настройки…'};
 var lastClick = null;
 function setBusy(on, action) {
   busy = on;
@@ -2455,7 +2659,7 @@ function renderNav() {
   });
   h += '</div><div class="side r">';
   h += '<button class="dia tip" data-do="sound" aria-label="Звук"><i>' + (audioOn ? '♪' : '×') + '</i><span class="tipB"><span class="tt">' + (audioOn ? 'Звук включён' : 'Звук выключен') + '</span></span></button>';
-  if (S.admin) h += '<button class="dia tip" data-do="settings" aria-label="Настройки"><i>⚙</i><span class="tipB"><span class="tt">Настройки звука</span></span></button>';
+  h += '<button class="dia tip" data-do="settings" aria-label="Настройки"><i>⚙</i><span class="tipB"><span class="tt">Настройки звука</span></span></button>';
   h += '</div>';
   document.getElementById('nav').innerHTML = h;
 }
@@ -2535,6 +2739,15 @@ function diceHtml(p) {
 
 function renderRight() {
   var el = document.getElementById('right');
+  if (view.right === 'sound' || (view.right === 'admin' && S.admin)) {
+    var wrap = view.right === 'sound' ? '#sndWrap' : '#admWrap';
+    if (el.querySelector(wrap) && !view.redraw) return;
+    view.redraw = false;
+    el.innerHTML = '<div class="paperPad">' + (view.right === 'sound' ? soundHtml() : adminHtml()) + '</div>';
+    if (view.pnlIn) el.querySelector(wrap).classList.add('in');
+    view.pnlIn = false;
+    return;
+  }
   if (view.tab === 'rules') {
     var docs = ruleDocs(), ri = Number(view.rule);
     if (!(ri >= 0 && ri < docs.length)) ri = 0;
@@ -2545,7 +2758,7 @@ function renderRight() {
   var p = player(view.sel);
   if (view.tab === 'effects') { el.innerHTML = '<div class="paperPad">' + fxHtml(p || {}) + '</div>'; return; }
   if (!p) { el.innerHTML = '<div class="paperPad"><div class="view"><div class="mid"><div class="overLine">Выберите игрока в списке слева</div></div></div></div>'; return; }
-  if (view.right === 'game' || view.right === 'roll') {
+  if (PANEL_ID[view.right]) {
     if (canAct(p)) { renderPanel(el, p); return; }
     view.right = 'card';
   }
@@ -2679,7 +2892,7 @@ function gameHtml(p, own, dop) {
     '<div class="pcMain">' +
     '<div class="pcCover"' + (p.cover ? ' style="background-image:url(' + esc(p.cover) + ')">' : '>' + esc(String(p.game).charAt(0).toUpperCase())) + '</div>' +
     '<div class="pcInfo"><div class="pcTitle">' + esc(p.game) + '</div>' +
-    '<div class="pcHltb">HLTB - ' + hours(p.par) + (p.release ? ', релиз ' + esc(p.release) : '') + '</div>' +
+    '<div class="pcHltb">HLTB - ' + hours(p.par) + ' · бюджет: осталось ' + h1(p.left) + '</div>' + metaLine(p) +
     '<div class="gtime pcTimer' + (p.start ? '' : ' paused') + '">' + hms(secsOf(p)) + '<em>' + (p.start ? 'таймер' : 'пауза') + '</em></div>' +
     winnerHtml(p.game) +
     (p.nav ? '<div class="pcNav">' + HELM + '<span>Штурман:<br>' + esc(p.nav) + '</span></div>' : '') +
@@ -2690,7 +2903,7 @@ function gameHtml(p, own, dop) {
       '<button class="btn dark" data-do="timer"><span>' + (p.start ? 'Пауза' : 'Старт') + '</span></button>' +
       '<button class="btn dark" data-do="finish"><span>Пройдено</span></button>' +
       '<button class="btn dark" data-do="drop"><span>Дроп</span></button>' +
-      '<button class="btn" data-do="game"><span>Сменить игру</span></button>' + dop + '</div>' : '') +
+      (S.admin ? '<button class="btn" data-do="game"><span>Сменить игру</span></button>' : '') + dop + '</div>' : '') +
     '<div class="pcProfile"><div class="wolfRow"><span class="dia3"><b></b><b></b><b></b></span>' +
     '<button class="wolfBtn" data-do="profile"><i></i><span>Игрок</span></button>' +
     '<span class="dia3"><b></b><b></b><b></b></span></div></div>';
@@ -2732,7 +2945,8 @@ function cardHtml(p) {
       '<button class="wolfBtn" data-do="profile"><i></i><span>' + (view.sel === me() ? 'Игрок' : 'Профиль') + '</span></button>' +
       '<span class="dia3"><b></b><b></b><b></b></span></div>' +
       '<div class="gbar" style="margin-top:calc(26*var(--k))">' +
-      '<button class="btn dark" data-do="game"' + (own ? '' : ' disabled') + '><span>Выбрать игру</span></button>' +
+      '<button class="btn dark" data-do="wheel"' + (own ? '' : ' disabled') + '><span>Крутить колесо</span></button>' +
+      (S.admin ? '<button class="btn" data-do="game"><span>Назначить игру</span></button>' : '') +
       '<button class="btn" data-do="roll"' + (own ? '' : ' disabled') + '><span>Кинуть кубики</span></button>' +
       dop +
       '</div>';
@@ -3337,27 +3551,15 @@ function panelHead(title, p) {
   return '<div class="pnlHead"><h1>' + title + '</h1><span>' + esc(p.name) + '</span><button class="cross" data-do="pnlClose" aria-label="Закрыть"></button></div><div class="pnlRule"></div>';
 }
 function gameFormHtml(p) {
-  var opts = S.players.filter(function (x) { return x.id !== p.id; })
+  var games = (S.games || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+  var opts = games.map(function (g) { return '<option value="' + esc(g.name) + '"' + (g.name === p.game ? ' selected' : '') + '>' + esc(g.name) + ' · ' + g.reward + ' крон</option>'; }).join('');
+  var navs = S.players.filter(function (x) { return x.id !== p.id; })
     .map(function (x) { return '<option value="' + esc(x.name) + '"' + (x.name === p.nav ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
-  var cover = p.cover || '';
-  return '<div class="pnl" id="gameWrap" data-pid="' + esc(p.id) + '">' +
-    panelHead(p.game ? 'Сменить игру' : 'Выбрать игру', p) +
-    '<div class="gForm">' +
-    '<div class="gPrev' + (cover ? ' has" style="background-image:url(' + esc(cover) + ')' : '') + '" id="gPrev">Здесь будет обложка</div>' +
-    '<div class="gFields">' +
-    '<div class="wide"><label for="gName">Игра</label><div class="gRow"><input id="gName" value="' + esc(p.game) + '" placeholder="Название игры" autocomplete="off">' +
-    '<button class="btn" data-do="hltb"><span>Найти на HLTB</span></button></div>' +
-    '<div class="gHint">Введите название и нажмите Enter: откроется поиск HowLongToBeat.</div></div>' +
-    '<div class="wide"><label for="gCover">Ссылка на обложку</label><input id="gCover" value="' + esc(cover) + '" placeholder="https://…" autocomplete="off"></div>' +
-    '<div><label for="gPar">HLTB, часов</label><input id="gPar" value="' + (num(p.par) || '') + '" placeholder="12.5" inputmode="decimal"></div>' +
-    '<div><label for="gRel">Релиз</label><input id="gRel" value="' + esc(p.release || '') + '" placeholder="2024"></div>' +
-    '<div class="wide"><label for="gNav">Штурман</label><select id="gNav"><option value="">— нет —</option>' + opts + '</select></div>' +
-    '</div></div>' +
-    '<div class="gHint">Пул: ' + num(S.config.poolCount) + ' игр' +
-    (S.config.pointauc ? ' · <a href="' + esc(S.config.pointauc) + '" target="_blank" rel="noopener">колесо pointauc</a>' : '') + '</div>' +
+  return '<div class="pnl" id="gameWrap" data-pid="' + esc(p.id) + '">' + panelHead(p.game ? 'Сменить игру' : 'Назначить игру', p) +
+    '<div><label for="gName">Игра из пула</label><select id="gName">' + (opts || '<option value="">пул пуст</option>') + '</select></div>' +
+    '<div><label for="gNav">Штурман</label><select id="gNav"><option value="">— нет —</option>' + navs + '</select></div>' +
     '<div class="msgErr" id="gErr"></div>' +
-    '<div class="pnlFoot"><button class="btn" data-do="pnlClose"><span>Отмена</span></button><button class="btn" data-do="gsave"><span>Сохранить</span></button></div>' +
-    '</div>';
+    '<div class="pnlFoot"><button class="btn" data-do="pnlClose"><span>Отмена</span></button><button class="btn" data-do="gsave"><span>Сохранить</span></button></div></div>';
 }
 function openHltb() {
   var box = document.getElementById('gName');
@@ -3400,12 +3602,13 @@ function rollHtml(p) {
     '<button class="btn" data-do="rRoll"' + (can ? '' : ' disabled') + '><span>' + (r.phase === 'done' ? 'Бросить ещё' : 'Бросить') + '</span></button></div></div>';
 }
 function renderPanel(el, p) {
-  var roll = view.right === 'roll';
-  var old = el.querySelector(roll ? '#rollWrap' : '#gameWrap');
+  var mode = view.right, roll = mode === 'roll', live = roll || mode === 'wheel';
+  var old = el.querySelector('#' + PANEL_ID[mode]);
   var same = old && old.getAttribute('data-pid') === String(p.id);
-  /* форму игры не перерисовываем, чтобы обновление из таблицы не стирало набранное */
-  if (same && !roll) return;
-  var html = roll ? rollHtml(p) : gameFormHtml(p);
+  /* формы не перерисовываем, чтобы обновление из таблицы не стирало набранное */
+  if (same && !live && !view.redraw) return;
+  view.redraw = false;
+  var html = roll ? rollHtml(p) : mode === 'wheel' ? wheelHtml(p) : mode === 'game' ? gameFormHtml(p) : finishHtml(p, mode === 'drop');
   if (same && old._sig === html) return;
   el.innerHTML = '<div class="paperPad">' + html + '</div>';
   var node = el.querySelector('.pnl');
@@ -3416,50 +3619,86 @@ function renderPanel(el, p) {
   if (view.roll) view.roll.fresh = false;
 }
 
-function openFinish(p) {
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
-    '<h2>Пройдено</h2>' +
-    '<div style="font:400 calc(15*var(--k))/1.5 var(--f-t);margin-bottom:calc(12*var(--k))">Время <b style="font-family:var(--f-d)">' + hms(secsOf(p)) +
-    '</b> · HLTB ' + hours(p.par) + ' · награда <b style="font-family:var(--f-d);color:#2c6b3a">+' + rewardFull(p).total + '</b></div>' +
-    '<div class="cols">' +
-    '<div><label>Оценка 1–10</label><input id="fRate" value="' + esc(p.rate || '') + '" placeholder="8" inputmode="decimal"></div>' +
-    '<div><label>Релиз</label><input id="fRel" value="' + esc(p.release || '') + '" placeholder="2024"></div>' +
-    '</div>' +
-    '<div><label>Комментарий</label><textarea id="fNote" maxlength="300" placeholder="Пара слов об игре"></textarea></div>' +
-    '<div class="msgErr" id="mErr"></div>' +
-    '<div class="foot"><button class="mini" data-do="mclose">Отмена</button>' +
-    '<button class="btn dark" data-do="fsave" data-id="' + esc(p.id) + '"><span>Зачесть</span></button></div>');
+/* ── панели: колесо, «Пройдено», дроп ── */
+var PANEL_ID = {roll: 'rollWrap', game: 'gameWrap', wheel: 'wheelWrap', finish: 'finishWrap', drop: 'dropWrap'};
+function h1(x) { return (Math.round(x * 100) / 100) + ' ч'; }
+function parseT(v) {
+  var s = String(v || '').trim();
+  if (s.indexOf(':') < 0) return Math.round(num(s.replace(',', '.')) * 3600);
+  return s.split(':').reduce(function (a, x) { return a * 60 + num(x); }, 0);
+}
+function gameByName(n) { return (S.games || []).filter(function (g) { return g.name === n; })[0]; }
+function coverDiv(cls, url, name) {
+  return '<div class="' + cls + '"' + (url ? ' style="background-image:url(' + esc(url) + ')">' : '>' + esc(String(name || '?').charAt(0))) + '</div>';
+}
+function wheelHtml(p) {
+  var w = view.wheel, body, foot;
+  var close = '<button class="btn" data-do="pnlClose"><span>' + (p.game ? 'В игру' : 'Назад') + '</span></button>';
+  if (w.phase === 'spin') {
+    var strip = (w.strip || []).map(function (g) { return '<div class="reelItem">' + coverDiv('reelArt', g.cover, g.name) + '<b>' + esc(g.name) + '</b></div>'; }).join('');
+    body = '<div class="reel"><div class="reelStrip' + (w.stop ? ' go' : '') + '" style="--n:' + ((w.strip || []).length - 3) + '">' + strip + '</div><i></i></div>';
+    foot = '';
+  } else if (p.game && p.meta) {
+    body = '<div class="wRes">' + coverDiv('pcCover', p.cover, p.game) + '<div><h2>' + esc(p.game) + '</h2><div class="wStats">' +
+      '<div><span>Эталон</span><b>' + h1(p.meta.S) + '</b></div><div><span>Стоимость</span><b>' + h1(p.meta.cost) + '</b></div>' +
+      '<div><span>За эталон</span><b>' + crownsAt(p.meta, p.meta.S) + ' крон</b></div></div></div></div>';
+    foot = close + (w.fresh && (p.rerolls || (p.fx || []).concat(p.active || []).indexOf('Аард') >= 0) ? '<button class="btn" data-do="reroll"><span>Реролл</span></button>' : '');
+  } else {
+    body = '<div class="wIdle"><b>' + num(p.poolLeft) + '</b><span>игр в вашем пуле</span><p>Бюджет: ' + h1(p.left) + ' из ' + S.params.BUDGET +
+      ' ч. Стоимость игры списывается сразу, шанс у всех игр равный.</p>' + (p.poolLeft ? '' : '<p><strong>Участие завершено: часов на новую игру нет.</strong></p>') + '</div>';
+    foot = close + '<button class="btn" data-do="spin"' + (p.poolLeft ? '' : ' disabled') + '><span>Крутить колесо</span></button>';
+  }
+  return '<div class="pnl" id="wheelWrap" data-pid="' + esc(p.id) + '">' + panelHead('Колесо', p) + body + '<div class="msgErr">' + esc(w.err) + '</div><div class="pnlFoot">' + foot + '</div></div>';
+}
+function metaLine(p) {
+  var m = p.meta;
+  return m ? '<div class="pcHltb">Эталон ' + h1(m.S) + ' · стоимость ' + h1(m.cost) + ' · за эталон <b>' + crownsAt(m, m.S) + '</b> крон</div>' : '';
+}
+function finishPreview(p, secs) {
+  if (!(secs > 0)) return '<b>—</b><span>сначала запустите таймер</span>';
+  var r = rewardFull(p, secs);
+  return '<b>+' + r.total + '</b><span>' + r.base + ' по формуле' + (r.mods ? ', ' + signNum(r.mods) + ' эффекты' : '') + '</span>';
+}
+function finishHtml(p, drop) {
+  var secs = secsOf(p), d = view.done;
+  if (d && !drop) {
+    return '<div class="pnl" id="finishWrap" data-pid="' + esc(p.id) + '">' + panelHead('Пройдено', p) +
+      '<div class="fPrev big"><b>' + signNum(d.kr) + '</b><span>' + esc(d.text) + '</span></div>' +
+      '<div class="pnlFoot"><button class="btn" data-do="pnlClose"><span>Готово</span></button><button class="btn" data-do="wheel"><span>К колесу</span></button></div></div>';
+  }
+  var fine = p.meta ? Math.ceil(S.params.R * p.meta.cost * p.meta.G * S.params.DROP_PENALTY - 1e-9) : 0;
+  var marks = '';
+  for (var i = 1; i <= 10; i++) marks += '<button class="rateB" data-do="rate" data-n="' + i + '">' + i + '</button>';
+  return '<div class="pnl" id="' + (drop ? 'dropWrap' : 'finishWrap') + '" data-pid="' + esc(p.id) + '">' + panelHead(drop ? 'Дроп' : 'Пройдено', p) +
+    '<div class="pnlGame">' + esc(p.game) + '</div>' +
+    (drop ? '<div class="fPrev bad"><b>−' + fine + '</b><span>штраф. Потраченный бюджет не возвращается. Нужно не меньше ' + S.params.DROP_MIN_TIME + ' ч в игре.</span></div>'
+          : '<div class="fPrev" id="fPrev">' + finishPreview(p, Math.round(secs)) + '</div>') +
+    '<div class="fCols"><div><label>Время по таймеру</label><div class="fTime" id="fTime">' + hms(secs) + '</div></div>' +
+    '<div><label for="fLink">Ссылка на запись (необязательно)</label><input id="fLink" placeholder="https://…" autocomplete="off"></div></div>' +
+    (drop ? '' : '<div><label>Оценка</label><div class="rateRow">' + marks + '</div></div>' +
+      '<div><label for="fNote">Комментарий</label><input id="fNote" maxlength="300" placeholder="Пара слов об игре"></div>') +
+    '<div class="msgErr" id="fErr"></div>' +
+    '<div class="pnlFoot"><button class="btn" data-do="pnlClose"><span>Отмена</span></button>' +
+    '<button class="btn" data-do="' + (drop ? 'dsave' : 'fsave') + '"><span>' + (drop ? 'Дропнуть' : 'Засчитать') + '</span></button></div></div>';
 }
 
-function openDuel(p, idx) {
-  var opts = S.players.filter(function (x) { return x.id !== p.id && (S.duels || []).indexOf(String(x.id)) < 0; })
-    .map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button><h2>Вызов на дуэль</h2>' +
-    '<div><label>Соперник</label><select id="duelWho">' + (opts || '<option value="">все уже вызваны</option>') + '</select></div>' +
-    '<div class="msgErr" id="mErr"></div>' +
-    '<div class="foot"><button class="mini" data-do="mclose">Отмена</button><button class="btn dark" data-do="duelGo" data-i="' + idx + '"><span>Вызвать</span></button></div>');
-}
-function openDoppler(p) {
-  if (!p.doppler) return;
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button><h2>Что скопировать у ' + esc(p.doppler.from) + '</h2>' +
-    '<div class="foot" style="flex-wrap:wrap;justify-content:center">' + p.doppler.options.map(function (n) {
-      return '<button class="btn" data-do="dopPick" data-name="' + esc(n) + '"><span>' + esc(n) + '</span></button>';
-    }).join('') + '</div>');
-}
-
-function openSound() {
+function soundHtml() {
   var rows = [['music', 'Музыка', 0.2], ['ambient', 'Эмбиент', 0.35], ['ui', 'Интерфейс', 0.5]].map(function (r) {
     var v = Math.round(vol(r[0], r[2]) * 100);
     return '<div class="sndRow"><label>' + r[1] + '</label>' +
       '<input type="range" min="0" max="100" step="1" value="' + v + '" data-do="snd" data-key="' + r[0] + '">' +
       '<b id="snd' + r[0] + '">' + v + '%</b></div>';
   }).join('');
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
-    '<h2>Настройки звука</h2>' + rows +
-    '<div class="foot"><button class="mini" data-do="mclose">Закрыть</button></div>');
+  return '<div class="pnl" id="sndWrap">' + sideHead('Настройки звука') + rows + '</div>';
 }
+function sideHead(title) {
+  return '<div class="pnlHead"><h1>' + title + '</h1><button class="cross" data-do="pnlClose" aria-label="Закрыть"></button></div><div class="pnlRule"></div>';
+}
+function openSide(mode) { view.right = mode; view.redraw = true; view.pnlIn = true; render(); }
+function openSound() { openSide('sound'); }
+function openAdmin() { openSide('admin'); }
 
-function openAdmin() {
+function adminHtml() {
   var c = S.adminSettings || {};
   var pl = S.players.map(function (x) {
     var link = x.code ? BOOT_BASE + '?key=' + encodeURIComponent(x.code) : '';
@@ -3474,8 +3713,7 @@ function openAdmin() {
       (link ? '<input class="plLink" readonly value="' + esc(link) + '" data-do="admCopy" data-id="' + esc(x.id) + '" title="Ссылка игрока" aria-label="Ссылка игрока">' : '') +
       '</div>';
   }).join('');
-  modal('<button class="cross close" data-do="mclose" aria-label="Закрыть"></button>' +
-    '<h2>Админ</h2><div class="scroll">' +
+  return '<div class="pnl" id="admWrap">' + sideHead('Админ') + '<div class="scroll">' +
     '<div class="mrow"><input id="aName" placeholder="Имя нового игрока" style="flex:1"><button class="mini" data-do="admAdd">Добавить</button></div>' +
     '<div class="mrow"><input id="aAdj" placeholder="Кроны ±" style="flex:1" inputmode="numeric">' +
     '<select id="aWho" style="width:calc(210*var(--k))">' + S.players.map(function (x) {
@@ -3498,12 +3736,13 @@ function openAdmin() {
     '</div>' +
     '<div class="foot" style="justify-content:flex-start"><button class="btn dark" data-do="admSave"><span>Сохранить</span></button></div>' +
     '</div></div>' +
-    '<div class="msgErr" id="mErr"></div>', true);
+    '<div class="msgErr" id="mErr"></div></div>';
 }
 
 /* ── действия ── */
 function doAction(node) {
   var a = node.getAttribute('data-do');
+  if ((a === 'tab' || a === 'pick') && (view.right === 'sound' || view.right === 'admin')) view.right = 'card';
   if (!a) return;
   var p = player(view.sel);
   var id = node.getAttribute('data-id');
@@ -3597,17 +3836,9 @@ function doAction(node) {
 
     case 'gsave': {
       var gErr = document.getElementById('gErr');
-      var gname = document.getElementById('gName').value.trim();
-      var cover = document.getElementById('gCover').value.trim();
-      if (!gname) { gErr.textContent = 'Введите название игры'; return; }
-      if (cover && !/^https?:\/\/\S+$/i.test(cover)) { gErr.textContent = 'Ссылка на обложку должна начинаться с http:// или https://'; return; }
-      gErr.textContent = '';
-      send('game', p.id, {
-        game: gname,
-        cover: cover,
-        par: document.getElementById('gPar').value.replace(',', '.'),
-        nav: document.getElementById('gNav').value,
-        release: document.getElementById('gRel').value
+      var gname = document.getElementById('gName').value;
+      if (!gname) { gErr.textContent = 'Выберите игру'; return; }
+      send('game', p.id, {game: gname, nav: document.getElementById('gNav').value
       }).then(function () {
         if (view.right === 'game') view.right = 'card';
         play('start'); render();
@@ -3619,23 +3850,54 @@ function doAction(node) {
     }
 
     case 'timer': if (!p) return; play(p.start ? 'timerOff' : 'timerOn'); send('timer', p.id, null).catch(function () {}); return;
-    case 'finish': if (p) { play('click'); openFinish(p); } return;
-
-    case 'fsave':
-      send('finish', id, {
-        rate: document.getElementById('fRate').value,
-        note: document.getElementById('fNote').value,
-        release: document.getElementById('fRel').value
-      }).then(function () { closeModal(); play('done'); }).catch(function (e) {
-        var box = document.getElementById('mErr');
-        if (box) box.textContent = (e && e.message) || 'Не получилось';
-      });
-      return;
-
+    case 'finish':
     case 'drop':
       if (!p) return;
-      if (!p.game) { play('err'); toast('Дроп', 'Сначала выберите игру'); return; }
-      play('dropped'); send('drop', p.id, null).catch(function () {}); return;
+      if (!p.game) { play('err'); toast('Дроп', 'Сначала получите игру'); return; }
+      view.right = a; view.done = null; view.rate = 0; view.pnlIn = true; view.redraw = true; play('click'); render(); return;
+
+    case 'wheel':
+      if (!p) return;
+      view.right = 'wheel'; view.wheel = {phase: 'idle', err: ''}; view.done = null; view.pnlIn = true; play('click'); render(); return;
+
+    case 'spin':
+    case 'reroll': {
+      if (!p || busy) return;
+      var w = view.wheel, list_ = (S.games || []).slice(), strip = [];
+      for (var i = 0; i < 24 && list_.length; i++) strip.push(list_[Math.floor(Math.random() * list_.length)]);
+      w.phase = 'spin'; w.stop = false; w.strip = strip; w.err = ''; render();
+      send(a, p.id, null, {quiet: true}).then(function (res) {
+        var got = (res.players || []).filter(function (x) { return x.id === p.id; })[0] || {};
+        /* сервер уже выбрал игру, лента только показывает результат */
+        strip.splice(Math.max(0, strip.length - 2), 1, gameByName(got.game) || {name: got.game, cover: got.cover});
+        w.stop = true; render(); play('tab');
+        setTimeout(function () { w.phase = 'idle'; w.fresh = true; play('itemOn'); if (view.right === 'wheel') render(); }, 2600);
+      }).catch(function (e) { w.phase = 'idle'; w.err = (e && e.message) || 'Не получилось'; render(); });
+      return;
+    }
+
+    case 'rate':
+      view.rate = Number(node.getAttribute('data-n'));
+      Array.prototype.forEach.call(node.parentNode.children, function (b) { b.classList.toggle('on', Number(b.getAttribute('data-n')) <= view.rate); });
+      play('row'); return;
+
+    case 'fsave':
+    case 'dsave': {
+      if (!p) return;
+      var err = document.getElementById('fErr'), note = document.getElementById('fNote');
+      var body = {link: document.getElementById('fLink').value.trim(), rate: view.rate || '', note: note ? note.value : ''};
+      if (body.link && !/^https?:\/\/\S+$/i.test(body.link)) { err.textContent = 'Ссылка должна начинаться с http://'; return; }
+      err.textContent = '';
+      var fin = a === 'fsave';
+      send(fin ? 'finish' : 'drop', p.id, body, {quiet: true}).then(function (res) {
+        play(fin ? 'itemOn' : 'back');
+        if (fin) { view.done = res.notice; view.pnlIn = true; view.redraw = true; }
+        else { view.right = 'card'; if (res.notice) toast(res.notice.title, res.notice.text); }
+        render();
+      }).catch(function (e) { var box = document.getElementById('fErr'); if (box) box.textContent = (e && e.message) || 'Не сохранилось'; });
+      return;
+    }
+
 
     case 'roll': {
       var who = p || me();
@@ -3789,6 +4051,13 @@ document.getElementById('stage').addEventListener('input', function (e) {
 document.getElementById('stage').addEventListener('change', function (e) {
   if (e.target.id === 'rTarget' && view.roll) { view.roll.target = e.target.value; view.roll.err = ''; }
 });
+setInterval(function () {
+  var t = document.getElementById('fTime'), p = player(view.sel);
+  if (!t || !p) return;
+  t.textContent = hms(secsOf(p));
+  var box = document.getElementById('fPrev');
+  if (box) box.innerHTML = finishPreview(p, secsOf(p));
+}, 1000);
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target.id === 'gName') { e.preventDefault(); openHltb(); return; }
   if (e.key !== 'Escape') return;

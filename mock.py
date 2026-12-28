@@ -163,6 +163,9 @@ MOCK = """<script>
     server.fn.getState('admin');              /* создаёт листы */
     var games = sheets['Игры'];
     function add(name, row) { if (sheets[name]) sheets[name].appendRow(row); }
+    [['Portal', 3, .75, 'Easy', .5, 'puzzle'], ['The Witcher 3', 52, 20, 'Normal', .35, 'Action, Adventure'], ['Hollow Knight', 27, 8, 'Tough', .4, 'platform, side'],
+     ['Celeste', 8, 3, 'Tough', .42, 'platform'], ['Hades II', 30, 10, 'Normal', .3, 'action'], ['Disco Elysium', 23, 9, 'Normal', .45, 'rpg'], ['Inside', 4, 1.4, 'Easy', .6, 'puzzle, side']]
+      .forEach(function (g) { add('Игры', [g[0], g[1], '', g[2], g[3], g[4], g[5], '']); });
     SEED.players.forEach(function (p) {
       add('Игроки', server.HEAD.map(function (h) {
         var v = p[h];

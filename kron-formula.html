@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор крон — NASRAL-спидран</title>
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #13161d; --panel2: #1a1e28; --border: #262b36;
+    --text: #e8ecf4; --muted: #7c8496; --accent: #6ea8fe; --accent-dim: #2a3a5a;
+    --good: #34d399; --warn: #fbbf24; --bad: #f87171;
+    --cap-glow: rgba(251,191,36,.18); --min-glow: rgba(248,113,113,.15);
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--text);
+    font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  h1 { font-size:18px; margin:0 0 2px; font-weight:600; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size:12px; margin-bottom:18px; }
+  .layout { display:grid; grid-template-columns:320px 1fr; gap:16px; align-items:start; }
+  @media (max-width:1000px){ .layout{ grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .panel h2 { font-size:10px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted); margin:0 0 10px; font-weight:500; }
+  .field { display:grid; grid-template-columns:1fr 118px; gap:8px; align-items:center; margin-bottom:8px; }
+  .field label { color:var(--muted); font-size:12px; }
+  .num-wrap { position:relative; display:flex; align-items:stretch;
+    background:var(--panel2); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .num-wrap:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-dim); }
+  .num-wrap input[type="number"] { width:100%; background:transparent; border:0; color:var(--text);
+    padding:5px 6px 5px 8px; font:inherit; font-size:12px; text-align:right;
+    -moz-appearance:textfield; appearance:textfield; }
+  .num-wrap input[type="number"]::-webkit-outer-spin-button,
+  .num-wrap input[type="number"]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+  .num-wrap input[type="number"]:focus { outline:none; }
+  .num-btns { display:flex; flex-direction:column; border-left:1px solid var(--border); width:20px; flex:0 0 20px; }
+  .num-btns button { flex:1; display:flex; align-items:center; justify-content:center;
+    background:transparent; border:0; color:var(--muted); font-size:8px; line-height:1;
+    cursor:pointer; padding:0; border-radius:0; }
+  .num-btns button + button { border-top:1px solid var(--border); }
+  .num-btns button:hover { color:var(--accent); background:rgba(110,168,254,.08); }
+  .num-btns button:active { background:rgba(110,168,254,.18); }
+  .row-actions { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  button { background:var(--panel2); border:1px solid var(--border); color:var(--text);
+    border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; font-size:11px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#07090d; border-color:var(--accent); font-weight:600; }
+  .tools { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:center; }
+  .tools input[type="text"] { width:200px; background:var(--panel2); border:1px solid var(--border);
+    color:var(--text); border-radius:6px; padding:6px 8px; font:inherit; font-size:12px; }
+  .tools input[type="text"]:focus { outline:none; border-color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { padding:7px 8px; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { color:var(--muted); font-weight:500; font-size:10px; text-transform:uppercase;
+    letter-spacing:.06em; position:sticky; top:0; background:var(--panel); z-index:1; }
+  tbody tr:hover { background:rgba(110,168,254,.05); }
+  .game-name { max-width:220px; overflow:hidden; text-overflow:ellipsis; font-size:12px; }
+  .num-p { color:var(--accent); font-weight:600; font-size:14px; letter-spacing:-.02em; }
+  .pill { display:inline-flex; align-items:center; justify-content:center; min-width:46px;
+    padding:3px 8px; border-radius:6px; font-weight:700; font-size:15px; letter-spacing:-.02em; line-height:1.2; }
+  .pill.cap { background:var(--cap-glow); color:var(--warn); border:1px solid rgba(251,191,36,.35); }
+  .pill.min { background:var(--min-glow); color:var(--bad); border:1px solid rgba(248,113,113,.3); }
+  .pill.ok  { background:rgba(52,211,153,.1); color:var(--good); border:1px solid rgba(52,211,153,.25); }
+  .time { color:var(--muted); font-size:10px; margin-top:1px; display:block; }
+  .legend { color:var(--muted); font-size:11px; margin-top:12px; line-height:1.7; }
+  .legend code { color:var(--text); background:var(--panel2); padding:1px 4px; border-radius:3px; font-size:10px; }
+  .hint { color:var(--muted); font-size:11px; margin-top:6px; }
+</style>
+</head>
+<body>
+
+<h1>Калькулятор крон — спидран-ивент</h1>
+<div class="sub">Меняйте коэффициенты — таблица пересчитывается мгновенно. Цифры подсвечены: <span style="color:var(--warn)">кап</span> / <span style="color:var(--good)">норма</span> / <span style="color:var(--bad)">минимум</span>.</div>
+
+<div class="layout">
+  <div class="panel">
+    <h2>Параметры формулы</h2>
+    <div class="field"><label>CAP (макс)</label><div class="num-wrap"><input id="CAP" type="number" value="200" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>MIN</label><div class="num-wrap"><input id="MIN" type="number" value="10" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>Плато после, ч</label><div class="num-wrap"><input id="PLATEAU_AFTER" type="number" value="10" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>Коэф. плато</label><div class="num-wrap"><input id="PLATEAU_COEF" type="number" value="3" step="0.5"><div class="num-btns"><button data-step="0.5" data-dir="up">▲</button><button data-step="0.5" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>Сглаживание (SMOOTH)</label><div class="num-wrap"><input id="SMOOTH" type="number" value="15" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>Полуспад (SMOOTH_HALF)</label><div class="num-wrap"><input id="SMOOTH_HALF" type="number" value="10" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>M база (T=S)</label><div class="num-wrap"><input id="M_BASE" type="number" value="100" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>M наклон</label><div class="num-wrap"><input id="M_SLOPE" type="number" value="35" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>M cap ratio</label><div class="num-wrap"><input id="FAST_CAP_RATIO" type="number" value="20" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>M мин</label><div class="num-wrap"><input id="M_MIN" type="number" value="0" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>M макс</label><div class="num-wrap"><input id="M_MAX" type="number" value="250" step="1"><div class="num-btns"><button data-step="1" data-dir="up">▲</button><button data-step="1" data-dir="down">▼</button></div></div></div>
+
+    <h2 style="margin-top:16px">Варианты времени (× S)</h2>
+    <div class="field"><label>ultra_early</label><div class="num-wrap"><input id="V0" type="number" value="0.5" step="0.05"><div class="num-btns"><button data-step="0.05" data-dir="up">▲</button><button data-step="0.05" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>early</label><div class="num-wrap"><input id="V1" type="number" value="0.8" step="0.05"><div class="num-btns"><button data-step="0.05" data-dir="up">▲</button><button data-step="0.05" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>exact</label><div class="num-wrap"><input id="V2" type="number" value="1" step="0.05"><div class="num-btns"><button data-step="0.05" data-dir="up">▲</button><button data-step="0.05" data-dir="down">▼</button></div></div></div>
+    <div class="field"><label>late</label><div class="num-wrap"><input id="V3" type="number" value="1.5" step="0.05"><div class="num-btns"><button data-step="0.05" data-dir="up">▲</button><button data-step="0.05" data-dir="down">▼</button></div></div></div>
+
+    <div class="row-actions">
+      <button class="primary" id="reset">Сброс</button>
+      <button id="exportCSV">CSV</button>
+      <button id="exportJSON">JSON</button>
+      <button id="exportFormula">Формула</button>
+    </div>
+    <div class="hint">SMOOTH добавляет к P: SMOOTH·(1 − H/(H+SMOOTH_HALF)). Короткие игры получают почти весь SMOOTH, длинные — почти ничего. Дроп = −ceil(P/2).</div>
+  </div>
+
+  <div class="panel">
+    <div class="tools">
+      <input id="search" type="text" placeholder="Фильтр по названию…">
+    </div>
+    <div style="overflow:auto; max-height:72vh;">
+      <table id="tbl">
+        <thead>
+          <tr><th>Игра</th><th>HLTB</th><th>S</th><th>P</th><th>ultra_early</th><th>early</th><th>exact</th><th>late</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <code>P</code> — стартовая цена. Для <code>H &lt; 10</code> без <code>−5.70·√H</code>, пол <code>10 + 2·H</code>.<br>
+      <code>smooth = SMOOTH·(1 − H/(H+SMOOTH_HALF))</code>, <code>P += smooth</code>.<br>
+      <code>M = M_BASE + M_SLOPE·log2(S/T)</code>, для <code>H &lt; 5</code> <code>M_BASE = 120</code>.<br>
+      <code>K = P·M/100</code>, затем <code>clamp(MIN, CAP)</code>.
+    </div>
+  </div>
+</div>
+
+<script>
+const DIFF = { 'Easy': -6.3, 'Normal': -3.8, 'Tough': -0.6, 'Brutal': 3.2, 'нет': -3.7 };
+
+const GAMES = [
+  ["Minecraft",                      20.0,  6.25, "Easy",   0.50, 80, [],                    [],                  2011],
+  ["Balatro",                         7.77, 3.22, "Normal", 0.45, 90, [],                    [],                  2024],
+  ["Slay the Spire",                 12.47, 2.50, "Tough",  0.40, 89, ["strategy","turn-based"], ["Strategy"],      2019],
+  ["The Elder Scrolls IV: Oblivion", 27.62,12.70, "Normal", 0.35, 82, [],                    ["Action","Adventure"], 2006],
+  ["The Elder Scrolls III: Morrowind",28.4, 9.00, "Normal", 0.30, 80, [],                    ["Action","Adventure"], 2002],
+  ["Zombotron",                       6.47, 2.50, "Easy",   0.25, 70, ["platform","side"],   ["Action"],          2019],
+  ["Divinity II: Developer's Cut",   29.53,13.50, "Tough",  0.28, 78, [],                    ["Action","Adventure"], 2009],
+  ["Getting Over It",                 6.27, 1.50, "Tough",  0.30, 76, ["platform"],          ["Action"],          2017],
+  ["Toy Story 2",                     1.53, 0.75, "Easy",   0.40, 78, ["platform"],          ["Platformer"],      1999],
+  ["Quake III Arena",                 5.07, 1.50, "Normal", 0.35, 82, [],                    ["Action"],          1999],
+  ["Silent Hill: Townfall",          13.45, 5.00, "Normal", 0.20, 75, [],                    ["Adventure"],       2025],
+  ["Celeste",                         7.0,  2.00, "Tough",  0.45, 91, ["platform","side"],   ["Platformer"],      2018],
+  ["Hollow Knight",                  27.0,  8.00, "Tough",  0.40, 90, ["platform","side"],   ["Metroidvania"],    2017],
+  ["Portal",                          3.0,  0.75, "Easy",   0.50, 90, ["puzzle"],            ["Puzzle"],          2007],
+  ["Portal 2",                        8.0,  2.50, "Easy",   0.50, 90, ["puzzle"],            ["Puzzle"],          2011],
+  ["The Witcher 3",                  35.0, 20.00, "Normal", 0.35, 92, [],                    ["Action","Adventure"], 2015],
+  ["Dark Souls",                     35.0, 18.00, "Brutal", 0.30, 89, [],                    ["Action","Adventure"], 2011],
+  ["DOOM (2016)",                    11.5,  4.50, "Normal", 0.45, 87, [],                    ["Action"],          2016],
+  ["Stardew Valley",                 52.0, 20.00, "Easy",   0.30, 89, ["strategy"],          ["Simulation"],      2016],
+  ["Undertale",                       6.5,  2.00, "Normal", 0.50, 92, [],                    ["Adventure"],       2015],
+];
+
+const $ = id => document.getElementById(id);
+const num = (v, d=0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+
+function params() {
+  return {
+    CAP: num($('CAP').value, 200),
+    MIN: num($('MIN').value, 10),
+    PLATEAU_AFTER: num($('PLATEAU_AFTER').value, 10),
+    PLATEAU_COEF: num($('PLATEAU_COEF').value, 3),
+    SMOOTH: num($('SMOOTH').value, 15),
+    SMOOTH_HALF: num($('SMOOTH_HALF').value, 10),
+    M_BASE: num($('M_BASE').value, 100),
+    M_SLOPE: num($('M_SLOPE').value, 35),
+    FAST_CAP_RATIO: num($('FAST_CAP_RATIO').value, 20),
+    M_MIN: num($('M_MIN').value, 0),
+    M_MAX: num($('M_MAX').value, 250),
+    V: [num($('V0').value, 0.5), num($('V1').value, 0.8), num($('V2').value, 1), num($('V3').value, 1.5)],
+  };
+}
+
+function f(h, p) {
+  h = Number(h);
+  if (h <= p.PLATEAU_AFTER) return h;
+  return p.PLATEAU_AFTER + p.PLATEAU_COEF * Math.log2(h / p.PLATEAU_AFTER);
+}
+
+function smoothAdd(h, p) {
+  h = Number(h);
+  if (p.SMOOTH <= 0 || p.SMOOTH_HALF <= 0) return 0;
+  return p.SMOOTH * (1 - h / (h + p.SMOOTH_HALF));
+}
+
+function basePrice(h, diff, passed, score, tags, genres, year, p) {
+  h = Number(h);
+  if (h <= 0) return 5;
+  const sq = Math.sqrt(h);
+  let P = 10.6 + 6.17 * f(h, p);
+  if (h >= 10) P -= 5.70 * sq;
+  P += (DIFF[diff] !== undefined ? DIFF[diff] : DIFF['нет']);
+  passed = Math.min(0.5, Math.max(0.15, Number(passed)));
+  P -= 1.55 * sq * (passed - 0.31);
+  score = Number(score);
+  if (score > 75) P -= 0.26 * sq * ((score - 75) / 10);
+  const t = new Set((tags || []).map(x => String(x).toLowerCase()));
+  if (['platform','puzzle','side','point-and-click'].some(x => t.has(x))) P += 0.98 * sq;
+  if (['strategy','tactical','turn-based'].some(x => t.has(x))) P += 1.36 * sq;
+  const g = new Set((genres || []).map(x => String(x).toLowerCase()));
+  if (g.size === 2 && g.has('action') && g.has('adventure')) P -= 0.53 * sq;
+  year = Number(year);
+  if (year > 2010) P -= 0.34 * sq * ((year - 2010) / 10);
+  if (t.has('platform')) P += 1.34;
+  if (t.has('side')) P -= 1.59;
+  P = Math.max(5, P);
+  P = Math.max(P, 10 + 2 * h);
+  P += smoothAdd(h, p);
+  return P;
+}
+
+function speedM(s, t, h, p) {
+  s = Number(s); t = Number(t); h = Number(h);
+  if (t <= 0) return p.CAP;
+  const base = h < 5 ? 120 : p.M_BASE;
+  const ratio = s / t;
+  let m = base + p.M_SLOPE * Math.log2(ratio);
+  if (ratio > p.FAST_CAP_RATIO) {
+    m = base + p.M_SLOPE * Math.log2(p.FAST_CAP_RATIO) + (ratio - p.FAST_CAP_RATIO) * 1.5;
+  }
+  return Math.max(p.M_MIN, Math.min(p.M_MAX, m));
+}
+
+function crowns(h, s, t, diff, passed, score, tags, genres, year, p) {
+  const P = basePrice(h, diff, passed, score, tags, genres, year, p);
+  const M = speedM(s, t, h, p);
+  let K = P * (M / 100);
+  if (Number(h) < 5) K = Math.max(K, P);
+  K = Math.round(K);
+  return Math.max(p.MIN, Math.min(p.CAP, K));
+}
+
+function fmtH(h) {
+  const total = Math.round(Number(h) * 60);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2,'0')}`;
+}
+
+function pillClass(k, p) {
+  if (k >= p.CAP) return 'cap';
+  if (k <= p.MIN) return 'min';
+  return 'ok';
+}
+
+function render() {
+  const p = params();
+  const q = ($('search').value || '').toLowerCase().trim();
+  const tbody = document.querySelector('#tbl tbody');
+  tbody.innerHTML = '';
+
+  for (const g of GAMES) {
+    const [name, h, s, diff, passed, score, tags, genres, year] = g;
+    if (q && !name.toLowerCase().includes(q)) continue;
+
+    const P = basePrice(h, diff, passed, score, tags, genres, year, p);
+    const tr = document.createElement('tr');
+
+    const tdName = document.createElement('td');
+    tdName.className = 'game-name';
+    tdName.title = name;
+    tdName.textContent = name;
+
+    const tdH = document.createElement('td'); tdH.textContent = fmtH(h);
+    const tdS = document.createElement('td'); tdS.textContent = fmtH(s);
+    const tdP = document.createElement('td');
+    const pSpan = document.createElement('span');
+    pSpan.className = 'num-p';
+    pSpan.textContent = P.toFixed(1);
+    tdP.append(pSpan);
+
+    tr.append(tdName, tdH, tdS, tdP);
+
+    for (const mult of p.V) {
+      const t = s * mult;
+      const k = crowns(h, s, t, diff, passed, score, tags, genres, year, p);
+      const td = document.createElement('td');
+      const pill = document.createElement('span');
+      pill.className = 'pill ' + pillClass(k, p);
+      pill.textContent = k;
+      const time = document.createElement('span');
+      time.className = 'time';
+      time.textContent = fmtH(t);
+      td.append(pill, time);
+      tr.append(td);
+    }
+
+    tbody.append(tr);
+  }
+}
+
+function reset() {
+  const d = { CAP:200, MIN:10, PLATEAU_AFTER:10, PLATEAU_COEF:3, SMOOTH:15, SMOOTH_HALF:10,
+              M_BASE:100, M_SLOPE:35, FAST_CAP_RATIO:20, M_MIN:0, M_MAX:250,
+              V0:0.5, V1:0.8, V2:1, V3:1.5 };
+  for (const [k, v] of Object.entries(d)) $(k).value = v;
+  $('search').value = '';
+  render();
+}
+
+function download(name, text, type='text/plain') {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCSV() {
+  const p = params();
+  const lines = ['name,hltb,s,P,ultra_early,early,exact,late'];
+  for (const g of GAMES) {
+    const [name, h, s, diff, passed, score, tags, genres, year] = g;
+    const P = basePrice(h, diff, passed, score, tags, genres, year, p).toFixed(1);
+    const ks = p.V.map(m => crowns(h, s, s*m, diff, passed, score, tags, genres, year, p));
+    lines.push([`"${name}"`, h, s, P, ...ks].join(','));
+  }
+  download('crowns.csv', lines.join('\n'), 'text/csv');
+}
+
+function exportJSON() {
+  const p = params();
+  const out = {
+    params: {
+      CAP:p.CAP, MIN:p.MIN, PLATEAU_AFTER:p.PLATEAU_AFTER, PLATEAU_COEF:p.PLATEAU_COEF,
+      SMOOTH:p.SMOOTH, SMOOTH_HALF:p.SMOOTH_HALF,
+      M_BASE:p.M_BASE, M_SLOPE:p.M_SLOPE, FAST_CAP_RATIO:p.FAST_CAP_RATIO,
+      M_MIN:p.M_MIN, M_MAX:p.M_MAX, variants:p.V,
+    },
+    rules: {
+      short_no_sqrt_penalty: true,
+      short_floor: '10 + 2*H',
+      short_m_base: 120,
+      short_threshold: 5,
+      smooth: 'SMOOTH*(1 - H/(H+SMOOTH_HALF))',
+      plateau_after: p.PLATEAU_AFTER,
+      plateau_coef: p.PLATEAU_COEF,
+    },
+    games: GAMES.map(g => {
+      const [name, h, s, diff, passed, score, tags, genres, year] = g;
+      const P = basePrice(h, diff, passed, score, tags, genres, year, p);
+      return {
+        name, hltb:h, s, diff, passed, score, tags, genres, year,
+        P: +P.toFixed(2),
+        smooth: +smoothAdd(h, p).toFixed(2),
+        crowns: p.V.map(m => ({
+          mult: m, time: +(s*m).toFixed(3),
+          crowns: crowns(h, s, s*m, diff, passed, score, tags, genres, year, p),
+        })),
+        drop: -Math.ceil(P * 0.5),
+      };
+    }),
+  };
+  download('crowns.json', JSON.stringify(out, null, 2), 'application/json');
+}
+
+function exportFormula() {
+  const p = params();
+  const txt = `# Формула расчёта крон (NASRAL-спидран, v3)
+
+## Стартовая цена P
+
+f(H) = H, если H <= ${p.PLATEAU_AFTER}
+f(H) = ${p.PLATEAU_AFTER} + ${p.PLATEAU_COEF} * log2(H / ${p.PLATEAU_AFTER}), если H > ${p.PLATEAU_AFTER}
+
+smooth(H) = ${p.SMOOTH} * (1 - H / (H + ${p.SMOOTH_HALF}))
+
+P = 10.6 + 6.17*f(H)
+  - 5.70*sqrt(H), если H >= 10
+  + diff
+  - 1.55*sqrt(H)*(passed - 0.31)
+  - 0.26*sqrt(H)*((score - 75)/10), если score > 75
+  + 0.98*sqrt(H), если platform/puzzle/side/point-and-click
+  + 1.36*sqrt(H), если strategy/tactical/turn-based
+  - 0.53*sqrt(H), если жанры только Action+Adventure
+  - 0.34*sqrt(H)*((year - 2010)/10), если year > 2010
+  + 1.34, если platform
+  - 1.59, если side
+P = max(P, 5)
+P = max(P, 10 + 2*H)
+P += smooth(H)
+
+diff:
+  Easy    ${DIFF['Easy']}
+  Normal  ${DIFF['Normal']}
+  Tough   ${DIFF['Tough']}
+  Brutal  ${DIFF['Brutal']}
+  нет     ${DIFF['нет']}
+
+passed = clamp(passed, 0.15, 0.5)
+
+## Множитель скорости M
+
+M_BASE = ${p.M_BASE} (120, если H < 5)
+ratio = S / T
+M = M_BASE + ${p.M_SLOPE} * log2(ratio)
+если ratio > ${p.FAST_CAP_RATIO}:
+  M = M_BASE + ${p.M_SLOPE} * log2(${p.FAST_CAP_RATIO}) + (ratio - ${p.FAST_CAP_RATIO}) * 1.5
+M = clamp(M, ${p.M_MIN}, ${p.M_MAX})
+
+## Итог
+
+K = P * M / 100
+если H < 5: K = max(K, P)
+K = clamp(round(K), ${p.MIN}, ${p.CAP})
+
+## Дроп
+
+drop = -ceil(P / 2)
+
+## Варианты времени (× S)
+
+ultra_early = ${p.V[0]}
+early       = ${p.V[1]}
+exact       = ${p.V[2]}
+late        = ${p.V[3]}
+`;
+  download('formula.txt', txt);
+}
+
+document.querySelectorAll('.num-btns button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = btn.closest('.num-wrap');
+    const input = wrap.querySelector('input');
+    const step = Number(btn.dataset.step) || Number(input.step) || 1;
+    const dir = btn.dataset.dir === 'up' ? 1 : -1;
+    const cur = Number(input.value) || 0;
+    const next = +(cur + dir * step).toFixed(6);
+    input.value = next;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+});
+
+['CAP','MIN','PLATEAU_AFTER','PLATEAU_COEF','SMOOTH','SMOOTH_HALF',
+ 'M_BASE','M_SLOPE','FAST_CAP_RATIO','M_MIN','M_MAX','V0','V1','V2','V3']
+  .forEach(id => $(id).addEventListener('input', render));
+$('search').addEventListener('input', render);
+$('reset').addEventListener('click', reset);
+$('exportCSV').addEventListener('click', exportCSV);
+$('exportJSON').addEventListener('click', exportJSON);
+$('exportFormula').addEventListener('click', exportFormula);
+
+render();
+</script>
+</body>
+</html>
