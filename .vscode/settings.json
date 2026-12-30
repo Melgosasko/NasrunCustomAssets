@@ -2,5 +2,8 @@
   "fiveServer.port": 5500,
   "fiveServer.open": true,
   "fiveServer.highlight": true,
-  "fiveServer.injectBody": true
+  "fiveServer.injectBody": true,
+  "workbench.editorAssociations": {
+    "file:/d:/NasrunCustomAssets/games.csv": "default"
+  }
 }
